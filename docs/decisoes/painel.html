@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisões do SaaS de saúde mental</title>
+<meta name="claude:search" content="Painel interativo de decisões de produto para um SaaS de saúde mental que liga psicólogos, psiquiatras e pacientes. Mostra as camadas da arquitetura como um mapa clicável e, para cada camada, cartões de decisão com opções, custos e uma recomendação; a pessoa marca a escolha, o status e anota observações, que ficam salvas. Inclui um roadmap sem datas, em etapas com entregas, metas e dependências que a pessoa marca conforme avança. Parece um quadro de decisões de arquitetura ou um registro de ADRs com um mapa de dependências.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef1);--mute:light-dark(#4d5f68,#9fb3bc);
+--sea:light-dark(#bfe3ee,#173847);--card:light-dark(#ffffff,#122a35);--line:light-dark(#d9ddd0,#24414f);
+--brown:light-dark(#a8551b,#e0965c);--mag:light-dark(#d6127e,#ff5cb0);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 6px}
+p{margin:0 0 10px}
+.lead{color:var(--mute);max-width:70ch}
+.top{background:var(--sea)}
+.prog{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin:18px 0 22px}
+.bar{flex:1 1 260px;height:14px;background:var(--card);border-radius:7px;overflow:hidden;border:1px solid var(--line);display:flex}
+.bar i{display:block;height:100%}
+.bar .d{background:var(--ok)}.bar .r{background:var(--brown)}
+.prog b{font-size:28px;font-weight:800}
+.map{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,0.8fr)}
+.lay{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:88px}
+.lay:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.lay[aria-pressed=true]{border-color:var(--mag);box-shadow:0 0 0 2px var(--mag) inset}
+.lay h3{margin:0;font-size:18px;font-weight:800;line-height:1.2}
+.lay small{color:var(--mute);font-size:14px;line-height:1.35}
+.lay .c{font-size:14px;font-weight:600;color:var(--brown)}
+.lay .c.full{color:var(--ok)}
+.estr{grid-column:1/-1;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.pac{grid-column:1/3}.nuc{grid-column:1/3}.psi{grid-column:1/2}.psq{grid-column:2/3}.ope{grid-column:1/3}
+.int{grid-column:3/4;grid-row:2/6}
+.arrow{grid-column:1/3;text-align:center;color:var(--mute);font-size:14px;line-height:1;margin:-4px 0}
+@media(max-width:700px){.map{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.int{grid-column:1/-1;grid-row:auto}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+#save{margin-left:auto;font-size:14px;color:var(--mute)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.card[data-s=decidido]{border-color:var(--ok)}
+.card[data-s=rever]{border-color:var(--brown)}
+.card header{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.card h4{margin:0;font-size:19px;line-height:1.25;font-weight:800;flex:1 1 240px}
+.tag{font-size:13px;color:var(--mute);font-weight:600}
+.ctx{color:var(--mute);font-size:15px;margin:0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;align-items:start}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--mag)}
+.opt:has(input:checked){border-color:var(--mag);background:light-dark(#fff0f7,#2a1a28)}
+.opt:has(input:focus-visible){outline:3px solid var(--mag);outline-offset:2px}
+.opt span{font-weight:600}
+.opt em{grid-column:2;font-style:normal;font-size:14px;color:var(--mute);line-height:1.4}
+.rec{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;color:var(--mag);border:1.5px solid var(--mag);border-radius:10px;padding:0 7px;vertical-align:1px}
+.why{font-size:14px;border-left:3px solid var(--mag);padding:2px 0 2px 10px;margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px}
+select{min-height:44px;padding:0 10px}
+textarea{width:100%;min-height:64px;padding:8px 10px;resize:vertical}
+select:focus-visible,textarea:focus-visible{outline:3px solid var(--mag);outline-offset:1px}
+label.st{font-size:14px;font-weight:600;color:var(--mute)}
+.empty{padding:24px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute)}
+.sum{background:var(--sea)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:14px;color:var(--mute)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:700;display:inline-flex;align-items:center}
+.btn:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+#warn{display:none;background:var(--brown);color:#fff;padding:10px 16px;border-radius:8px;margin:0 0 14px;font-size:15px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+.road{border-top:1px solid var(--line)}
+.flow{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;margin-top:18px}
+.col{display:flex;flex-direction:column;gap:14px}
+.col>h3{margin:0;font-size:15px;font-weight:600;color:var(--mute);line-height:1.3;min-height:2.6em}
+.stg{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.stg[data-st=feito]{border-color:var(--ok)}.stg[data-st=andando]{border-color:var(--mag)}.stg[data-st=aguarda]{border-style:dashed}
+.stg h4{margin:0;font-size:18px;line-height:1.2;font-weight:800}
+.stg .obj{font-size:14px;color:var(--mute);margin:0}
+.badge{align-self:flex-start;font-size:13px;font-weight:800;border-radius:10px;padding:1px 9px;border:1.5px solid currentColor}
+.badge.feito{color:var(--ok)}.badge.andando{color:var(--mag)}.badge.pode{color:var(--ink)}.badge.aguarda{color:var(--brown)}
+.mini{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--line)}.mini i{display:block;height:100%;background:var(--ok)}
+.deps{font-size:13px;color:var(--mute)}
+.stg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.stg li label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:6px 4px;border-radius:6px;cursor:pointer;font-size:15px;line-height:1.35;min-height:36px}
+.stg li input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--ok)}
+.stg li label:has(input:checked) span{color:var(--mute);text-decoration:line-through}
+.stg li.meta label{background:light-dark(#fff0f7,#2a1a28)}
+.stg li.meta label span::before{content:"Meta: ";font-weight:800;color:var(--mag)}
+.stg .alert{font-size:13px;color:var(--brown);margin:0}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.col>h3{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band top">
+<div class="wrap">
+<h1>Decisões do SaaS de saúde mental</h1>
+<p class="lead">Mapa das camadas do produto e das escolhas em aberto. Clique numa camada para ver as decisões dela, marque uma opção e o status. Tudo fica salvo e o Claude lê suas escolhas para atualizar o resto do plano.</p>
+<div class="prog"><b id="pn">0 de 0</b><span>decididas</span><div class="bar" aria-hidden="true"><i class="d" id="pd"></i><i class="r" id="pr"></i></div></div>
+<div class="map" id="map"></div>
+</div>
+</section>
+
+<section class="band road" id="roadmap">
+<div class="wrap">
+<h2>Roadmap por etapas</h2>
+<p class="lead">Sem datas. Cada etapa abre quando as etapas de que ela depende estão concluídas, e etapas na mesma coluna podem andar em paralelo. Se você for mais rápido, a psiquiatria chega mais cedo. Marque entregas e metas conforme ficarem prontas.</p>
+<div class="flow" id="flow"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div id="warn"></div>
+<div class="tools" id="tools"></div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="band sum">
+<div class="wrap">
+<h2>O que já foi decidido</h2>
+<p class="lead">Resumo das escolhas marcadas como decididas, na ordem das camadas.</p>
+<div class="row" style="margin:8px 0 14px"><button class="btn" id="copy" type="button">Copiar resumo</button><span id="cmsg" class="tag"></span></div>
+<div id="sumwrap"></div>
+<p class="note">Valores em R$ vêm das duas pesquisas do Gemini (dez/2026) e de contas do Claude sobre elas; as fontes ainda não foram conferidas.</p>
+</div>
+</section>
+
+<script>
+{
+const L=[
+{id:'estrategia',n:'Estratégia e entrada',d:'Sequência, praça inicial e preço base',cls:'estr'},
+{id:'paciente',n:'Espaço do paciente',d:'App Expo, diários clínicos, tarefas, plano de crise',cls:'pac'},
+{id:'nucleo',n:'Núcleo de dados e IA no Brasil',d:'Hospedagem, transcrição, LLM, embeddings, cobrança da IA',cls:'nuc'},
+{id:'psicologo',n:'Painel do psicólogo',d:'Prontuário, briefing, busca semântica',cls:'psi'},
+{id:'psiquiatra',n:'Módulo psiquiatra',d:'Prescrição, NGS2, planos médicos',cls:'psq'},
+{id:'operacao',n:'Operação e receita',d:'WhatsApp, Pix, Receita Saúde, impostos',cls:'ope'},
+{id:'integracoes',n:'Integrações externas',d:'Wearables, MCP clínico, MCP do paciente, convênios',cls:'int'}
+];
+const D=[
+{id:'sequencia',l:'estrategia',t:'Quando a psiquiatria entra',c:'Sem datas: a psiquiatria abre por gatilho, não por calendário.',rec:'seq',w:'A psiquiatria depende da base médica, não da tração da psicologia; se você andar rápido, ela chega cedo sem queimar caixa antes de ter um médico testando. Na simulação da pesquisa, entrar em sequência pedia cerca de 4 vezes menos caixa que lançar tudo junto.',o:[
+['seq','Assim que a base médica estiver pronta e houver pelo menos 1 psiquiatra parceiro para testar','O relatório grátis para o psiquiatra, desde o núcleo, é o que traz esse parceiro.'],
+['sim','Em paralelo com o núcleo, desde o início','Pacote completo cedo; mais engenharia e caixa antes de vender.'],
+['psi','Só depois de tração na psicologia (assinantes pagantes e relatórios abertos por psiquiatras)','Mais seguro para o caixa; pode segurar a psiquiatria mesmo com a base pronta.']]},
+{id:'praca',l:'estrategia',t:'Praça inicial',c:'Onde buscar os primeiros 50 a 100 clientes.',rec:'ni',w:'Venda presencial em salas de sublocação e faculdades tem custo de aquisição perto de zero.',o:[
+['ni','Nova Iguaçu e Baixada, presencial','Coworkings clínicos do Centro, UNIG, Unigranrio, Estácio, subsede do CRP-05.'],
+['rj','Capital do RJ desde o início','Mais psiquiatras e ticket maior; concorrência e deslocamento maiores.'],
+['br','Nacional, só digital','Escala rápida, mas depende de mídia paga cedo.']]},
+{id:'preco_base',l:'estrategia',t:'Preço da assinatura base do psicólogo',c:'Plano sem IA de transcrição; a IA é cobrada por créditos.',rec:'69',w:'R$ 69,90 dá cerca de 65% de margem; um preço de fundador menor ajuda a fechar os primeiros 30.',o:[
+['69','R$ 69,90 por mês, com preço de fundador de R$ 59,90 para os primeiros','Margem bruta de cerca de 65% no Anexo III.'],
+['49','R$ 49,90 por mês','Mais competitivo contra OiClinic (R$ 39,90); margem fica perto de 55%.'],
+['89','R$ 89,90 por mês','Mais folga de margem; mais difícil contra planos grátis.']]},
+{id:'gratis',l:'estrategia',t:'Plano gratuito',c:'Como o psicólogo experimenta o produto.',rec:'3pac',w:'Grátis limitado e sem IA não vira custo e ainda gera relatórios que chegam aos psiquiatras.',o:[
+['3pac','Grátis para sempre até 3 pacientes, sem IA, com 5 créditos de teste','Modelo parecido com o do Sinthoma.'],
+['trial','Sem plano grátis, só teste de 14 dias','Menos usuários parados; menos alcance boca a boca.'],
+['10pac','Grátis até 10 pacientes','Atrai mais gente, mas parte dos pagantes nunca sobe de plano.']]},
+
+{id:'canal_pac',l:'paciente',t:'Canal do paciente',c:'Por onde o paciente preenche diário e tarefas.',rec:'pwa',w:'PWA com notificação grátis não tem custo por mensagem nem passa por loja de apps.',o:[
+['pwa','App do paciente em Expo: começa como PWA e vai para as lojas sem reescrever','Link mágico, sem senha; notificação nativa quando publicar nas lojas.'],
+['nativo','App nativo iOS e Android desde o início','Melhor experiência; meses a mais de desenvolvimento.'],
+['wa','Diário pelo WhatsApp com bot','Atrito baixo, mas custo por mensagem destrói a margem (R$ 115/mês por psicólogo).']]},
+{id:'app_tech',l:'paciente',t:'Tecnologia do app do paciente',c:'O paciente vai precisar de app nativo para ler Apple Health e para notificação confiável no iPhone.',rec:'expo',w:'Um código só gera o PWA e os apps; React e TypeScript iguais aos do painel em Next.js; correções sem passar pela loja.',o:[
+['expo','Expo (React Native), gerando web e nativo desde o início','Bibliotecas maduras de Apple Health e Health Connect.'],
+['cap','PWA em React + Capacitor depois','Mesmo código embrulhado; plugins de saúde menos maduros e risco de recusa da Apple.'],
+['flutter','PWA agora e app em Flutter ou nativo depois','Reescreve a interface na migração.']]},
+{id:'protocolos',l:'paciente',t:'Protocolos clínicos no MVP',c:'Quais diários e registros entram primeiro.',rec:'nicho',w:'O diferencial está no diário bipolar e TDAH, que nenhum concorrente brasileiro liga ao prontuário.',o:[
+['nicho','Bipolar (multi-eixo), TDAH e tarefas/leituras; RPD por voz e DBT na sequência','Foco no nicho que puxa o psiquiatra.'],
+['todos','Bipolar, TDAH, RPD por voz, DBT e tarefas, tudo no MVP','Pacote completo; MVP mais longo.'],
+['gen','Diário de humor genérico','Rápido de fazer; igual aos concorrentes.']]},
+{id:'crise',l:'paciente',t:'Manejo de crise',c:'O que acontece quando o diário mostra um sinal grave.',rec:'plano',w:'Protege o paciente sem criar plantão 24 h para o psicólogo, como pedem CFP e fóruns.',o:[
+['plano','Mostra o plano de segurança combinado em sessão + CVV 188 e SAMU 192; resumo ao psicólogo só em horário comercial','Psicólogo configura o horário.'],
+['alerta','Alerta imediato ao psicólogo a qualquer hora','Mais reativo; cria expectativa de plantão.'],
+['nada','Sem tratamento especial','Risco clínico e jurídico.']]},
+
+{id:'hosp',l:'nucleo',t:'Hospedagem dos dados',c:'Onde ficam banco, arquivos e busca vetorial.',rec:'supa',w:'Dados de saúde sensíveis no Brasil evitam transferência internacional e viram argumento de venda.',o:[
+['supa','Postgres (Supabase) em São Paulo, com RLS e pgvector','Stack enxuta citada na pesquisa.'],
+['gcp','Google Cloud em São Paulo','Junta banco e IA com residência no Brasil; mais operação.'],
+['eua','Nuvem nos EUA','Mais barato e simples; exige cláusulas-padrão da ANPD e perde o argumento.']]},
+{id:'stt',l:'nucleo',t:'Motor padrão de transcrição',c:'Quem transcreve a sessão quando o psicólogo usa a IA.',rec:'groq',w:'Cerca de R$ 0,19 por sessão; a diferença de custo para o Google é de 4 a 5 vezes.',o:[
+['groq','Groq Whisper v3 turbo (EUA), com consentimento e cláusulas-padrão','R$ 0,19 por sessão; sem separação de falantes.'],
+['gbatch','Google STT em lote (Brasil)','R$ 0,86 por sessão; dados ficam mais próximos do argumento "Brasil".'],
+['dg','Deepgram com separação de falantes','R$ 2,07 por sessão; inviável em preço baixo.']]},
+{id:'cobranca_ia',l:'nucleo',t:'Como cobrar a IA de transcrição',c:'A IA é opcional: quem não usa não paga.',rec:'cred',w:'Créditos pré-pagos evitam conta surpresa, calote e taxa de gateway em cobranças pequenas.',o:[
+['cred','Créditos pré-pagos por sessão, cobrados junto com a mensalidade','Validade de 6 a 12 meses, recarga automática opcional.'],
+['cota','Plano com IA e cota fixa de horas (ex.: R$ 129,90 com 40 h)','Receita previsível; quem não usa paga junto.'],
+['pos','Pós-pago pelo uso no fim do mês','Justo, mas fatura imprevisível e risco de calote.']]},
+{id:'preco_cred',l:'nucleo',t:'Tabela de créditos',c:'1 crédito = 1 sessão transcrita de até 60 minutos.',rec:'tab',w:'Fica na faixa do mercado (cerca de R$ 1,50 por sessão) com mais de 75% de margem usando o Groq.',o:[
+['tab','20 por R$ 34,90 · 50 por R$ 69,90 · 100 por R$ 119,90','R$ 1,75 a R$ 1,20 por sessão.'],
+['unico','Preço único de R$ 1,49 por sessão','Mais simples de explicar; sem incentivo a pacote maior.'],
+['caro','20 por R$ 49,90 · 50 por R$ 99,90','Margem maior; pode afastar quem compara com plano grátis.']]},
+{id:'brasil100',l:'nucleo',t:'Opção "100% processado no Brasil"',c:'Para quem não aceita áudio saindo do país. O rascunho precisa ficar pronto logo depois da sessão, senão a IA perde o valor.',rec:'1_5',w:'O Google em lote é barato (R$ 0,86/sessão), mas pode levar horas; o Google padrão é rápido, mas custa R$ 4,59/sessão. Whisper próprio numa GPU em São Paulo, ligada só quando há fila, entrega em minutos com custo estimado abaixo de R$ 0,50/sessão (a medir em teste). Lançar como "em breve" mede a demanda antes da engenharia.',o:[
+['1_5','Começa como "em breve" com botão de interesse; com demanda, Whisper próprio sob demanda em São Paulo, 1,5 crédito por sessão','Entrega em cerca de 5 a 10 minutos; mais engenharia.'],
+['gstd','Google Speech-to-Text padrão em São Paulo, cerca de 4 créditos por sessão','Pronto em minutos e sem servidor próprio; caro para o psicólogo. Confirmar modelo pt-BR na região.'],
+['gbatch','Google Speech-to-Text em lote em São Paulo, 1,5 crédito','Barato, mas o rascunho pode levar horas.'],
+['nao','Não oferecer','Menos complexidade; perde clientes mais preocupados com sigilo.']]},
+{id:'llm',l:'nucleo',t:'LLM para resumos, briefing e perguntas ao prontuário',c:'Texto custa menos de R$ 0,10 por sessão com qualquer provedor: o que decide é onde o dado é processado, o contrato e a qualidade em português clínico.',rec:'bedrock',w:'Mesma nuvem do Supabase em São Paulo, contrato corporativo sem treino e modelos com boa escrita em português. Usar um SDK que fala com vários provedores, para trocar por configuração se a residência ou o preço mudarem. Antes de fechar, confirmar que o modelo escolhido roda dentro da região.',o:[
+['bedrock','AWS Bedrock em São Paulo, só com inferência dentro da região','Mesma nuvem do banco; catálogo de modelos na região é menor.'],
+['vertex','Gemini via Vertex AI em São Paulo','Junta com o Google STT da opção 100% Brasil; segunda nuvem e residência do processamento a confirmar.'],
+['api','APIs diretas nos EUA com retenção zero (OpenAI, Anthropic, Google)','Modelos mais novos primeiro e mais simples; transferência internacional, cláusulas da ANPD e perde o argumento Brasil.'],
+['local','Modelo aberto no seu servidor','Controle total; GPU com custo fixo cedo e resumos de qualidade menor.']]},
+{id:'embed',l:'nucleo',t:'Embeddings da busca semântica',c:'É a chamada mais frequente: toca cada entrada do diário, evolução e tarefa.',rec:'self',w:'Um modelo pequeno multilíngue roda em CPU barata ao lado do Postgres; o registro bruto do paciente nunca sai da sua infraestrutura e o LLM externo só recebe trechos escolhidos e sem nomes.',o:[
+['self','Modelo aberto de embeddings no seu servidor em São Paulo, vetores no pgvector','Custo fixo baixo; você opera mais uma peça.'],
+['prov','Embeddings do mesmo provedor do LLM','Zero operação; todo registro passa pelo provedor.']]},
+{id:'prontuario',l:'psicologo',t:'Estrutura do prontuário',c:'Exigência do CFP: prontuário e registro documental são coisas diferentes.',rec:'dois',w:'É obrigação, não escolha; a decisão é só confirmar que entra desde o MVP.',o:[
+['dois','Duas camadas separadas desde o MVP: prontuário (20 anos) e registro documental privado (5 anos)','Regras próprias de acesso e exportação.'],
+['um','Um só prontuário no MVP, separar depois','Mais rápido; retrabalho e risco ético.']]},
+{id:'briefing',l:'psicologo',t:'Briefing antes da sessão e busca com citações',c:'Resumo da semana do paciente com trechos literais e datas.',rec:'mvp',w:'É o que o psicólogo sente no primeiro mês e o custo de LLM é residual.',o:[
+['mvp','No MVP','Diferencial visível desde o início.'],
+['fase2','Depois do núcleo','MVP mais curto; produto menos marcante no começo.']]},
+{id:'video',l:'psicologo',t:'Sala de vídeo',c:'Atendimento online.',rec:'meet',w:'Sala própria é cara de manter e não diferencia.',o:[
+['meet','Integrar com Google Meet','Custo zero.'],
+['propria','Sala de vídeo própria','Concorre com quem já tem; custo de infraestrutura.']]},
+
+{id:'prescricao',l:'psiquiatra',t:'Prescrição controlada e SNCR',c:'Numeração SNCR obrigatória em 04/03/2027.',rec:'memed',w:'Memed custa zero para você e ~150 mil médicos já usam; white-label sem anúncios fica para o plano de topo.',o:[
+['memed','Memed no plano Pro; Prescri sem anúncios no plano de topo','Homologação em cerca de 48 h úteis.'],
+['prescri','Prescri para todos','Sem anúncios de farmácia; custo por médico se você pagar.'],
+['direta','Integração direta com a API do SNCR','Controle total; alto risco de erro de layout e manutenção.']]},
+{id:'sbis',l:'psiquiatra',t:'Certificação SBIS',c:'O selo não é obrigatório; os requisitos técnicos NGS2 são.',rec:'ngs2',w:'Cumprir o NGS2 já permite eliminar o papel; o selo pago só importa para licitação e grandes redes.',o:[
+['ngs2','Seguir os requisitos NGS2 sem comprar o selo agora','Selo só quando um cliente grande exigir.'],
+['selo','Buscar o selo SBIS desde a entrada médica','Credibilidade; custo e auditoria antes de faturar.']]},
+{id:'planos_psiq',l:'psiquiatra',t:'Planos do psiquiatra',c:'Na pesquisa, o Elite (R$ 249,90) dava menos lucro que o Pro (R$ 199,90).',rec:'cred',w:'Com a IA saindo do plano e indo para créditos, o Elite deixa de pagar o Google em lote e volta a ter margem.',o:[
+['cred','Pro R$ 199,90 e Elite R$ 249,90, ambos com IA por créditos','Elite vende prescrição sem anúncios, wearables e MCP.'],
+['299','Elite a R$ 299 com transcrição no Brasil incluída','Margem volta a cerca de 60%; preço mais alto.'],
+['so_pro','Só um plano Pro','Mais simples; perde quem pagaria mais.']]},
+
+{id:'whatsapp',l:'operacao',t:'WhatsApp',c:'Confirmação e lembrete de consulta.',rec:'util',w:'Só a API oficial evita banimento; só mensagens de utilidade mantêm o custo em cerca de R$ 10 por psicólogo por mês.',o:[
+['util','API oficial, só mensagens de utilidade com link','R$ 0,035 por mensagem.'],
+['bot','API oficial com assistente conversacional','Custo explode e conflita com o CFP.'],
+['naoof','API não oficial por QR Code','Grátis, mas banimentos em até 48 h.']]},
+{id:'gateway',l:'operacao',t:'Gateway de pagamento',c:'Assinatura, créditos e, depois, cobrança dos pacientes do psicólogo.',rec:'pix',w:'Pix custa centavos fixos; cartão pela Stripe leva cerca de 4% de cada assinatura.',o:[
+['pix','Asaas com Pix Automático, cartão como alternativa','Pix R$ 2,15 ou menos; cartão 2,99% + R$ 0,49.'],
+['abacate','Gateway focado em Pix (AbacatePay)','R$ 0,80 por Pix; menos recursos.'],
+['stripe','Stripe','Melhor API; mais caro no Brasil.']]},
+{id:'receita',l:'operacao',t:'Receita Saúde',c:'Recibo digital obrigatório para psicólogo e médico pessoa física desde 2025.',rec:'f2',w:'É dor obrigatória e prende o cliente, mas não é o que valida o produto.',o:[
+['f2','Exportação em lote (CSV) na etapa de retenção e receita','Junto com WhatsApp, Pix e créditos.'],
+['mvp','No MVP','Ajuda a vender desde o início; atrasa o núcleo.']]},
+{id:'imposto',l:'operacao',t:'Regime tributário',c:'Simples Nacional: Anexo III (6%) exige Fator R de pelo menos 28%.',rec:'fr',w:'A diferença entre 6% e 15,5% vale cerca de 4 a 6 pontos de margem em todos os planos.',o:[
+['fr','Simples Anexo III, com pró-labore em pelo menos 28% da receita','Planejar com contador desde o primeiro faturamento.'],
+['v','Simples Anexo V (15,5%)','Sem pró-labore alto; margem menor.'],
+['lp','Lucro presumido','Avaliar só com faturamento maior.']]},
+
+{id:'wearables',l:'integracoes',t:'Wearables (sono e frequência cardíaca)',c:'Queda de 2 a 4 h de sono antecede hipomania em cerca de 8 dias.',rec:'ow',w:'Hospedar o agregador custa cerca de R$ 201 por mês contra R$ 2.864 da Terra API, e os dados ficam no Brasil.',o:[
+['ow','Open Wearables hospedado em São Paulo, depois do núcleo','App leve lê Apple Health e Health Connect.'],
+['terra','Terra API','Mais rápido de integrar; R$ 2.290 a R$ 2.864 por mês.'],
+['nao','Não integrar','Menos esforço; perde o sinal mais forte da bipolaridade.']]},
+{id:'mcp_clin',l:'integracoes',t:'MCP para clínicos',c:'Psicólogo ou psiquiatra consulta casos no próprio Claude ou ChatGPT.',rec:'f4',w:'Diferencial real, mas só para usuários avançados; não deve atrasar o núcleo.',o:[
+['f4','Na etapa de expansão: só leitura, sem nomes (Caso_#ID), 4 ferramentas, plano de topo','OAuth 2.1, log de cada leitura.'],
+['cedo','Junto com o módulo psiquiatra','Chega antes; tira foco do lançamento médico.'],
+['nao','Não fazer','Sem risco; sem diferencial.']]},
+{id:'mcp_pac',l:'integracoes',t:'MCP para o paciente',c:'Paciente consulta agenda e orientações no próprio assistente.',rec:'restrito',w:'Escopo estreito tem risco baixo; medir o interesse antes evita construir algo que poucos conseguem usar.',o:[
+['restrito','Na etapa de expansão, só agenda, tarefas, orientações e plano de segurança; psicólogo ativa por paciente; antes, medir interesse com um botão no PWA','Nada de prontuário, escalas ou interpretação do diário.'],
+['amplo','Incluir resumo do caso e diário','Mais valor percebido; risco clínico com bipolares.'],
+['nao','Não fazer','Sem risco; sem diferencial de marketing.']]},
+{id:'tiss',l:'integracoes',t:'Convênios (TISS)',c:'Faturamento para planos de saúde.',rec:'fora',w:'Psiquiatras do RJ atendem majoritariamente no particular; recibo para reembolso resolve.',o:[
+['fora','Fora do roadmap; gerar recibo/NF pronto para reembolso','CRM, RQE, TUSS, CPF.'],
+['tiss','Incluir TISS','Abre clínicas de convênio; muito esforço.']]}
+];
+const S={};let db=null,ready=false,filt='todas',sfilt='todos';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=id=>S[id]||{status:'aberto',choice:'',note:''};
+const $=s=>document.querySelector(s);
+
+function drawMap(){
+ const m=$('#map');let h='';
+ for(const l of L){
+  const ds=D.filter(d=>d.l===l.id),n=ds.filter(d=>st(d.id).status==='decidido').length;
+  h+=`<button type="button" class="lay ${l.cls}" data-l="${l.id}" aria-pressed="${filt===l.id}"><h3>${l.n}</h3><small>${l.d}</small><span class="c${n===ds.length?' full':''}">${n} de ${ds.length} decididas</span></button>`;
+  if(l.id==='paciente'||l.id==='nucleo')h+='<div class="arrow" aria-hidden="true">▼</div>';
+  if(l.id==='psiquiatra')h+='<div class="arrow" aria-hidden="true">▼</div>';
+ }
+ m.innerHTML=h;
+}
+function drawTools(){
+ const f=[['todas','Todas as camadas']].concat(L.map(l=>[l.id,l.n]));
+ const s=[['todos','Qualquer status'],['aberto','Em aberto'],['decidido','Decididas'],['rever','Rever']];
+ $('#tools').innerHTML=f.filter(x=>x[0]==='todas'||x[0]===filt).map(x=>`<button type="button" class="chip" data-f="${x[0]}" aria-pressed="${filt===x[0]}">${esc(x[1])}</button>`).join('')+
+ s.map(x=>`<button type="button" class="chip" data-s="${x[0]}" aria-pressed="${sfilt===x[0]}">${x[1]}</button>`).join('')+'<span id="save"></span>';
+}
+function card(d){
+ const lay=L.find(l=>l.id===d.l).n;
+ return `<article class="card" id="c-${d.id}" data-id="${d.id}"><header><h4>${esc(d.t)}</h4><span class="tag">${esc(lay)}</span></header>
+ <p class="ctx">${esc(d.c)}</p>
+ <div class="opts" role="radiogroup" aria-label="${esc(d.t)}">${d.o.map(o=>`<label class="opt"><input type="radio" name="o-${d.id}" value="${o[0]}" id="o-${d.id}-${o[0]}"><span>${esc(o[1])}${o[0]===d.rec?'<b class="rec">recomendação</b>':''}</span><em>${esc(o[2])}</em></label>`).join('')}</div>
+ <p class="why"><b>Por que recomendo:</b> ${esc(d.w)}</p>
+ <div class="row"><label class="st" for="s-${d.id}">Status</label><select id="s-${d.id}"><option value="aberto">Em aberto</option><option value="decidido">Decidido</option><option value="rever">Rever depois</option></select></div>
+ <textarea id="n-${d.id}" placeholder="Observações, dúvidas ou condições" aria-label="Observações sobre ${esc(d.t)}"></textarea></article>`;
+}
+function drawGrid(){
+ const ds=D.filter(d=>(filt==='todas'||d.l===filt)&&(sfilt==='todos'||st(d.id).status===sfilt));
+ $('#grid').innerHTML=ds.length?ds.map(card).join(''):'<div class="empty">Nenhuma decisão com esse filtro.</div>';
+ ds.forEach(d=>apply(d.id,true));
+}
+function apply(id,force){
+ const c=document.getElementById('c-'+id);if(!c)return;const s=st(id);
+ c.dataset.s=s.status;
+ c.querySelectorAll('input[type=radio]').forEach(r=>r.checked=r.value===s.choice);
+ const se=c.querySelector('select');if(force||document.activeElement!==se)se.value=s.status;
+ const ta=c.querySelector('textarea');if(force||document.activeElement!==ta)ta.value=s.note||'';
+}
+function drawProg(){
+ const n=D.length,dn=D.filter(d=>st(d.id).status==='decidido').length,rv=D.filter(d=>st(d.id).status==='rever').length;
+ $('#pn').textContent=dn+' de '+n;$('#pd').style.width=(dn/n*100)+'%';$('#pr').style.width=(rv/n*100)+'%';
+}
+function sumRows(){
+ return D.filter(d=>st(d.id).status==='decidido').map(d=>{const s=st(d.id),o=d.o.find(x=>x[0]===s.choice);return {lay:L.find(l=>l.id===d.l).n,t:d.t,o:o?o[1]:'(sem opção marcada)',n:s.note||''}});
+}
+function drawSum(){
+ const r=sumRows();
+ $('#sumwrap').innerHTML=r.length?`<table class="stack"><thead><tr><th>Camada</th><th>Decisão</th><th>Escolha</th><th>Observação</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x.lay)}</td><td>${esc(x.t)}</td><td>${esc(x.o)}</td><td>${esc(x.n)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhuma decisão marcada como decidida ainda.</div>';
+}
+function all(){drawMap();drawProg();drawSum()}
+function msg(t){const e=$('#save');if(e)e.textContent=t}
+
+const busy={},pend={},tm={};
+async function save(id){
+ if(!db){msg('Sem conexão: esta escolha não será salva');return}
+ if(busy[id]){pend[id]=true;return}
+ busy[id]=true;msg('Salvando…');
+ try{const s=st(id);await db.doc('decisoes/'+id).set({status:s.status,choice:s.choice,note:s.note,at:Date.now()});msg('Salvo')}
+ catch(e){msg('Não foi possível salvar. Tente de novo.')}
+ busy[id]=false;if(pend[id]){pend[id]=false;save(id)}
+}
+function upd(id,k,v,later){
+ S[id]=Object.assign({},st(id),{[k]:v});
+ if(k==='choice'&&S[id].status==='aberto'){S[id].status='decidido';apply(id)}
+ const c=document.getElementById('c-'+id);if(c)c.dataset.s=S[id].status;
+ all();
+ clearTimeout(tm[id]);
+ if(later)tm[id]=setTimeout(()=>save(id),800);else save(id);
+}
+
+document.addEventListener('click',e=>{
+ const lb=e.target.closest('.lay');if(lb){filt=filt===lb.dataset.l?'todas':lb.dataset.l;drawMap();drawTools();drawGrid();$('#tools').scrollIntoView({block:'start'});return}
+ const ch=e.target.closest('.chip');if(ch){if(ch.dataset.f)filt=ch.dataset.f;if(ch.dataset.s)sfilt=ch.dataset.s;drawMap();drawTools();drawGrid();return}
+});
+document.addEventListener('change',e=>{
+ const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;
+ if(e.target.type==='radio')upd(id,'choice',e.target.value);
+ else if(e.target.tagName==='SELECT')upd(id,'status',e.target.value);
+});
+document.addEventListener('input',e=>{
+ if(e.target.tagName!=='TEXTAREA')return;const c=e.target.closest('.card');if(c)upd(c.dataset.id,'note',e.target.value,true);
+});
+$('#copy').addEventListener('click',async()=>{
+ const t=sumRows().map(x=>`- [${x.lay}] ${x.t}: ${x.o}${x.n?' ('+x.n+')':''}`).join('\n')||'Nenhuma decisão ainda.';
+ try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Copiado'}catch(e){$('#cmsg').textContent='Não foi possível copiar'}
+});
+
+const E=[
+{id:'e1',col:0,n:'Núcleo clínico e ponte com o paciente',obj:'Provar que pacientes registram entre as sessões e que o psicólogo usa isso na sessão.',dep:[],it:[
+['e1a','Prontuário com duas camadas: prontuário e registro documental'],['e1b','Hospedagem em São Paulo, pseudonimização e termo de consentimento'],['e1c','App do paciente em Expo, rodando como PWA, com diário bipolar multi-eixo e TDAH'],['e1d','Tarefas e leituras enviadas pelo psicólogo'],['e1e','Plano de segurança com CVV 188 e SAMU 192'],['e1f','Briefing antes da sessão com busca e citações'],['e1g','Relatório web com senha e prazo para o psiquiatra'],['e1h','Botão "conectar ao meu assistente" só para medir interesse']],
+mt:[['e1m1','5 a 10 psicólogos parceiros usando com pacientes reais'],['e1m2','Pacientes ainda registrando na semana 4, bem acima dos 6% dos apps sem terapeuta']]},
+{id:'e2',col:1,n:'Retenção e receita',obj:'Transformar uso em assinatura e reduzir faltas e calotes do psicólogo.',dep:['e1'],it:[
+['e2a','Assinatura com Pix Automático e cartão'],['e2b','Créditos de IA e transcrição opcional'],['e2c','Confirmação e lembrete pelo WhatsApp oficial'],['e2d','Exportação do Receita Saúde em lote'],['e2e','Plano grátis até 3 pacientes e cancelamento em 1 clique'],['e2f','Opção "100% Brasil" como "em breve", com botão de interesse']],
+mt:[['e2m1','Primeiros psicólogos pagantes'],['e2m2','Metade dos pacientes registrando toda semana']]},
+{id:'e3',col:1,n:'Base médica',obj:'Deixar a plataforma pronta para receber prontuário médico com segurança.',dep:['e1'],it:[
+['e3a','Três cofres separados: psicólogo, psiquiatra e camada consentida'],['e3b','Requisitos NGS2: MFA, sessão de 15 min, logs imutáveis, adendos'],['e3c','Assinatura ICP-Brasil em nuvem'],['e3d','Termo de teleconsulta e alerta de 180 dias']],
+mt:[['e3m1','Revisão jurídica da CFM 2.454/2026 e da LGPD feita'],['e3m2','Pelo menos 1 psiquiatra parceiro disposto a testar']]},
+{id:'e5',col:1,n:'Protocolos extras e wearables',obj:'Aumentar o sinal clínico sem aumentar o esforço do paciente.',dep:['e1'],it:[
+['e5a','Registro de pensamentos falado (TCC)'],['e5b','Cartão diário DBT'],['e5c','Publicar o app Expo nas lojas, lendo Apple Health e Health Connect'],['e5d','Open Wearables hospedado em São Paulo'],['e5e','Alertas descritivos de sono, sem "previsão de surto"']],
+mt:[['e5m1','Pacientes com wearable sincronizando sono toda semana']]},
+{id:'e4',col:2,n:'Módulo psiquiatra',obj:'Psiquiatra trabalha na mesma plataforma, com a própria área e o mesmo paciente.',dep:['e3'],al:'Se esta etapa começar depois de 04/03/2027, a numeração SNCR já é obrigatória desde a primeira receita.',it:[
+['e4a','Exame do Estado Mental em 7 domínios'],['e4b','Prescrição pela Memed com SNCR'],['e4c','Alertas de exames: lítio, valproato, clozapina, metabólico'],['e4d','Nota de handoff consentida entre psicólogo e psiquiatra'],['e4e','Recibo pronto para reembolso do plano de saúde'],['e4f','Planos Psiquiatra Pro e Clínica híbrida']],
+mt:[['e4m1','5 psiquiatras validando EEM e prescrição'],['e4m2','Primeiros psiquiatras pagantes']]},
+{id:'e6',col:3,n:'Expansão',obj:'Diferenciais avançados e aquisição paga, com o modelo já validado.',dep:['e2','e4'],it:[
+['e6a','Plano de topo com prescrição sem anúncios (Prescri)'],['e6b','MCP clínico só leitura e sem nomes'],['e6c','MCP do paciente com escopo restrito, se o interesse medido justificar'],['e6d','"100% Brasil" com Whisper próprio sob demanda em São Paulo, se o interesse justificar'],['e6e','Mídia paga nacional']],
+mt:[['e6m1','Custo de aquisição abaixo do teto de cada plano (LTV:CAC 3:1)']]}
+];
+const CH=['Começo','Depois do núcleo, em paralelo','Depois da base médica','Depois de receita e psiquiatria'];
+const ES={};const ebusy={},epend={};
+const ekeys=e=>e.it.concat(e.mt).map(x=>x[0]);
+const edone=e=>ekeys(e).every(k=>ES[k]);
+function estate(e){const n=ekeys(e).filter(k=>ES[k]).length;if(n===ekeys(e).length)return['feito','Concluída'];const ok=e.dep.every(d=>edone(E.find(x=>x.id===d)));if(n)return['andando',ok?'Em andamento':'Em andamento, adiantada'];return ok?['pode','Pode começar']:['aguarda','Aguardando dependências']}
+function drawFlow(){
+ const f=$('#flow');if(!f)return;
+ f.innerHTML=CH.map((h,i)=>`<div class="col"><h3>${h}</h3>${E.filter(e=>e.col===i).map(e=>{const s=estate(e),k=ekeys(e),n=k.filter(x=>ES[x]).length;return `<article class="stg" data-st="${s[0]}" id="st-${e.id}"><span class="badge ${s[0]}">${s[1]}</span><h4>${esc(e.n)}</h4><p class="obj">${esc(e.obj)}</p>${e.dep.length?`<span class="deps">Depende de: ${e.dep.map(d=>esc(E.find(x=>x.id===d).n)).join(' e ')}</span>`:''}<div class="mini" aria-hidden="true"><i style="width:${n/k.length*100}%"></i></div>${e.al?`<p class="alert">${esc(e.al)}</p>`:''}<ul>${e.it.map(x=>`<li><label><input type="checkbox" data-e="${x[0]}" id="cb-${x[0]}"${ES[x[0]]?' checked':''}><span>${esc(x[1])}</span></label></li>`).join('')}${e.mt.map(x=>`<li class="meta"><label><input type="checkbox" data-e="${x[0]}" id="cb-${x[0]}"${ES[x[0]]?' checked':''}><span>${esc(x[1])}</span></label></li>`).join('')}</ul></article>`}).join('')}</div>`).join('');
+}
+async function esave(k){
+ if(!db){msg('Sem conexão: esta marcação não será salva');return}
+ if(ebusy[k]){epend[k]=true;return}
+ ebusy[k]=true;
+ try{await db.doc('entregas/'+k).set({done:!!ES[k],at:Date.now()})}catch(e){msg('Não foi possível salvar. Tente de novo.')}
+ ebusy[k]=false;if(epend[k]){epend[k]=false;esave(k)}
+}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.e;if(!k)return;ES[k]=e.target.checked;const a=document.activeElement&&document.activeElement.id;drawFlow();if(a)document.getElementById(a)?.focus();esave(k)});
+
+drawMap();drawTools();drawGrid();drawProg();drawSum();drawFlow();
+
+(async()=>{
+ const w=$('#warn');
+ const t=setTimeout(()=>{if(!ready){w.style.display='block';w.textContent='Ainda conectando ao armazenamento. Suas escolhas só ficam salvas quando a conexão terminar.'}},10000);
+ try{db=await (window.claude?.use?window.claude.use('db'):null)}catch(e){db=null}
+ if(!db){clearTimeout(t);w.style.display='block';w.textContent='Não foi possível conectar ao armazenamento (é preciso estar conectado ao claude.ai). Você pode explorar, mas as escolhas não serão salvas.';return}
+ db.collection('decisoes').onSnapshot(snap=>{
+  clearTimeout(t);ready=true;w.style.display='none';
+  for(const d of snap.docs){const v=d.data()||{};if(busy[d.id]||tm[d.id]&&document.activeElement?.id==='n-'+d.id)continue;S[d.id]={status:v.status||'aberto',choice:v.choice||'',note:v.note||''};apply(d.id)}
+  all();
+ },err=>{clearTimeout(t);w.style.display='block';w.textContent='Erro ao ler as decisões salvas. Recarregue a página.'});
+ db.collection('entregas').onSnapshot(snap=>{for(const d of snap.docs){if(ebusy[d.id])continue;ES[d.id]=!!(d.data()||{}).done}const a=document.activeElement&&document.activeElement.id;drawFlow();if(a&&a.startsWith('cb-'))document.getElementById(a)?.focus()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
