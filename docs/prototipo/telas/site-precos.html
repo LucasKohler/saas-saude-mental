@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preços</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+      --sleep: #4F6B3F;
+      --risk-fg: #A3262A;
+      --risk-bg: #FBECEC;
+      --pending: #855300;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-shell {
+      width: 1080px;
+      min-height: 884px;
+      margin: 0 auto;
+      padding: 32px 0 48px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 56px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .header-link.is-current {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--action);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .site-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .page-title {
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Comparison table on open surface */
+    .pricing-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 32px;
+      width: 100%;
+    }
+
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .pricing-table th,
+    .pricing-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 16px 16px 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pricing-table th:last-child,
+    .pricing-table td:last-child {
+      padding-right: 0;
+    }
+
+    .pricing-table thead th {
+      padding-top: 0;
+      padding-bottom: 24px;
+    }
+
+    .col-feature {
+      width: 34%;
+    }
+
+    .col-plan {
+      width: 22%;
+    }
+
+    .plan-name {
+      display: block;
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .plan-price {
+      display: block;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pricing-table tbody td:not(:first-child) {
+      color: var(--text-secondary);
+    }
+
+    .pricing-table tfoot td {
+      border-bottom: none;
+      padding-top: 24px;
+      padding-bottom: 0;
+      vertical-align: middle;
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Credits section */
+    .credits-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 560px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+    }
+
+    .data-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-label {
+      color: var(--text-primary);
+    }
+
+    .row-value {
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .footer-link {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="site-inicio.html" class="header-link">Início</a>
+        <a href="site-precos.html" class="header-link is-current" aria-current="page">Preços</a>
+        <a href="site-seguranca.html" class="header-link">Segurança</a>
+      </nav>
+      <div class="header-actions">
+        <a href="psicologo-entrar.html" class="header-link">Entrar</a>
+        <a href="psicologo-criar-conta.html" class="btn-outline">Criar conta</a>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <h1 class="page-title">Preços</h1>
+
+      <section class="pricing-surface" aria-label="Comparação de planos">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th class="col-feature" scope="col"></th>
+              <th class="col-plan" scope="col">
+                <span class="plan-name">Grátis</span>
+                <span class="plan-price">R$ 0</span>
+              </th>
+              <th class="col-plan" scope="col">
+                <span class="plan-name">Completo</span>
+                <span class="plan-price">R$ 69,90 por mês</span>
+              </th>
+              <th class="col-plan" scope="col">
+                <span class="plan-name">Clínica</span>
+                <span class="plan-price">R$ 349,90 por mês</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pacientes</td>
+              <td>Até 3</td>
+              <td>Sem limite</td>
+              <td>Sem limite</td>
+            </tr>
+            <tr>
+              <td>Diário, tarefas e escalas</td>
+              <td>Sim</td>
+              <td>Sim</td>
+              <td>Sim</td>
+            </tr>
+            <tr>
+              <td>Agenda, Pix e Receita Saúde</td>
+              <td>Sim</td>
+              <td>Sim</td>
+              <td>Sim</td>
+            </tr>
+            <tr>
+              <td>Recepção e equipe</td>
+              <td>Não</td>
+              <td>Não</td>
+              <td>Até 5 profissionais</td>
+            </tr>
+            <tr>
+              <td>Créditos de transcrição</td>
+              <td>5 para testar</td>
+              <td>Comprados à parte</td>
+              <td>Comprados à parte</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td></td>
+              <td>
+                <a href="psicologo-criar-conta.html" class="text-action">Começar grátis</a>
+              </td>
+              <td>
+                <a href="psicologo-criar-conta.html" class="btn-primary">Criar conta</a>
+              </td>
+              <td>
+                <a href="#" class="text-action">Falar com a gente</a>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section class="credits-section" aria-labelledby="credits-title">
+        <h2 id="credits-title" class="section-title">Créditos para transcrever sessões</h2>
+        <p class="section-subtitle">1 crédito transcreve 1 sessão. Valem por 12 meses.</p>
+        <div class="data-list">
+          <div class="data-row">
+            <span class="row-label">20 créditos</span>
+            <span class="row-value">R$ 34,90</span>
+          </div>
+          <div class="data-row">
+            <span class="row-label">50 créditos</span>
+            <span class="row-value">R$ 69,90</span>
+          </div>
+          <div class="data-row">
+            <span class="row-label">100 créditos</span>
+            <span class="row-value">R$ 119,90</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="site-termos.html" class="footer-link">Termos</a>
+      <a href="site-seguranca.html" class="footer-link">Privacidade</a>
+      <a href="#" class="footer-link">Contato</a>
+    </footer>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

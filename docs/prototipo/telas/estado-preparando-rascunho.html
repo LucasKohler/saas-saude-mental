@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preparando rascunho — Marina Lopes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      width: 1280px;
+      min-height: 884px;
+      padding: 32px 48px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 720px 380px;
+      justify-content: space-between;
+      align-items: start;
+    }
+
+    .open-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 28px 32px;
+      width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 4px;
+    }
+
+    .status-text {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .text-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .draft-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .draft-title {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .placeholder-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .static-bar {
+      height: 14px;
+      border-radius: 6px;
+      background-color: var(--quiet-fill);
+    }
+
+    .right-column {
+      width: 380px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <a href="psicologo-paciente-linha-do-tempo.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Marina Lopes</span>
+    </a>
+
+    <header class="page-header">
+      <h1 class="page-title">Evolução de 15 de setembro</h1>
+    </header>
+
+    <main class="two-columns">
+      <section class="open-surface" aria-label="Preparando o rascunho">
+        <div class="status-row">
+          <p class="status-text">Preparando o rascunho. Pode levar alguns minutos.</p>
+          <a href="#" class="text-link">Escrever eu mesma</a>
+        </div>
+
+        <div class="draft-section">
+          <h2 class="draft-title">Relato</h2>
+          <div class="placeholder-lines">
+            <div class="static-bar" style="width: 100%;"></div>
+            <div class="static-bar" style="width: 78%;"></div>
+          </div>
+        </div>
+
+        <div class="draft-section">
+          <h2 class="draft-title">Intervenção</h2>
+          <div class="placeholder-lines">
+            <div class="static-bar" style="width: 92%;"></div>
+            <div class="static-bar" style="width: 56%;"></div>
+          </div>
+        </div>
+
+        <div class="draft-section">
+          <h2 class="draft-title">Observações</h2>
+          <div class="placeholder-lines">
+            <div class="static-bar" style="width: 68%;"></div>
+          </div>
+        </div>
+
+        <div class="draft-section">
+          <h2 class="draft-title">Combinado</h2>
+          <div class="placeholder-lines">
+            <div class="static-bar" style="width: 96%;"></div>
+            <div class="static-bar" style="width: 64%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-column" aria-hidden="true"></aside>
+    </main>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Falhas — Suporte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --hour-line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+      --risk-fg: #A3262A;
+      --risk-bg: #FBECEC;
+      --pending: #855300;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, plain text links */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .data-table th {
+      padding: 12px 0;
+      text-align: left;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--hour-line);
+    }
+
+    .data-table td {
+      padding: 16px 0;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--hour-line);
+      vertical-align: middle;
+    }
+
+    .col-when {
+      width: 18%;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+
+    .col-what {
+      width: 18%;
+    }
+
+    .col-account {
+      width: 24%;
+    }
+
+    .col-reason {
+      width: 24%;
+      color: var(--text-secondary);
+    }
+
+    .col-action {
+      width: 16%;
+      text-align: right;
+    }
+
+    .text-action {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <a href="admin-contas.html" class="nav-link">Contas</a>
+        <a href="admin-cobrancas.html" class="nav-link">Cobranças</a>
+        <a href="admin-falhas.html" class="nav-link is-current" aria-current="page">Falhas</a>
+        <a href="admin-pedidos-de-dados.html" class="nav-link">Pedidos de dados</a>
+      </div>
+      <div class="nav-user">Suporte</div>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Falhas</h1>
+      </header>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="col-when" scope="col">Quando</th>
+            <th class="col-what" scope="col">O que</th>
+            <th class="col-account" scope="col">Conta</th>
+            <th class="col-reason" scope="col">Motivo</th>
+            <th class="col-action" scope="col"><span hidden>Ação</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-when">Hoje, 11:20</td>
+            <td class="col-what">Transcrição</td>
+            <td class="col-account">Marcos Vilela</td>
+            <td class="col-reason">Tempo esgotado</td>
+            <td class="col-action"><a href="#" class="text-action">Refazer</a></td>
+          </tr>
+          <tr>
+            <td class="col-when">Hoje, 09:02</td>
+            <td class="col-what">WhatsApp</td>
+            <td class="col-account">Helena Prado</td>
+            <td class="col-reason">Número inválido</td>
+            <td class="col-action"><a href="#" class="text-action">Avisar a conta</a></td>
+          </tr>
+          <tr>
+            <td class="col-when">Ontem, 19:44</td>
+            <td class="col-what">Transcrição</td>
+            <td class="col-account">Bianca Torres</td>
+            <td class="col-reason">Áudio vazio</td>
+            <td class="col-action"><a href="#" class="text-action">Avisar a conta</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

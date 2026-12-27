@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escolha outro horário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 390px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 390px;
+      min-height: 884px;
+      padding: 16px 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 12px;
+    }
+
+    .top-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .icon {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+
+    .day-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .day-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .choices {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .choice-btn.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .note-line {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="top-bar">
+      <a href="paciente-sessao.html" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Sessão</span>
+      </a>
+      <a href="paciente-plano-seguranca.html" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Preciso de ajuda</span>
+      </a>
+    </header>
+
+    <h1 class="page-title">Escolha outro horário</h1>
+
+    <div class="day-groups">
+      <section class="day-group">
+        <h2 class="section-title">Quarta, 23 de setembro</h2>
+        <div class="choices" role="group" aria-label="Quarta, 23 de setembro">
+          <button type="button" class="choice-btn">10:00</button>
+          <button type="button" class="choice-btn is-selected" aria-pressed="true">16:00</button>
+        </div>
+      </section>
+
+      <section class="day-group">
+        <h2 class="section-title">Quinta, 24 de setembro</h2>
+        <div class="choices" role="group" aria-label="Quinta, 24 de setembro">
+          <button type="button" class="choice-btn">11:00</button>
+          <button type="button" class="choice-btn">15:30</button>
+        </div>
+      </section>
+
+      <section class="day-group">
+        <h2 class="section-title">Sexta, 25 de setembro</h2>
+        <div class="choices" role="group" aria-label="Sexta, 25 de setembro">
+          <button type="button" class="choice-btn">09:00</button>
+        </div>
+      </section>
+    </div>
+
+    <button type="button" class="btn-primary">Pedir quarta às 16:00</button>
+    <p class="note-line">Helena confirma pelo aplicativo.</p>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

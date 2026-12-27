@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Protótipo clicável</title>
+<meta name="claude:search" content="Protótipo navegável de um produto para psicólogos e pacientes. A pessoa escolhe um fluxo na lista, vê a tela em tamanho real e clica nos botões para ir de uma tela à outra. Lista à esquerda, tela grande à direita, em azul ardósia. Também conhecido como mockup clicável ou visualizador de telas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe5ec,#141b26);--lado:light-dark(#ffffff,#1b2432);--ink:light-dark(#1a2433,#eef2f7);--sec:light-dark(#556277,#a9b6c8);--sel:light-dark(#e6edf5,#2a3850);--acao:light-dark(#2d4f7c,#a9c6ec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;display:grid;grid-template:minmax(0,1fr)/272px minmax(0,1fr)}
+nav{background:var(--lado);overflow-y:auto;padding:20px 12px 40px}
+h1{font-size:20px;line-height:1.2;margin:0 12px 12px;font-weight:600}
+h2{font-size:14px;margin:20px 12px 4px;font-weight:600;color:var(--sec)}
+nav a{display:block;padding:7px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{background:var(--sel)}
+main{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{display:flex;align-items:center;gap:8px;padding:12px 20px}
+header strong{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select{font:inherit;color:var(--acao);background:none;border:0;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer}
+button:hover{background:var(--sel)}
+select{display:none;background:var(--lado);color:var(--ink);font-size:16px;flex:1}
+:focus-visible{outline:2px solid var(--acao);outline-offset:2px}
+#palco{overflow:auto;padding:0 20px 20px;display:flex;justify-content:center;align-items:flex-start}
+#caixa{flex:none;overflow:hidden;border-radius:10px;background:#f7f9fb}
+iframe{border:0;display:block;transform-origin:0 0;background:#f7f9fb}
+@media(max-width:900px){body{grid-template:minmax(0,1fr)/minmax(0,1fr)}nav{display:none}select{display:block}header{padding:8px 12px}header strong{display:none}#palco{padding:0 12px 12px}}
+</style>
+</head>
+<body>
+<nav aria-label="Telas"><h1>Protótipo</h1><div id="lista"></div></nav>
+<main>
+<header><strong id="nome"></strong><select id="escolha" aria-label="Tela"></select><button id="antes">Anterior</button><button id="depois">Próxima</button></header>
+<div id="palco"><div id="caixa"><iframe id="tela" title="Tela do protótipo"></iframe></div></div>
+</main>
+<script src="fluxos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),todas=FLUXOS.flatMap(f=>f[1]);
+let atual='',alt=884;
+$('lista').innerHTML=FLUXOS.map(([t,xs])=>`<h2>${t}</h2>`+xs.map(([a,n])=>`<a href="#${a}">${n}</a>`).join('')).join('');
+$('escolha').innerHTML=FLUXOS.map(([t,xs])=>`<optgroup label="${t}">`+xs.map(([a,n])=>`<option value="${a}">${n}</option>`).join('')+'</optgroup>').join('');
+const medir=()=>{const l=atual.startsWith('paciente-')?390:1280,p=$('palco'),s=getComputedStyle(p),z=Math.min(1,(p.clientWidth-parseFloat(s.paddingLeft)*2)/l);
+ $('tela').style.width=l+'px';$('tela').style.height=alt+'px';$('tela').style.transform=`scale(${z})`;$('caixa').style.width=l*z+'px';$('caixa').style.height=alt*z+'px'};
+const marcar=a=>{atual=a;$('nome').textContent=todas.find(x=>x[0]===a)[1];$('escolha').value=a;
+ document.querySelectorAll('nav a').forEach(e=>{const s=e.hash==='#'+a;s?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current');if(s){const v=e.closest('nav'),y=e.offsetTop-v.offsetTop;if(y<v.scrollTop||y+e.offsetHeight>v.scrollTop+v.clientHeight)v.scrollTop=y-v.clientHeight/2}})};
+const abrir=a=>{if(!todas.some(x=>x[0]===a))a='psicologo-hoje';if(a===atual)return;marcar(a);alt=884;medir();$('palco').scrollTop=0;$('tela').src=a+'.html'};
+const ir=a=>{location.hash=a;abrir(a)};
+addEventListener('hashchange',()=>abrir(location.hash.slice(1)));
+addEventListener('message',e=>{const d=e.data||{};if(d.ir)return ir(d.ir);if(d.tela===atual&&d.altura>0){alt=Math.min(d.altura,4000);medir()}});
+addEventListener('resize',medir);
+const passo=n=>{const i=todas.findIndex(x=>x[0]===atual);ir(todas[(i+n+todas.length)%todas.length][0])};
+$('antes').onclick=()=>passo(-1);$('depois').onclick=()=>passo(1);$('escolha').onchange=e=>ir(e.target.value);
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')passo(1);if(e.key==='ArrowLeft')passo(-1)});
+abrir(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

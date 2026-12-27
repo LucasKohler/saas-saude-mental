@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sessão com Helena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+    }
+
+    html, body {
+      width: 390px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-shell {
+      width: 390px;
+      min-height: 884px;
+      padding: 16px 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Task screen top header: back arrow + label left, phone + "Preciso de ajuda" right */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 12px;
+    }
+
+    .top-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .icon {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .open-card {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+    }
+
+    .session-date {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .session-time {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .link-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .row-title {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .row-sub {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .note-line {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="top-bar">
+      <a href="paciente-hoje.html" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Hoje</span>
+      </a>
+      <a href="paciente-plano-seguranca.html" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Preciso de ajuda</span>
+      </a>
+    </header>
+
+    <h1 class="page-title">Sessão com Helena</h1>
+
+    <section class="open-card" aria-label="Detalhes da sessão">
+      <p class="session-date">Terça, 22 de setembro</p>
+      <p class="session-time">14:00, online</p>
+      <button type="button" class="btn-primary">Confirmar presença</button>
+      <a href="#" class="link-center">Remarcar</a>
+    </section>
+
+    <div class="rows-list">
+      <a href="#" class="nav-row">
+        <span class="row-info">
+          <span class="row-title">O que quero conversar</span>
+          <span class="row-sub">O trabalho</span>
+        </span>
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#556277" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </a>
+
+      <a href="#" class="nav-row">
+        <span class="row-info">
+          <span class="row-title">Pagar a sessão</span>
+          <span class="row-sub">R$ 180,00</span>
+        </span>
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#556277" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </a>
+    </div>
+
+    <p class="note-line">O link da chamada aparece aqui 10 minutos antes.</p>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

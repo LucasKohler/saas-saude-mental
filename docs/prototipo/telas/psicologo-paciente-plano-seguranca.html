@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marina Lopes — Plano de segurança</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      min-width: 0;
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .header-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .open-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 28px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, auto);
+      grid-auto-flow: column;
+      column-gap: 48px;
+      row-gap: 20px;
+      width: 100%;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .step-number {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .step-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .editable-line {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      padding: 6px 0;
+      font-family: inherit;
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .editable-line:focus {
+      border-bottom-color: var(--action);
+    }
+
+    .open-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .open-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .open-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .open-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reviewed-meta {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="#" class="nav-link">Agenda</a>
+        <a href="#" class="nav-link is-current" aria-current="page">Pacientes</a>
+        <a href="#" class="nav-link">Financeiro</a>
+      </div>
+      <div class="nav-user">Helena Prado</div>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Marina Lopes</h1>
+        <a href="#" class="header-link">Perguntar ao histórico</a>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do paciente">
+        <a href="psicologo-paciente-resumo.html" class="tab-item">Resumo</a>
+        <a href="psicologo-paciente-linha-do-tempo.html" class="tab-item">Linha do tempo</a>
+        <a href="psicologo-paciente-prontuario.html" class="tab-item">Prontuário</a>
+        <a href="psicologo-paciente-tarefas.html" class="tab-item">Tarefas e escalas</a>
+        <a href="psicologo-paciente-plano-seguranca.html" class="tab-item is-selected" aria-current="page">Plano de segurança</a>
+        <a href="psicologo-paciente-acompanhamento.html" class="tab-item">Acompanhamento</a>
+      </nav>
+
+      <section class="open-surface" aria-label="Plano de segurança">
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-number">1</span>
+            <div class="step-content">
+              <h2 class="step-title">Sinais de que estou piorando</h2>
+              <div class="step-lines">
+                <input type="text" class="editable-line" value="Durmo menos de 5 horas" aria-label="Sinais de que estou piorando — linha 1">
+                <input type="text" class="editable-line" value="Paro de responder as pessoas" aria-label="Sinais de que estou piorando — linha 2">
+              </div>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-number">2</span>
+            <div class="step-content">
+              <h2 class="step-title">O que eu posso fazer sozinha</h2>
+              <div class="step-lines">
+                <input type="text" class="editable-line" value="Banho quente" aria-label="O que eu posso fazer sozinha — linha 1">
+                <input type="text" class="editable-line" value="Caminhar no quarteirão" aria-label="O que eu posso fazer sozinha — linha 2">
+              </div>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-number">3</span>
+            <div class="step-content">
+              <h2 class="step-title">Pessoas e lugares que me distraem</h2>
+              <div class="step-lines">
+                <input type="text" class="editable-line" value="Casa da minha irmã" aria-label="Pessoas e lugares que me distraem — linha 1">
+                <input type="text" class="editable-line" value="Praça Santos Dumont" aria-label="Pessoas e lugares que me distraem — linha 2">
+              </div>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-number">4</span>
+            <div class="step-content">
+              <h2 class="step-title">Quem eu posso chamar</h2>
+              <div class="step-lines">
+                <input type="text" class="editable-line" value="Clara, irmã, (21) 90000-0001" aria-label="Quem eu posso chamar — linha 1">
+                <input type="text" class="editable-line" value="Pedro, amigo, (21) 90000-0002" aria-label="Quem eu posso chamar — linha 2">
+              </div>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-number">5</span>
+            <div class="step-content">
+              <h2 class="step-title">Profissionais e serviços</h2>
+              <div class="step-lines">
+                <input type="text" class="editable-line" value="Helena Prado, (21) 90000-0003" aria-label="Profissionais e serviços — linha 1">
+                <input type="text" class="editable-line" value="CVV 188" aria-label="Profissionais e serviços — linha 2">
+                <input type="text" class="editable-line" value="SAMU 192" aria-label="Profissionais e serviços — linha 3">
+              </div>
+            </div>
+          </li>
+
+          <li class="step-item">
+            <span class="step-number">6</span>
+            <div class="step-content">
+              <h2 class="step-title">Deixar a casa segura</h2>
+              <div class="step-lines">
+                <input type="text" class="editable-line" value="Clara guarda os remédios" aria-label="Deixar a casa segura — linha 1">
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="open-footer">
+          <div class="open-actions">
+            <button type="button" class="btn-primary">Salvar plano</button>
+            <a href="#" class="open-link">Ver como a paciente vê</a>
+          </div>
+          <p class="reviewed-meta">Revisado com a paciente em 1 de setembro</p>
+        </div>
+      </section>
+    </main>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

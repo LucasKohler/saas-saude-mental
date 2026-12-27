@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perguntar ao histórico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+      --sleep: #4F6B3F;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      min-width: 0;
+      padding: 32px 48px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      min-height: 44px;
+    }
+
+    .period-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .period-option {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .period-option.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .chart-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 24px 28px 20px 28px;
+      height: 560px;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+
+    .timeline-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .insight-line {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .insight-link {
+      color: var(--action);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-left: 6px;
+    }
+
+    /* Dimmed overlay & 480px side panel */
+    .panel-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(26, 36, 51, 0.32);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .side-panel {
+      width: 480px;
+      min-height: 884px;
+      background-color: var(--bg-open);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-close {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .panel-close:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .qa-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qa-question {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .qa-answer {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sources-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sources-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .source-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-chevron {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .panel-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .text-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-wrap">
+    <div class="app-shell" aria-hidden="true">
+      <nav class="nav-rail" aria-label="Navegação principal">
+        <div class="nav-links">
+          <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+          <a href="#" class="nav-link">Agenda</a>
+          <a href="#" class="nav-link is-current" aria-current="page">Pacientes</a>
+          <a href="#" class="nav-link">Financeiro</a>
+        </div>
+        <div class="nav-user">Helena Prado</div>
+      </nav>
+
+      <main class="main-area">
+        <header class="page-header">
+          <h1 class="page-title">Marina Lopes</h1>
+          <a href="#" class="header-link">Perguntar ao histórico</a>
+        </header>
+
+        <nav class="tabs-bar" aria-label="Seções do paciente">
+          <a href="#" class="tab-item">Resumo</a>
+          <a href="#" class="tab-item is-selected" aria-current="page">Linha do tempo</a>
+          <a href="#" class="tab-item">Prontuário</a>
+          <a href="#" class="tab-item">Tarefas e escalas</a>
+          <a href="#" class="tab-item">Plano de segurança</a>
+          <a href="#" class="tab-item">Acompanhamento</a>
+        </nav>
+
+        <div class="control-row">
+          <div class="period-group" role="group" aria-label="Período">
+            <a href="#" class="period-option is-selected" aria-current="true">30 dias</a>
+            <a href="#" class="period-option">90 dias</a>
+            <a href="#" class="period-option">1 ano</a>
+          </div>
+          <button type="button" class="btn-outline">Baixar imagem</button>
+        </div>
+
+        <section class="chart-surface" aria-label="Linha do tempo de humor, sono e remédio">
+          <svg class="timeline-svg" viewBox="0 0 952 516" role="img" aria-label="Gráfico de humor, sono e medicação de 17 ago a 15 set">
+            <g font-family="Hanken Grotesk, sans-serif">
+              <line x1="307.2" y1="30" x2="307.2" y2="472" stroke="#CBD5DF" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="495.4" y1="30" x2="495.4" y2="472" stroke="#CBD5DF" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="683.7" y1="30" x2="683.7" y2="472" stroke="#CBD5DF" stroke-width="1" stroke-dasharray="4 4" />
+
+              <text x="307.2" y="20" font-size="14" font-weight="400" fill="#556277" text-anchor="middle">Sessão</text>
+              <text x="495.4" y="20" font-size="14" font-weight="400" fill="#556277" text-anchor="middle" style="font-variant-numeric: tabular-nums;">PHQ-9: 8</text>
+
+              <line x1="791.3" y1="54" x2="774" y2="34" stroke="#556277" stroke-width="1" />
+              <line x1="774" y1="34" x2="758" y2="34" stroke="#556277" stroke-width="1" />
+              <text x="752" y="38" font-size="14" font-weight="400" fill="#1A2433" text-anchor="end">“No sábado eu não parava.”</text>
+
+              <text x="0" y="64" font-size="14" font-weight="600" fill="#1A2433">Humor</text>
+              <text x="76" y="64" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">+4</text>
+              <text x="76" y="157" font-size="14" font-weight="400" fill="#556277" text-anchor="end">estável</text>
+              <text x="76" y="248" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">−4</text>
+
+              <line x1="92" y1="152" x2="872" y2="152" stroke="#CBD5DF" stroke-width="1" />
+
+              <polyline
+                fill="none"
+                stroke="#2D4F7C"
+                stroke-width="2"
+                points="92,152 118.9,152 145.8,129 172.7,152 199.6,152 226.5,152 253.4,129 280.3,152 307.2,152 334.1,152 361.0,129 387.9,129 414.8,152 441.7,152 468.6,152 495.4,152 522.3,129 549.2,152 576.1,152 603.0,152 629.9,129 656.8,152 683.7,152 710.6,152 737.5,129 764.4,106 791.3,60 818.2,83 845.1,106 872,129"
+              />
+
+              <polyline
+                fill="none"
+                stroke="#2D4F7C"
+                stroke-width="2"
+                stroke-dasharray="5 4"
+                points="92,152 118.9,175 145.8,152 172.7,152 199.6,175 226.5,152 253.4,152 280.3,152 307.2,175 334.1,152 361.0,152 387.9,152 414.8,175 441.7,152 468.6,152 495.4,175 522.3,152 549.2,152 576.1,175 603.0,152 629.9,152 656.8,152 683.7,175 710.6,152 737.5,152 764.4,152 791.3,198 818.2,221 845.1,175 872,152"
+              />
+
+              <g fill="#2D4F7C">
+                <rect x="89" y="149" width="6" height="6" />
+                <rect x="115.9" y="149" width="6" height="6" />
+                <rect x="142.8" y="126" width="6" height="6" />
+                <rect x="169.7" y="149" width="6" height="6" />
+                <rect x="196.6" y="149" width="6" height="6" />
+                <rect x="223.5" y="149" width="6" height="6" />
+                <rect x="250.4" y="126" width="6" height="6" />
+                <rect x="277.3" y="149" width="6" height="6" />
+                <rect x="304.2" y="149" width="6" height="6" />
+                <rect x="331.1" y="149" width="6" height="6" />
+                <rect x="358.0" y="126" width="6" height="6" />
+                <rect x="384.9" y="126" width="6" height="6" />
+                <rect x="411.8" y="149" width="6" height="6" />
+                <rect x="438.7" y="149" width="6" height="6" />
+                <rect x="465.6" y="149" width="6" height="6" />
+                <rect x="492.4" y="149" width="6" height="6" />
+                <rect x="519.3" y="126" width="6" height="6" />
+                <rect x="546.2" y="149" width="6" height="6" />
+                <rect x="573.1" y="149" width="6" height="6" />
+                <rect x="600.0" y="149" width="6" height="6" />
+                <rect x="626.9" y="126" width="6" height="6" />
+                <rect x="653.8" y="149" width="6" height="6" />
+                <rect x="680.7" y="149" width="6" height="6" />
+                <rect x="707.6" y="149" width="6" height="6" />
+                <rect x="734.5" y="126" width="6" height="6" />
+                <rect x="761.4" y="103" width="6" height="6" />
+                <rect x="788.3" y="57" width="6" height="6" />
+                <rect x="815.2" y="80" width="6" height="6" />
+                <rect x="842.1" y="103" width="6" height="6" />
+                <rect x="869" y="126" width="6" height="6" />
+              </g>
+
+              <g fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5">
+                <rect x="115.9" y="172" width="6" height="6" />
+                <rect x="196.6" y="172" width="6" height="6" />
+                <rect x="304.2" y="172" width="6" height="6" />
+                <rect x="411.8" y="172" width="6" height="6" />
+                <rect x="492.4" y="172" width="6" height="6" />
+                <rect x="573.1" y="172" width="6" height="6" />
+                <rect x="680.7" y="172" width="6" height="6" />
+                <rect x="788.3" y="195" width="6" height="6" />
+                <rect x="815.2" y="218" width="6" height="6" />
+                <rect x="842.1" y="172" width="6" height="6" />
+                <rect x="869" y="149" width="6" height="6" />
+              </g>
+
+              <text x="882" y="133" font-size="14" font-weight="500" fill="#2D4F7C">elevação</text>
+              <text x="882" y="157" font-size="14" font-weight="400" fill="#2D4F7C">depressão</text>
+
+              <text x="0" y="296" font-size="14" font-weight="600" fill="#1A2433">Sono</text>
+              <text x="76" y="296" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">8 h</text>
+              <text x="76" y="352" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">6 h</text>
+              <text x="76" y="408" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">4 h</text>
+
+              <line x1="92" y1="404" x2="872" y2="404" stroke="#CBD5DF" stroke-width="1" />
+
+              <polyline
+                fill="none"
+                stroke="#4F6B3F"
+                stroke-width="2"
+                points="92,320 118.9,320 145.8,320 172.7,334 199.6,320 226.5,306 253.4,320 280.3,320 307.2,334 334.1,320 361.0,320 387.9,306 414.8,320 441.7,320 468.6,320 495.4,334 522.3,320 549.2,320 576.1,320 603.0,306 629.9,320 656.8,320 683.7,320 710.6,320 737.5,348 764.4,376 791.3,404 818.2,404 845.1,376 872,348"
+              />
+
+              <g fill="#4F6B3F">
+                <rect x="89" y="317" width="6" height="6" />
+                <rect x="115.9" y="317" width="6" height="6" />
+                <rect x="142.8" y="317" width="6" height="6" />
+                <rect x="169.7" y="331" width="6" height="6" />
+                <rect x="196.6" y="317" width="6" height="6" />
+                <rect x="223.5" y="303" width="6" height="6" />
+                <rect x="250.4" y="317" width="6" height="6" />
+                <rect x="277.3" y="317" width="6" height="6" />
+                <rect x="304.2" y="331" width="6" height="6" />
+                <rect x="331.1" y="317" width="6" height="6" />
+                <rect x="358.0" y="317" width="6" height="6" />
+                <rect x="384.9" y="303" width="6" height="6" />
+                <rect x="411.8" y="317" width="6" height="6" />
+                <rect x="438.7" y="317" width="6" height="6" />
+                <rect x="465.6" y="317" width="6" height="6" />
+                <rect x="492.4" y="331" width="6" height="6" />
+                <rect x="519.3" y="317" width="6" height="6" />
+                <rect x="546.2" y="317" width="6" height="6" />
+                <rect x="573.1" y="317" width="6" height="6" />
+                <rect x="600.0" y="303" width="6" height="6" />
+                <rect x="626.9" y="317" width="6" height="6" />
+                <rect x="653.8" y="317" width="6" height="6" />
+                <rect x="680.7" y="317" width="6" height="6" />
+                <rect x="707.6" y="317" width="6" height="6" />
+                <rect x="734.5" y="345" width="6" height="6" />
+                <rect x="761.4" y="373" width="6" height="6" />
+                <rect x="788.3" y="401" width="6" height="6" />
+                <rect x="815.2" y="401" width="6" height="6" />
+                <rect x="842.1" y="373" width="6" height="6" />
+                <rect x="869" y="345" width="6" height="6" />
+              </g>
+
+              <text x="0" y="460" font-size="14" font-weight="600" fill="#1A2433">Remédio</text>
+              <g fill="#2D4F7C">
+                <rect x="88" y="452" width="8" height="8" />
+                <rect x="114.9" y="452" width="8" height="8" />
+                <rect x="141.8" y="452" width="8" height="8" />
+                <rect x="168.7" y="452" width="8" height="8" />
+                <rect x="195.6" y="452" width="8" height="8" />
+                <rect x="222.5" y="452" width="8" height="8" />
+                <rect x="249.4" y="452" width="8" height="8" />
+                <rect x="276.3" y="452" width="8" height="8" />
+                <rect x="303.2" y="452" width="8" height="8" />
+                <rect x="330.1" y="452" width="8" height="8" />
+                <rect x="357.0" y="452" width="8" height="8" />
+                <rect x="383.9" y="452" width="8" height="8" />
+                <rect x="410.8" y="452" width="8" height="8" />
+                <rect x="437.7" y="452" width="8" height="8" />
+                <rect x="464.6" y="452" width="8" height="8" />
+                <rect x="491.4" y="452" width="8" height="8" />
+                <rect x="518.3" y="452" width="8" height="8" />
+                <rect x="545.2" y="452" width="8" height="8" />
+                <rect x="572.1" y="452" width="8" height="8" />
+                <rect x="599.0" y="452" width="8" height="8" />
+                <rect x="625.9" y="452" width="8" height="8" />
+                <rect x="652.8" y="452" width="8" height="8" />
+                <rect x="679.7" y="452" width="8" height="8" />
+                <rect x="706.6" y="452" width="8" height="8" />
+                <rect x="733.5" y="452" width="8" height="8" />
+                <rect x="760.4" y="452" width="8" height="8" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
+                <rect x="787.3" y="452" width="8" height="8" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
+                <rect x="814.2" y="452" width="8" height="8" />
+                <rect x="841.1" y="452" width="8" height="8" />
+                <rect x="868" y="452" width="8" height="8" />
+              </g>
+
+              <g font-size="14" font-weight="400" fill="#556277" text-anchor="middle" style="font-variant-numeric: tabular-nums;">
+                <text x="92" y="502">17 ago</text>
+                <text x="199.6" y="502">21 ago</text>
+                <text x="307.2" y="502">25 ago</text>
+                <text x="414.8" y="502">29 ago</text>
+                <text x="522.3" y="502">2 set</text>
+                <text x="629.9" y="502">6 set</text>
+                <text x="737.5" y="502">10 set</text>
+                <text x="872" y="502">15 set</text>
+              </g>
+            </g>
+          </svg>
+        </section>
+
+        <p class="insight-line">
+          Nos últimos 60 dias, o sono abaixo de 5 horas veio antes da irritação 4 vezes.
+          <a href="#" class="insight-link">Ver os dias</a>
+        </p>
+      </main>
+    </div>
+
+    <div class="panel-backdrop">
+      <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="panel-top">
+          <header class="panel-header">
+            <h1 id="panel-title" class="panel-title">Perguntar ao histórico</h1>
+            <a href="psicologo-paciente-linha-do-tempo.html" class="panel-close">Fechar</a>
+          </header>
+
+          <div class="qa-block">
+            <p class="qa-question">Quando o sono começou a piorar?</p>
+            <p class="qa-answer">Na quinta, 10 de setembro. O sono foi de 7 para 6 horas e chegou a 4 no sábado.</p>
+          </div>
+
+          <section class="sources-section" aria-label="De onde veio">
+            <h2 class="section-title">De onde veio</h2>
+            <div class="sources-list">
+              <a href="#" class="source-row">
+                <span>Diário de 10 de setembro</span>
+                <svg class="row-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="#" class="source-row">
+                <span>Diário de 12 de setembro</span>
+                <svg class="row-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="#" class="source-row">
+                <span>Áudio de domingo, 21:10</span>
+                <svg class="row-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <form class="panel-bottom">
+          <div class="field-group">
+            <label for="outra-pergunta" class="field-label">Outra pergunta</label>
+            <input id="outra-pergunta" type="text" class="text-input">
+          </div>
+          <button type="submit" class="btn-primary">Perguntar</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

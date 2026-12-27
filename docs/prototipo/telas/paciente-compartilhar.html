@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O que Helena pode ver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      padding: 16px 20px 32px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 12px;
+    }
+
+    .top-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .icon {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .rows-list--spaced {
+      margin-top: 32px;
+    }
+
+    .switch-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .row-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .switch-track {
+      position: relative;
+      width: 52px;
+      height: 32px;
+      border-radius: 9999px;
+      background-color: #7B889A;
+      flex-shrink: 0;
+      transition: background-color 150ms ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: var(--bg-open);
+      transition: transform 150ms ease;
+    }
+
+    .switch-input:checked + .switch-track {
+      background-color: var(--action);
+    }
+
+    .switch-input:checked + .switch-track::after {
+      transform: translateX(20px);
+    }
+
+    .switch-input:focus-visible + .switch-track {
+      outline: 2px solid var(--action);
+      outline-offset: 2px;
+    }
+
+    .text-link-inline {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+      align-self: flex-start;
+    }
+
+    .helper-copy {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 24px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="top-bar">
+      <a href="paciente-convite.html" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Voltar</span>
+      </a>
+      <a href="#" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Preciso de ajuda</span>
+      </a>
+    </header>
+
+    <main>
+      <h1 class="page-title">O que Helena pode ver</h1>
+
+      <div class="rows-list">
+        <label class="switch-row">
+          <span class="row-label">Humor e sono</span>
+          <input type="checkbox" class="switch-input" role="switch" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+        <label class="switch-row">
+          <span class="row-label">Remédio</span>
+          <input type="checkbox" class="switch-input" role="switch" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+        <label class="switch-row">
+          <span class="row-label">Áudios que eu gravar</span>
+          <input type="checkbox" class="switch-input" role="switch" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+        <label class="switch-row">
+          <span class="row-label">Dados do relógio</span>
+          <input type="checkbox" class="switch-input" role="switch">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="rows-list rows-list--spaced">
+        <label class="switch-row">
+          <span class="row-label">Transcrever minhas sessões</span>
+          <input type="checkbox" class="switch-input" role="switch">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <a href="#" class="text-link-inline">Como funciona</a>
+
+      <p class="helper-copy">Você pode mudar isso quando quiser.</p>
+
+      <a href="paciente-lembretes.html" class="btn-primary">Continuar</a>
+    </main>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

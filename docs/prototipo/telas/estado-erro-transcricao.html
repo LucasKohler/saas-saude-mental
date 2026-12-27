@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erro na transcrição — Marina Lopes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      width: 1280px;
+      min-height: 884px;
+      padding: 32px 48px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 720px 380px;
+      justify-content: space-between;
+      align-items: start;
+    }
+
+    .open-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 32px;
+      width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .body-text {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .text-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .right-column {
+      width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <a href="psicologo-paciente-linha-do-tempo.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Marina Lopes</span>
+    </a>
+
+    <header class="page-header">
+      <h1 class="page-title">Evolução de 15 de setembro</h1>
+    </header>
+
+    <main class="two-columns">
+      <section class="open-surface" aria-labelledby="error-title">
+        <h2 id="error-title" class="section-title">Não deu para transcrever a sessão</h2>
+        <p class="body-text">A gravação está salva e nenhum crédito foi usado.</p>
+        <div class="actions-row">
+          <button type="button" class="btn-primary">Tentar de novo</button>
+          <a href="#" class="text-link">Escrever a evolução</a>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <h2 class="section-title">Suas anotações</h2>
+        <p class="body-text">Chegou mais agitada do que na semana passada. Fala do prazo no trabalho e de noites curtas.</p>
+      </aside>
+    </main>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

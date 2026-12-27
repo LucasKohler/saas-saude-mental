@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprar créditos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-user {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+      text-decoration: none;
+    }
+
+    /* Background main area (psicologo-assinatura.html) */
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .open-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .credits-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .credits-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .credits-value {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .credits-note {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .surface-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .surface-row-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .switch-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      padding: 2px;
+      border-radius: 999px;
+      background-color: var(--line);
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--bg-open);
+    }
+
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .list-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .data-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 180px 110px;
+      align-items: center;
+      min-height: 56px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .row-name {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .row-detail {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .row-price {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .row-action-cell {
+      text-align: right;
+    }
+
+    .row-current-plan {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Dimmed overlay & 480px side panel */
+    .panel-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(26, 36, 51, 0.32);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .side-panel {
+      width: 480px;
+      min-height: 884px;
+      height: 100%;
+      background-color: var(--bg-open);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-close {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .panel-close:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Radio choice list */
+    .radio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+
+    .radio-option.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .radio-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background-color: var(--bg-open);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .radio-option.is-selected .radio-circle {
+      border-color: var(--action);
+      border-width: 2px;
+    }
+
+    .radio-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--action);
+    }
+
+    .radio-price {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .validity-note {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: -12px;
+    }
+
+    .payment-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .payment-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .payment-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .payment-method {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .panel-footer {
+      padding-top: 24px;
+    }
+
+    .btn-panel-primary {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-wrap">
+    <div class="app-shell" aria-hidden="true">
+      <nav class="nav-rail">
+        <div class="nav-links">
+          <span class="nav-link">Hoje</span>
+          <span class="nav-link">Agenda</span>
+          <span class="nav-link">Pacientes</span>
+          <span class="nav-link">Financeiro</span>
+        </div>
+        <span class="nav-user">Helena Prado</span>
+      </nav>
+
+      <main class="main-area">
+        <header class="page-header">
+          <h1 class="page-title">Conta</h1>
+        </header>
+
+        <div class="tabs-bar">
+          <span class="tab-item is-selected">Assinatura e créditos</span>
+          <span class="tab-item">Configurações</span>
+          <span class="tab-item">Histórico de acessos</span>
+          <span class="tab-item">Exportar e cancelar</span>
+        </div>
+
+        <section class="open-surface">
+          <div class="credits-top">
+            <div class="credits-info">
+              <div class="credits-value">32 créditos</div>
+              <p class="credits-note">Cada sessão transcrita usa 1 crédito.</p>
+            </div>
+            <span class="btn-primary">Comprar créditos</span>
+          </div>
+
+          <div class="surface-row">
+            <span class="surface-row-label">Recarregar quando chegar a 5</span>
+            <span class="switch-btn"><span class="switch-thumb"></span></span>
+          </div>
+        </section>
+
+        <div class="sections-stack">
+          <section class="list-section">
+            <h2 class="section-title">Plano</h2>
+            <div class="rows-list">
+              <div class="data-row">
+                <span class="row-name">Grátis</span>
+                <span class="row-detail">Até 3 pacientes</span>
+                <span class="row-price">R$ 0</span>
+                <div class="row-action-cell"></div>
+              </div>
+              <div class="data-row">
+                <span class="row-name">Completo</span>
+                <span class="row-detail">Pacientes sem limite</span>
+                <span class="row-price">R$ 69,90 por mês</span>
+                <div class="row-action-cell">
+                  <span class="row-current-plan">Seu plano</span>
+                </div>
+              </div>
+              <div class="data-row">
+                <span class="row-name">Clínica</span>
+                <span class="row-detail">Equipe e recepção</span>
+                <span class="row-price">R$ 349,90 por mês</span>
+                <div class="row-action-cell">
+                  <span class="text-action">Mudar</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="list-section">
+            <h2 class="section-title">Pagamento</h2>
+            <div class="rows-list">
+              <div class="data-row">
+                <span class="row-name">Pix automático</span>
+                <span class="row-detail">Próximo em 5 de outubro</span>
+                <span class="row-price"></span>
+                <div class="row-action-cell">
+                  <span class="text-action">Mudar</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="panel-backdrop">
+      <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="panel-top">
+          <header class="panel-header">
+            <h2 id="panel-title" class="panel-title">Comprar créditos</h2>
+            <a href="psicologo-assinatura.html" class="panel-close">Fechar</a>
+          </header>
+
+          <div class="radio-list" role="radiogroup" aria-label="Pacotes de créditos">
+            <button type="button" class="radio-option" role="radio" aria-checked="false">
+              <span class="radio-left">
+                <span class="radio-circle"></span>
+                <span>20 créditos</span>
+              </span>
+              <span class="radio-price">R$ 34,90</span>
+            </button>
+
+            <button type="button" class="radio-option is-selected" role="radio" aria-checked="true">
+              <span class="radio-left">
+                <span class="radio-circle"><span class="radio-dot"></span></span>
+                <span>50 créditos</span>
+              </span>
+              <span class="radio-price">R$ 69,90</span>
+            </button>
+
+            <button type="button" class="radio-option" role="radio" aria-checked="false">
+              <span class="radio-left">
+                <span class="radio-circle"></span>
+                <span>100 créditos</span>
+              </span>
+              <span class="radio-price">R$ 119,90</span>
+            </button>
+          </div>
+
+          <p class="validity-note">Valem por 12 meses.</p>
+
+          <div class="payment-row">
+            <div class="payment-left">
+              <span class="payment-label">Pagar com</span>
+              <span class="payment-method">Pix automático</span>
+            </div>
+            <a href="#" class="text-action">Mudar</a>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="btn-primary btn-panel-primary">Comprar 50 créditos</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

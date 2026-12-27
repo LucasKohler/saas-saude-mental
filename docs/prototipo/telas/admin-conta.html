@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fábio Nolasco — Suporte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --hour-line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+      --risk-fg: #A3262A;
+      --risk-bg: #FBECEC;
+      --pending: #855300;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, plain text links */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* 760px settings list with hairlines */
+    .settings-list {
+      width: 760px;
+      border-top: 1px solid var(--hour-line);
+      margin-bottom: 28px;
+    }
+
+    .settings-row {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hour-line);
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .row-label {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .row-value {
+      color: var(--text-primary);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-action {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .account-actions {
+      width: 760px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .risk-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--risk-fg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <a href="admin-contas.html" class="nav-link is-current" aria-current="page">Contas</a>
+        <a href="admin-cobrancas.html" class="nav-link">Cobranças</a>
+        <a href="admin-falhas.html" class="nav-link">Falhas</a>
+        <a href="admin-pedidos-de-dados.html" class="nav-link">Pedidos de dados</a>
+      </div>
+      <div class="nav-user">Suporte</div>
+    </nav>
+
+    <main class="main-area">
+      <a href="admin-contas.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Contas</span>
+      </a>
+
+      <header class="page-header">
+        <h1 class="page-title">Fábio Nolasco</h1>
+      </header>
+
+      <section class="settings-list" aria-label="Detalhes da conta">
+        <div class="settings-row">
+          <div class="row-label">CRP</div>
+          <div class="row-value">05/52007</div>
+          <div><a href="#" class="text-action">Abrir consulta do CRP</a></div>
+        </div>
+
+        <div class="settings-row">
+          <div class="row-label">E-mail</div>
+          <div class="row-value">fabio@exemplo.com</div>
+          <div></div>
+        </div>
+
+        <div class="settings-row">
+          <div class="row-label">Plano</div>
+          <div class="row-value">Grátis</div>
+          <div><a href="#" class="text-action">Mudar</a></div>
+        </div>
+
+        <div class="settings-row">
+          <div class="row-label">Créditos</div>
+          <div class="row-value">5</div>
+          <div><a href="#" class="text-action">Ajustar</a></div>
+        </div>
+
+        <div class="settings-row">
+          <div class="row-label">Criada em</div>
+          <div class="row-value">14 de setembro</div>
+          <div></div>
+        </div>
+      </section>
+
+      <div class="account-actions">
+        <button type="button" class="btn-primary">Confirmar CRP</button>
+        <a href="#" class="risk-action">Suspender conta</a>
+      </div>
+    </main>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

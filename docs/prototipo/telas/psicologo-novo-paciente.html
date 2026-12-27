@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novo paciente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, identical to psicologo-hoje.html */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .form-column {
+      width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .field-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      background-color: var(--bg-open);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .field-input:focus {
+      border: 2px solid var(--action);
+      padding: 0 13px;
+    }
+
+    .choices-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .choice-chip.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+      padding: 0 17px;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .text-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link is-current" aria-current="page">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link">Financeiro</a>
+      </div>
+      <div class="nav-user">Helena Prado</div>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Novo paciente</h1>
+      </header>
+
+      <form class="form-column" action="#" method="post">
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="nome">Nome</label>
+            <input class="field-input" id="nome" name="nome" type="text" value="Marina Lopes">
+          </div>
+          <div class="field">
+            <label class="field-label" for="whatsapp">WhatsApp</label>
+            <input class="field-input" id="whatsapp" name="whatsapp" type="tel" value="(21) 90000-0000">
+          </div>
+        </div>
+
+        <section class="section-group" aria-label="O que registrar">
+          <h2 class="section-title">O que registrar</h2>
+          <div class="choices-wrap" role="group" aria-label="O que registrar">
+            <button type="button" class="choice-chip is-selected" aria-pressed="true">Humor e sono</button>
+            <button type="button" class="choice-chip is-selected" aria-pressed="true">Remédio</button>
+            <button type="button" class="choice-chip" aria-pressed="false">Foco e rebote</button>
+            <button type="button" class="choice-chip" aria-pressed="false">Pensamentos</button>
+            <button type="button" class="choice-chip" aria-pressed="false">Cartão DBT</button>
+          </div>
+        </section>
+
+        <section class="section-group" aria-label="Frequência">
+          <h2 class="section-title">Frequência</h2>
+          <div class="choices-wrap" role="radiogroup" aria-label="Frequência">
+            <button type="button" class="choice-chip is-selected" aria-checked="true">Todo dia</button>
+            <button type="button" class="choice-chip" aria-checked="false">Dias úteis</button>
+            <button type="button" class="choice-chip" aria-checked="false">Só na véspera da sessão</button>
+          </div>
+        </section>
+
+        <section class="section-group" aria-label="Sinais de alerta">
+          <h2 class="section-title">Sinais de alerta</h2>
+          <div class="form-stack">
+            <input class="field-input" id="sinal-1" name="sinal1" type="text" value="Gastei mais do que devia" aria-label="Sinal 1">
+            <input class="field-input" id="sinal-2" name="sinal2" type="text" value="Dormi pouco e acordei com energia" aria-label="Sinal 2">
+            <input class="field-input" id="sinal-3" name="sinal3" type="text" value="Discuti com alguém" aria-label="Sinal 3">
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Enviar convite</button>
+          <a href="#" class="text-link">Ver a mensagem</a>
+        </div>
+      </form>
+    </main>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

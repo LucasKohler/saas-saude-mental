@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ativar código de acesso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .auth-page {
+      width: 100%;
+      min-height: 884px;
+      padding-top: 120px;
+      padding-bottom: 48px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .auth-column {
+      width: 400px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .auth-description {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .qr-wrap {
+      width: 200px;
+      height: 200px;
+      background-color: #FFFFFF;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .qr-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .auth-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+      align-self: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .auth-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .code-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .code-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .code-box {
+      width: 100%;
+      height: 56px;
+      background-color: var(--bg-open);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      text-align: center;
+      outline: none;
+    }
+
+    .code-box.is-focused,
+    .code-box:focus {
+      border: 2px solid var(--action);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-column">
+      <h1 class="page-title">Ativar código de acesso</h1>
+      <p class="auth-description">Leia a imagem com o seu aplicativo autenticador.</p>
+
+      <div class="qr-wrap">
+        <svg class="qr-svg" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="Código QR para aplicativo autenticador">
+          <rect width="21" height="21" fill="#FFFFFF" />
+          <g fill="#000000">
+            <!-- Top-left finder -->
+            <path d="M0,0 h7 v7 h-7 z M1,1 v5 h5 v-5 z M2,2 h3 v3 h-3 z" fill-rule="evenodd" />
+            <!-- Top-right finder -->
+            <path d="M14,0 h7 v7 h-7 z M15,1 v5 h5 v-5 z M16,2 h3 v3 h-3 z" fill-rule="evenodd" />
+            <!-- Bottom-left finder -->
+            <path d="M0,14 h7 v7 h-7 z M1,15 v5 h5 v-5 z M2,16 h3 v3 h-3 z" fill-rule="evenodd" />
+            <!-- Timing & data modules -->
+            <rect x="8" y="0" width="1" height="1" /><rect x="10" y="0" width="2" height="1" />
+            <rect x="9" y="1" width="1" height="2" /><rect x="12" y="1" width="1" height="2" />
+            <rect x="8" y="3" width="1" height="1" /><rect x="10" y="3" width="2" height="1" />
+            <rect x="8" y="5" width="2" height="1" /><rect x="11" y="5" width="2" height="1" />
+            <rect x="8" y="6" width="1" height="1" /><rect x="10" y="6" width="1" height="1" /><rect x="12" y="6" width="1" height="1" />
+            <rect x="0" y="8" width="2" height="1" /><rect x="3" y="8" width="2" height="1" /><rect x="6" y="8" width="1" height="1" />
+            <rect x="8" y="8" width="3" height="1" /><rect x="12" y="8" width="2" height="1" /><rect x="16" y="8" width="2" height="1" /><rect x="19" y="8" width="2" height="1" />
+            <rect x="1" y="9" width="2" height="1" /><rect x="4" y="9" width="3" height="1" /><rect x="9" y="9" width="1" height="2" /><rect x="11" y="9" width="2" height="1" /><rect x="15" y="9" width="2" height="1" /><rect x="18" y="9" width="2" height="1" />
+            <rect x="0" y="10" width="1" height="2" /><rect x="2" y="10" width="2" height="1" /><rect x="6" y="10" width="2" height="1" /><rect x="10" y="10" width="2" height="1" /><rect x="14" y="10" width="1" height="2" /><rect x="17" y="10" width="3" height="1" />
+            <rect x="2" y="11" width="1" height="2" /><rect x="4" y="11" width="2" height="1" /><rect x="7" y="11" width="2" height="1" /><rect x="11" y="11" width="2" height="2" /><rect x="15" y="11" width="2" height="1" /><rect x="19" y="11" width="2" height="1" />
+            <rect x="0" y="12" width="1" height="1" /><rect x="3" y="12" width="2" height="1" /><rect x="6" y="12" width="1" height="1" /><rect x="8" y="12" width="2" height="1" /><rect x="16" y="12" width="2" height="1" /><rect x="20" y="12" width="1" height="1" />
+            <rect x="8" y="14" width="2" height="1" /><rect x="11" y="14" width="1" height="2" /><rect x="13" y="14" width="3" height="1" /><rect x="17" y="14" width="2" height="1" /><rect x="20" y="14" width="1" height="1" />
+            <rect x="9" y="15" width="1" height="2" /><rect x="12" y="15" width="2" height="1" /><rect x="15" y="15" width="1" height="2" /><rect x="18" y="15" width="2" height="1" />
+            <rect x="8" y="16" width="1" height="2" /><rect x="11" y="16" width="2" height="1" /><rect x="14" y="16" width="1" height="1" /><rect x="16" y="16" width="3" height="1" /><rect x="20" y="16" width="1" height="2" />
+            <rect x="10" y="17" width="2" height="1" /><rect x="13" y="17" width="2" height="2" /><rect x="17" y="17" width="2" height="1" />
+            <rect x="8" y="18" width="2" height="1" /><rect x="11" y="18" width="1" height="2" /><rect x="16" y="18" width="2" height="2" /><rect x="19" y="18" width="2" height="1" />
+            <rect x="8" y="20" width="2" height="1" /><rect x="12" y="20" width="3" height="1" /><rect x="18" y="20" width="3" height="1" />
+          </g>
+        </svg>
+      </div>
+
+      <a href="#" class="auth-link">Digitar a chave</a>
+
+      <form class="auth-form" action="#" method="post">
+        <div class="code-group">
+          <label class="field-label" for="digit-1">Código que apareceu</label>
+          <div class="code-row" role="group" aria-label="Código que apareceu">
+            <input class="code-box is-focused" id="digit-1" type="text" inputmode="numeric" maxlength="1" value="" aria-label="Dígito 1" autofocus>
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" value="" aria-label="Dígito 2">
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" value="" aria-label="Dígito 3">
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" value="" aria-label="Dígito 4">
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" value="" aria-label="Dígito 5">
+            <input class="code-box" type="text" inputmode="numeric" maxlength="1" value="" aria-label="Dígito 6">
+          </div>
+        </div>
+
+        <button class="btn-primary" type="submit">Ativar</button>
+      </form>
+    </div>
+  </main>
+<script src="nav.js"></script>
+</body>
+</html>

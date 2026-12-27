@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoje — Terça, 15 de setembro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --pending: #855300;
+    }
+
+    html, body {
+      width: 390px;
+      min-height: 884px;
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-shell {
+      width: 390px;
+      min-height: 884px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .main-content {
+      padding: 32px 20px 0 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .offline-line {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--pending);
+      margin-bottom: 24px;
+    }
+
+    /* Vertical path of moments */
+    .path {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .path::before {
+      content: "";
+      position: absolute;
+      left: 72px;
+      top: 16px;
+      bottom: 16px;
+      width: 1px;
+      background-color: var(--line);
+    }
+
+    .moment-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      align-items: baseline;
+      min-height: 48px;
+    }
+
+    .moment-row--open {
+      align-items: baseline;
+    }
+
+    .moment-label {
+      padding-right: 12px;
+      text-align: right;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .moment-row--open .moment-label {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .moment-body {
+      padding: 12px 0 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .moment-body--stack {
+      align-items: center;
+    }
+
+    .moment-task-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .moment-sub {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .moment-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .moment-task {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .icon {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Open item — only white surface on the page */
+    .open-wrap {
+      padding-left: 14px;
+    }
+
+    .open-card {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .open-title {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .link-mic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    /* Next session row, separated by larger gap */
+    .session-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 52px;
+    }
+
+    .session-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .session-title {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .session-time {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .session-offline {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    /* Fixed bottom section */
+    .bottom-dock {
+      background-color: var(--bg-page);
+      padding: 12px 20px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-help {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      margin: 0 -20px;
+      padding: 4px 8px 12px 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 52px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+    }
+
+    .nav-item.is-current {
+      color: var(--action);
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <main class="main-content">
+      <h1 class="page-title">Terça, 15 de setembro</h1>
+      <p class="offline-line">Sem internet. Seus registros ficam salvos aqui e são enviados depois.</p>
+
+      <section class="path" aria-label="Percurso do dia">
+        <!-- Manhã -->
+        <div class="moment-row">
+          <span class="moment-label">Manhã</span>
+          <div class="moment-body">
+            <span class="moment-done">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Remédio tomado às 08:10</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Agora -->
+        <div class="moment-row moment-row--open">
+          <span class="moment-label">Agora</span>
+          <div class="open-wrap">
+            <article class="open-card">
+              <h2 class="open-title">Como você está?</h2>
+              <a href="paciente-diario.html" class="btn-primary">Fazer registro</a>
+              <a href="#" class="link-mic">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="12" rx="3" />
+                  <path d="M5 10a7 7 0 0 0 14 0" />
+                  <line x1="12" y1="17" x2="12" y2="22" />
+                  <line x1="8" y1="22" x2="16" y2="22" />
+                </svg>
+                <span>Gravar um pensamento</span>
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <!-- Depois -->
+        <div class="moment-row">
+          <span class="moment-label">Depois</span>
+          <a href="#" class="moment-body moment-body--stack">
+            <span class="moment-task-group">
+              <span class="moment-task">Caminhar 20 minutos</span>
+              <span class="moment-sub">Até domingo</span>
+            </span>
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#556277" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Session confirmation row -->
+      <section class="session-row" aria-label="Próxima sessão">
+        <div class="session-info">
+          <span class="session-title">Sessão com Helena</span>
+          <span class="session-time">Terça que vem, 14:00</span>
+        </div>
+        <span class="session-offline">Precisa de internet</span>
+      </section>
+    </main>
+
+    <div class="bottom-dock">
+      <a href="#" class="btn-help">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Preciso de ajuda agora</span>
+      </a>
+
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <a href="paciente-hoje.html" class="nav-item is-current" aria-current="page">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.5" />
+          </svg>
+          <span>Hoje</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <polyline points="8 12 11 15 16 9" />
+          </svg>
+          <span>Tarefas</span>
+        </a>
+        <a href="paciente-historico.html" class="nav-item">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15.5 14" />
+          </svg>
+          <span>Histórico</span>
+        </a>
+        <a href="paciente-perfil.html" class="nav-item">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          <span>Perfil</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

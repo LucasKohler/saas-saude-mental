@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartão de hoje</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      padding: 16px 20px 32px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 12px;
+    }
+
+    .top-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .icon {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-title--spaced {
+      margin-top: 28px;
+    }
+
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .scale-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .scale-choices {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .square-choice {
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .square-choice.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .wrap-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .choice-btn {
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .choice-btn.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="top-bar">
+      <a href="paciente-hoje.html" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Hoje</span>
+      </a>
+      <a href="#" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Preciso de ajuda</span>
+      </a>
+    </header>
+
+    <main>
+      <h1 class="page-title">Cartão de hoje</h1>
+
+      <h2 class="section-title">Impulsos</h2>
+      <div class="rows-list">
+        <div class="scale-row">
+          <span class="row-label">De me machucar</span>
+          <div class="scale-choices" role="group" aria-label="De me machucar">
+            <button type="button" class="square-choice" aria-pressed="false">0</button>
+            <button type="button" class="square-choice is-selected" aria-pressed="true">1</button>
+            <button type="button" class="square-choice" aria-pressed="false">2</button>
+            <button type="button" class="square-choice" aria-pressed="false">3</button>
+            <button type="button" class="square-choice" aria-pressed="false">4</button>
+            <button type="button" class="square-choice" aria-pressed="false">5</button>
+          </div>
+        </div>
+        <div class="scale-row">
+          <span class="row-label">De beber</span>
+          <div class="scale-choices" role="group" aria-label="De beber">
+            <button type="button" class="square-choice is-selected" aria-pressed="true">0</button>
+            <button type="button" class="square-choice" aria-pressed="false">1</button>
+            <button type="button" class="square-choice" aria-pressed="false">2</button>
+            <button type="button" class="square-choice" aria-pressed="false">3</button>
+            <button type="button" class="square-choice" aria-pressed="false">4</button>
+            <button type="button" class="square-choice" aria-pressed="false">5</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title section-title--spaced">Emoções</h2>
+      <div class="rows-list">
+        <div class="scale-row">
+          <span class="row-label">Raiva</span>
+          <div class="scale-choices" role="group" aria-label="Raiva">
+            <button type="button" class="square-choice" aria-pressed="false">0</button>
+            <button type="button" class="square-choice" aria-pressed="false">1</button>
+            <button type="button" class="square-choice" aria-pressed="false">2</button>
+            <button type="button" class="square-choice is-selected" aria-pressed="true">3</button>
+            <button type="button" class="square-choice" aria-pressed="false">4</button>
+            <button type="button" class="square-choice" aria-pressed="false">5</button>
+          </div>
+        </div>
+        <div class="scale-row">
+          <span class="row-label">Vergonha</span>
+          <div class="scale-choices" role="group" aria-label="Vergonha">
+            <button type="button" class="square-choice" aria-pressed="false">0</button>
+            <button type="button" class="square-choice" aria-pressed="false">1</button>
+            <button type="button" class="square-choice is-selected" aria-pressed="true">2</button>
+            <button type="button" class="square-choice" aria-pressed="false">3</button>
+            <button type="button" class="square-choice" aria-pressed="false">4</button>
+            <button type="button" class="square-choice" aria-pressed="false">5</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title section-title--spaced">Habilidades que usei</h2>
+      <div class="wrap-choices" role="group" aria-label="Habilidades que usei">
+        <button type="button" class="choice-btn" aria-pressed="false">Água fria no rosto</button>
+        <button type="button" class="choice-btn is-selected" aria-pressed="true">Observar sem julgar</button>
+        <button type="button" class="choice-btn is-selected" aria-pressed="true">Ação oposta</button>
+        <button type="button" class="choice-btn" aria-pressed="false">Pedir ajuda</button>
+      </div>
+
+      <button type="button" class="btn-primary">Salvar cartão</button>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.scale-choices').forEach(function (group) {
+      var btns = group.querySelectorAll('.square-choice');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (other) {
+            other.classList.remove('is-selected');
+            other.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+    });
+
+    document.querySelectorAll('.wrap-choices .choice-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isSelected = btn.classList.toggle('is-selected');
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+    });
+  </script>
+<script src="nav.js"></script>
+</body>
+</html>

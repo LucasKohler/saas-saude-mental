@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Marina Lopes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+      --sleep: #4F6B3F;
+      --risk-fg: #A3262A;
+      --risk-bg: #FBECEC;
+      --pending: #855300;
+    }
+
+    html, body {
+      width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-container {
+      width: 1080px;
+      margin: 0 auto;
+      padding: 48px 0 64px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Title row */
+    .report-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .title-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .title-age {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-expiry {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .header-subtitle {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section typography */
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    /* O que mudou */
+    .changes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .change-line {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dominant open white surface: 480px tall */
+    .chart-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 24px 28px 20px 28px;
+      height: 480px;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .timeline-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Two columns directly on the page */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .data-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .data-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .row-label {
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-value {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Footer note */
+    .footer-note {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-container">
+    <header class="report-header">
+      <div class="title-row">
+        <div class="title-left">
+          <h1 class="page-title">Marina Lopes</h1>
+          <span class="title-age">34 anos</span>
+        </div>
+        <span class="header-expiry">Disponível até 22 de setembro</span>
+      </div>
+      <p class="header-subtitle">18 de junho a 15 de setembro. Registros feitos pela paciente.</p>
+    </header>
+
+    <section aria-labelledby="sec-mudou">
+      <h2 id="sec-mudou" class="section-title">O que mudou</h2>
+      <div class="changes-list">
+        <p class="change-line">Sono caiu de 7 para 4 horas entre 10 e 12 de setembro.</p>
+        <p class="change-line">Elevação chegou a 4 de 4 em 12 de setembro, com depressão 2 de 4 no mesmo dia.</p>
+        <p class="change-line">Não tomou o remédio em 11 e 12 de setembro.</p>
+      </div>
+    </section>
+
+    <section class="chart-surface" aria-label="Gráfico de humor, sono e remédio de 90 dias">
+      <!--
+        viewBox: 0 0 1024 436 (exact 1:1 with 1080 - 56 = 1024px, 480 - 44 = 436px)
+        Plot area: x = 92..940 (89 intervals of 9.52809px for 90 days: idx 0 = 18 jun, idx 89 = 15 set)
+        Right direct labels: x = 950
+        Bands:
+          - Humor: y = 24..184 (estável = 104, step = 20px per unit; +4 -> 24, -4 -> 184)
+          - Sono: y = 228..324 (8 h -> 228, 6 h -> 276, 4 h -> 324; step = 24px per hour)
+          - Remédio: y = 372 (6x6 squares)
+          - Date axis: y = 416
+      -->
+      <svg id="chart-90d" class="timeline-svg" viewBox="0 0 1024 436" role="img" aria-label="Gráfico de 90 dias de humor, sono e medicação de 18 jun a 15 set">
+        <g font-family="Hanken Grotesk, sans-serif">
+          <!-- BAND: Humor -->
+          <text x="0" y="28" font-size="14" font-weight="600" fill="#1A2433">Humor</text>
+          <text x="76" y="28" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">+4</text>
+          <text x="76" y="109" font-size="14" font-weight="400" fill="#556277" text-anchor="end">estável</text>
+          <text x="76" y="188" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">−4</text>
+
+          <!-- Humor centre line -->
+          <line x1="92" y1="104" x2="940" y2="104" stroke="#CBD5DF" stroke-width="1" />
+
+          <!-- Direct series labels -->
+          <text x="950" y="88" font-size="14" font-weight="500" fill="#2D4F7C">elevação</text>
+          <text x="950" y="112" font-size="14" font-weight="400" fill="#2D4F7C">depressão</text>
+
+          <!-- BAND: Sono -->
+          <text x="0" y="232" font-size="14" font-weight="600" fill="#1A2433">Sono</text>
+          <text x="76" y="232" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">8 h</text>
+          <text x="76" y="280" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">6 h</text>
+          <text x="76" y="328" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">4 h</text>
+
+          <!-- Sono baseline (4 h) -->
+          <line x1="92" y1="324" x2="940" y2="324" stroke="#CBD5DF" stroke-width="1" />
+
+          <!-- BAND: Remédio -->
+          <text x="0" y="377" font-size="14" font-weight="600" fill="#1A2433">Remédio</text>
+
+          <!-- Series containers populated deterministically -->
+          <g id="chart-series"></g>
+
+          <!-- Date axis labels -->
+          <g font-size="14" font-weight="400" fill="#556277" text-anchor="middle" style="font-variant-numeric: tabular-nums;">
+            <text x="92" y="416">18 jun</text>
+            <text x="225.4" y="416">2 jul</text>
+            <text x="358.8" y="416">16 jul</text>
+            <text x="492.2" y="416">30 jul</text>
+            <text x="625.6" y="416">13 ago</text>
+            <text x="759.0" y="416">27 ago</text>
+            <text x="892.4" y="416">10 set</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="two-columns" aria-label="Medicação e escalas">
+      <div>
+        <h2 class="section-title">Remédio</h2>
+        <div class="data-list">
+          <div class="data-row">
+            <span class="row-label">Lítio, 600 mg, pela manhã</span>
+            <span class="row-value">Tomou em 84 de 90 dias</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Escalas</h2>
+        <div class="data-list">
+          <div class="data-row">
+            <span class="row-label">PHQ-9, 1 de setembro</span>
+            <span class="row-value">8, leve</span>
+          </div>
+          <div class="data-row">
+            <span class="row-label">PHQ-9, 18 de agosto</span>
+            <span class="row-value">12, moderada</span>
+          </div>
+          <div class="data-row">
+            <span class="row-label">PHQ-9, 21 de julho</span>
+            <span class="row-value">9, leve</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-sinais">
+      <h2 id="sec-sinais" class="section-title">Sinais que ela acompanha</h2>
+      <div class="data-list">
+        <div class="data-row">
+          <span class="row-label">Gastei mais do que devia</span>
+          <span class="row-value">12 e 13 de setembro</span>
+        </div>
+        <div class="data-row">
+          <span class="row-label">Dormi pouco e acordei com energia</span>
+          <span class="row-value">11, 12 e 13 de setembro</span>
+        </div>
+        <div class="data-row">
+          <span class="row-label">Discuti com alguém</span>
+          <span class="row-value">Nenhum dia</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">Psicóloga: Helena Prado, CRP 05/41872</p>
+  </main>
+
+  <script>
+    (function () {
+      var ns = 'http://www.w3.org/2000/svg';
+      var container = document.getElementById('chart-series');
+      if (!container) return;
+
+      // 90 days: idx 0 = 18 jun .. idx 89 = 15 set
+      // idx 84 = 10 set, 85 = 11 set, 86 = 12 set, 87 = 13 set, 88 = 14 set, 89 = 15 set
+      var elev = [
+        0,0,1,0,0,0,1,0,0,0, 0,1,0,0,0,0,1,0,0,0,
+        0,0,1,0,0,0,0,1,0,0, 0,0,0,1,0,0,0,0,0,0,
+        0,1,0,0,0,0,0,0,1,0, 0,0,0,0,0,0,0,0,0,0,
+        0,0,1,0,0,0,0,1,0,0, 1,1,0,0,0,0,1,0,0,0,
+        0,0,1,0,1,2,4,3,2,1
+      ];
+
+      var depr = [
+        0,1,0,0,1,0,0,0,1,0, 0,0,1,0,0,0,0,1,0,0,
+        1,0,0,1,0,0,0,0,1,0, 0,1,1,0,0,1,0,0,1,0,
+        0,0,1,0,0,1,0,0,0,1, 0,0,1,0,0,1,1,2,1,1,
+        2,1,1,1,0,1,0,0,0,1, 0,0,1,0,0,0,1,0,0,0,
+        1,0,0,0,0,0,2,3,1,0
+      ];
+
+      var sono = [
+        7.0,7.0,7.5,7.0,6.5,7.0,7.0,7.5,7.0,7.0,
+        6.5,7.0,7.0,7.0,7.5,7.0,7.0,6.5,7.0,7.0,
+        7.0,7.5,7.0,7.0,6.5,7.0,7.0,7.0,7.5,7.0,
+        7.0,6.5,7.0,7.5,7.0,7.0,6.5,7.0,7.0,7.0,
+        7.5,7.0,7.0,6.5,7.0,7.0,7.5,7.0,7.0,7.0,
+        6.5,7.0,7.0,7.0,6.5,6.5,6.0,6.0,6.5,6.0,
+        6.5,6.5,7.0,7.0,7.0,6.5,7.0,7.5,7.0,7.0,
+        7.0,6.5,7.0,7.0,7.0,7.5,7.0,7.0,7.0,6.5,
+        7.0,7.0,7.0,7.0,6.0,5.0,4.0,4.0,5.0,6.0
+      ];
+
+      // 6 missed days out of 90 (so 84 taken), including 4 ago (47), 11 set (85) and 12 set (86)
+      var missed = { 19: true, 37: true, 47: true, 54: true, 85: true, 86: true };
+
+      var xStart = 92;
+      var xStep = 848 / 89;
+
+      function xAt(i) {
+        return (xStart + i * xStep).toFixed(1);
+      }
+
+      function yElev(v) {
+        return (104 - v * 20).toFixed(1);
+      }
+
+      function yDepr(v) {
+        return (104 + v * 20).toFixed(1);
+      }
+
+      function ySono(h) {
+        return (324 - (h - 4) * 24).toFixed(1);
+      }
+
+      function el(tag, attrs) {
+        var node = document.createElementNS(ns, tag);
+        for (var k in attrs) {
+          node.setAttribute(k, attrs[k]);
+        }
+        return node;
+      }
+
+      // Polylines
+      var elevPts = [];
+      var deprPts = [];
+      var sonoPts = [];
+
+      for (var i = 0; i < 90; i++) {
+        var x = xAt(i);
+        elevPts.push(x + ',' + yElev(elev[i]));
+        deprPts.push(x + ',' + yDepr(depr[i]));
+        sonoPts.push(x + ',' + ySono(sono[i]));
+      }
+
+      container.appendChild(el('polyline', {
+        fill: 'none',
+        stroke: '#2D4F7C',
+        'stroke-width': '2',
+        points: elevPts.join(' ')
+      }));
+
+      container.appendChild(el('polyline', {
+        fill: 'none',
+        stroke: '#2D4F7C',
+        'stroke-width': '2',
+        'stroke-dasharray': '5 4',
+        points: deprPts.join(' ')
+      }));
+
+      container.appendChild(el('polyline', {
+        fill: 'none',
+        stroke: '#4F6B3F',
+        'stroke-width': '2',
+        points: sonoPts.join(' ')
+      }));
+
+      // Square markers
+      for (var i = 0; i < 90; i++) {
+        var cx = xStart + i * xStep;
+
+        // Elevation marker (4x4)
+        container.appendChild(el('rect', {
+          x: (cx - 2).toFixed(1),
+          y: (parseFloat(yElev(elev[i])) - 2).toFixed(1),
+          width: '4',
+          height: '4',
+          fill: '#2D4F7C'
+        }));
+
+        // Depression marker (4x4 outlined when non-zero or at end)
+        if (depr[i] > 0 || i === 89) {
+          container.appendChild(el('rect', {
+            x: (cx - 2).toFixed(1),
+            y: (parseFloat(yDepr(depr[i])) - 2).toFixed(1),
+            width: '4',
+            height: '4',
+            fill: '#FFFFFF',
+            stroke: '#2D4F7C',
+            'stroke-width': '1.5'
+          }));
+        }
+
+        // Sono marker (4x4 moss)
+        container.appendChild(el('rect', {
+          x: (cx - 2).toFixed(1),
+          y: (parseFloat(ySono(sono[i])) - 2).toFixed(1),
+          width: '4',
+          height: '4',
+          fill: '#4F6B3F'
+        }));
+
+        // Remédio square (6x6)
+        if (missed[i]) {
+          container.appendChild(el('rect', {
+            x: (cx - 3).toFixed(1),
+            y: '369',
+            width: '6',
+            height: '6',
+            fill: '#FFFFFF',
+            stroke: '#2D4F7C',
+            'stroke-width': '1.5'
+          }));
+        } else {
+          container.appendChild(el('rect', {
+            x: (cx - 3).toFixed(1),
+            y: '369',
+            width: '6',
+            height: '6',
+            fill: '#2D4F7C'
+          }));
+        }
+      }
+    })();
+  </script>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda — 14 a 18 de setembro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --hour-line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+      --risk-fg: #A3262A;
+      --risk-bg: #FBECEC;
+      --pending: #855300;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, identical to psicologo-hoje.html */
+    .nav-rail {
+      width: 200px;
+      height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 24px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--hour-line);
+      border-radius: 8px;
+      background-color: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .today-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .today-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Open white surface for week grid */
+    .agenda-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 20px 24px 24px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .week-grid-header {
+      display: grid;
+      grid-template-columns: 64px repeat(5, 1fr);
+      border-bottom: 1px solid var(--hour-line);
+    }
+
+    .day-col-header {
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+
+    .day-col-header.is-today {
+      background-color: var(--quiet-fill);
+      color: var(--text-primary);
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .week-grid-body {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px repeat(5, 1fr);
+      /* 12 hours: 08:00 to 19:00, 52px per hour = 624px */
+      height: 624px;
+    }
+
+    .hours-col {
+      position: relative;
+    }
+
+    .hour-label {
+      height: 52px;
+      padding-right: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      transform: translateY(-10px);
+    }
+
+    .hairlines-layer {
+      position: absolute;
+      left: 64px;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+    }
+
+    .hour-hairline {
+      height: 52px;
+      border-bottom: 1px solid var(--hour-line);
+    }
+
+    .hour-hairline:last-child {
+      border-bottom: none;
+    }
+
+    .day-col {
+      position: relative;
+      height: 624px;
+    }
+
+    .day-col.is-today {
+      background-color: var(--quiet-fill);
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    .session-block {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      z-index: 2;
+      background-color: var(--quiet-fill);
+      border-radius: 10px;
+      padding: 4px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .day-col.is-today .session-block {
+      background-color: var(--bg-open);
+    }
+
+    .session-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--text-primary);
+    }
+
+    .session-time {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .session-name {
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .session-pending {
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--pending);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link is-current" aria-current="page">Agenda</a>
+        <a href="psicologo-paciente-linha-do-tempo.html" class="nav-link">Pacientes</a>
+        <a href="#" class="nav-link">Financeiro</a>
+      </div>
+      <div class="nav-user">Helena Prado</div>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div class="header-left">
+          <h1 class="page-title">14 a 18 de setembro</h1>
+          <div class="week-nav">
+            <button type="button" class="icon-btn" aria-label="Semana anterior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" aria-label="Próxima semana">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <a href="psicologo-hoje.html" class="today-link">Hoje</a>
+        </div>
+        <a href="#" class="btn-primary">Marcar sessão</a>
+      </header>
+
+      <section class="agenda-surface" aria-label="Agenda da semana">
+        <div class="week-grid-header">
+          <div></div>
+          <div class="day-col-header">seg 14</div>
+          <div class="day-col-header is-today">ter 15</div>
+          <div class="day-col-header">qua 16</div>
+          <div class="day-col-header">qui 17</div>
+          <div class="day-col-header">sex 18</div>
+        </div>
+
+        <div class="week-grid-body">
+          <div class="hairlines-layer" aria-hidden="true">
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+          </div>
+
+          <div class="hours-col" aria-hidden="true">
+            <div class="hour-label">08:00</div>
+            <div class="hour-label">09:00</div>
+            <div class="hour-label">10:00</div>
+            <div class="hour-label">11:00</div>
+            <div class="hour-label">12:00</div>
+            <div class="hour-label">13:00</div>
+            <div class="hour-label">14:00</div>
+            <div class="hour-label">15:00</div>
+            <div class="hour-label">16:00</div>
+            <div class="hour-label">17:00</div>
+            <div class="hour-label">18:00</div>
+            <div class="hour-label">19:00</div>
+          </div>
+
+          <!-- seg 14 -->
+          <div class="day-col" aria-label="seg 14">
+            <div class="session-block" style="top: 106px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">10:00</span>
+                <span class="session-name">Rafael Moura</span>
+              </div>
+            </div>
+            <div class="session-block" style="top: 418px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">16:00</span>
+                <span class="session-name">Joana Prates</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ter 15 -->
+          <div class="day-col is-today" aria-label="ter 15">
+            <div class="session-block" style="top: 54px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">09:00</span>
+                <span class="session-name">Caio Ramos</span>
+              </div>
+            </div>
+            <div class="session-block" style="top: 106px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">10:00</span>
+                <span class="session-name">Beatriz Nunes</span>
+              </div>
+            </div>
+            <div class="session-block" style="top: 314px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">14:00</span>
+                <span class="session-name">Marina Lopes</span>
+              </div>
+            </div>
+            <div class="session-block" style="top: 392px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">15:30</span>
+                <span class="session-name">Otávio Reis</span>
+              </div>
+            </div>
+            <div class="session-block" style="top: 470px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">17:00</span>
+                <span class="session-name">Lívia Duarte</span>
+              </div>
+              <div class="session-pending">Não confirmou</div>
+            </div>
+          </div>
+
+          <!-- qua 16 -->
+          <div class="day-col" aria-label="qua 16">
+            <div class="session-block" style="top: 158px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">11:00</span>
+                <span class="session-name">Tiago Senna</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- qui 17 -->
+          <div class="day-col" aria-label="qui 17">
+            <div class="session-block" style="top: 54px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">09:00</span>
+                <span class="session-name">Paula Meireles</span>
+              </div>
+            </div>
+            <div class="session-block" style="top: 314px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">14:00</span>
+                <span class="session-name">Davi Coelho</span>
+              </div>
+              <div class="session-pending">Não pagou</div>
+            </div>
+            <div class="session-block" style="top: 522px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">18:00</span>
+                <span class="session-name">Nina Arantes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- sex 18 -->
+          <div class="day-col" aria-label="sex 18">
+            <div class="session-block" style="top: 106px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">10:00</span>
+                <span class="session-name">Bruno Teles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

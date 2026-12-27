@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O que passou pela sua cabeça?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      padding: 16px 20px 32px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 12px;
+    }
+
+    .top-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .icon {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 64px;
+      text-wrap: balance;
+    }
+
+    .recording-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 64px;
+    }
+
+    .timer-display {
+      font-size: 48px;
+      line-height: 56px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .level-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 40px;
+    }
+
+    .level-bar {
+      width: 2px;
+      border-radius: 1px;
+      background-color: var(--action);
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="top-bar">
+      <a href="paciente-hoje.html" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Hoje</span>
+      </a>
+      <a href="#" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Preciso de ajuda</span>
+      </a>
+    </header>
+
+    <main>
+      <h1 class="page-title">O que passou pela sua cabeça?</h1>
+
+      <div class="recording-block">
+        <div class="timer-display">0:12</div>
+        <div class="level-bars" aria-hidden="true">
+          <span class="level-bar" style="height: 8px;"></span>
+          <span class="level-bar" style="height: 14px;"></span>
+          <span class="level-bar" style="height: 10px;"></span>
+          <span class="level-bar" style="height: 22px;"></span>
+          <span class="level-bar" style="height: 30px;"></span>
+          <span class="level-bar" style="height: 18px;"></span>
+          <span class="level-bar" style="height: 26px;"></span>
+          <span class="level-bar" style="height: 36px;"></span>
+          <span class="level-bar" style="height: 24px;"></span>
+          <span class="level-bar" style="height: 16px;"></span>
+          <span class="level-bar" style="height: 28px;"></span>
+          <span class="level-bar" style="height: 38px;"></span>
+          <span class="level-bar" style="height: 20px;"></span>
+          <span class="level-bar" style="height: 32px;"></span>
+          <span class="level-bar" style="height: 24px;"></span>
+          <span class="level-bar" style="height: 14px;"></span>
+          <span class="level-bar" style="height: 22px;"></span>
+          <span class="level-bar" style="height: 30px;"></span>
+          <span class="level-bar" style="height: 18px;"></span>
+          <span class="level-bar" style="height: 12px;"></span>
+          <span class="level-bar" style="height: 20px;"></span>
+          <span class="level-bar" style="height: 14px;"></span>
+          <span class="level-bar" style="height: 8px;"></span>
+        </div>
+      </div>
+
+      <a href="paciente-revisar-pensamento.html" class="btn-primary">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="6" width="12" height="12" rx="1.5" />
+        </svg>
+        <span>Terminar</span>
+      </a>
+
+      <a href="#" class="text-link">Escrever em vez de falar</a>
+    </main>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança e privacidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+      --sleep: #4F6B3F;
+      --risk-fg: #A3262A;
+      --risk-bg: #FBECEC;
+      --pending: #855300;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-shell {
+      width: 1080px;
+      min-height: 884px;
+      margin: 0 auto;
+      padding: 32px 0 48px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 56px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .header-link.is-current {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--action);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .site-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .page-title {
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .readable-column {
+      width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .info-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-body {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .text-action {
+      align-self: flex-start;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .footer-link {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="site-inicio.html" class="header-link">Início</a>
+        <a href="site-precos.html" class="header-link">Preços</a>
+        <a href="site-seguranca.html" class="header-link is-current" aria-current="page">Segurança</a>
+      </nav>
+      <div class="header-actions">
+        <a href="psicologo-entrar.html" class="header-link">Entrar</a>
+        <a href="psicologo-criar-conta.html" class="btn-outline">Criar conta</a>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <h1 class="page-title">Segurança e privacidade</h1>
+
+      <div class="readable-column">
+        <section class="info-section">
+          <h2 class="section-title">Onde ficam os dados</h2>
+          <p class="section-body">O prontuário e os registros ficam em São Paulo.</p>
+        </section>
+
+        <section class="info-section">
+          <h2 class="section-title">O que a IA recebe</h2>
+          <p class="section-body">Só o que o paciente autorizou. O áudio da sessão é transcrito nos Estados Unidos e apagado quando a evolução é assinada.</p>
+        </section>
+
+        <section class="info-section">
+          <h2 class="section-title">O que a IA não faz</h2>
+          <p class="section-body">Não dá diagnóstico, não conversa com o paciente e não assina nada.</p>
+        </section>
+
+        <section class="info-section">
+          <h2 class="section-title">Quem vê o quê</h2>
+          <p class="section-body">Cada psicólogo vê só os próprios pacientes. A recepção vê só a agenda. Nossa equipe não vê conteúdo clínico.</p>
+        </section>
+
+        <section class="info-section">
+          <h2 class="section-title">O que o paciente controla</h2>
+          <p class="section-body">Ele escolhe o que compartilhar, vê quem acessou e pode baixar os dados.</p>
+        </section>
+
+        <section class="info-section">
+          <h2 class="section-title">Se você sair</h2>
+          <p class="section-body">Você exporta tudo e mantém o acesso para leitura pelo prazo legal.</p>
+        </section>
+
+        <a href="site-termos.html" class="text-action">Ler a política de privacidade</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a href="site-termos.html" class="footer-link">Termos</a>
+      <a href="site-seguranca.html" class="footer-link">Privacidade</a>
+      <a href="#" class="footer-link">Contato</a>
+    </footer>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>

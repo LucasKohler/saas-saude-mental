@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termos de uso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F7F9FB;
+      --bg-open: #FFFFFF;
+      --line: #CBD5DF;
+      --text-primary: #1A2433;
+      --text-secondary: #556277;
+      --action: #2D4F7C;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E6EDF5;
+      --sleep: #4F6B3F;
+      --risk-fg: #A3262A;
+      --risk-bg: #FBECEC;
+      --pending: #855300;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-shell {
+      width: 1080px;
+      min-height: 884px;
+      margin: 0 auto;
+      padding: 32px 0 48px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 56px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .site-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .page-title {
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .updated-line {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 16px;
+    }
+
+    /* Two-column legal layout: 240px nav + 720px content */
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 240px 720px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .section-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-nav-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .section-nav-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .legal-content {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .legal-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-body {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .footer-link {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="site-inicio.html" class="header-link">Início</a>
+        <a href="site-precos.html" class="header-link">Preços</a>
+        <a href="site-seguranca.html" class="header-link">Segurança</a>
+      </nav>
+      <div class="header-actions">
+        <a href="psicologo-entrar.html" class="header-link">Entrar</a>
+        <a href="psicologo-criar-conta.html" class="btn-outline">Criar conta</a>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <h1 class="page-title">Termos de uso</h1>
+
+      <nav class="tabs-bar" aria-label="Documentos legais">
+        <a href="site-termos.html" class="tab-item is-selected" aria-current="page">Termos de uso</a>
+        <a href="#" class="tab-item">Política de privacidade</a>
+      </nav>
+
+      <p class="updated-line">Atualizado em 1 de setembro de 2026.</p>
+
+      <div class="legal-layout">
+        <nav class="section-nav" aria-label="Seções dos termos de uso">
+          <a href="#quem-pode-usar" class="section-nav-link">Quem pode usar</a>
+          <a href="#sua-conta" class="section-nav-link">Sua conta</a>
+          <a href="#pagamento-e-creditos" class="section-nav-link">Pagamento e créditos</a>
+          <a href="#dados-dos-pacientes" class="section-nav-link">Dados dos pacientes</a>
+          <a href="#uso-da-ia" class="section-nav-link">Uso da IA</a>
+          <a href="#cancelamento" class="section-nav-link">Cancelamento</a>
+        </nav>
+
+        <div class="legal-content">
+          <section id="quem-pode-usar" class="legal-section">
+            <h2 class="section-title">Quem pode usar</h2>
+            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+          </section>
+
+          <section id="sua-conta" class="legal-section">
+            <h2 class="section-title">Sua conta</h2>
+            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+          </section>
+
+          <section id="pagamento-e-creditos" class="legal-section">
+            <h2 class="section-title">Pagamento e créditos</h2>
+            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+          </section>
+
+          <section id="dados-dos-pacientes" class="legal-section">
+            <h2 class="section-title">Dados dos pacientes</h2>
+            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+          </section>
+
+          <section id="uso-da-ia" class="legal-section">
+            <h2 class="section-title">Uso da IA</h2>
+            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+          </section>
+
+          <section id="cancelamento" class="legal-section">
+            <h2 class="section-title">Cancelamento</h2>
+            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a href="site-termos.html" class="footer-link">Termos</a>
+      <a href="site-seguranca.html" class="footer-link">Privacidade</a>
+      <a href="#" class="footer-link">Contato</a>
+    </footer>
+  </div>
+<script src="nav.js"></script>
+</body>
+</html>
