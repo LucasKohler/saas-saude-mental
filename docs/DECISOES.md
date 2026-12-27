@@ -1,6 +1,6 @@
 # Decisões do produto
 
-Exportado do painel interativo em 2026-12-13. Fonte viva: https://claude.ai/artifact/6xLpfrLpNGcojmDMFLsrAa. O painel continua sendo onde as decisões são tomadas; este arquivo é o registro versionado.
+Exportado do painel interativo em 2026-12-27. Fonte viva: https://claude.ai/artifact/6xLpfrLpNGcojmDMFLsrAa. O painel continua sendo onde as decisões são tomadas; este arquivo é o registro versionado.
 
 Legenda: **escolha** é o que foi decidido; *(recomendação do Claude)* marca quando a escolha seguiu a recomendação.
 
@@ -98,7 +98,7 @@ O que acontece quando o diário mostra um sinal grave.
   - Alerta imediato ao psicólogo a qualquer hora — Mais reativo; cria expectativa de plantão.
   - Sem tratamento especial — Risco clínico e jurídico.
 
-## Núcleo de dados e IA no Brasil
+## Núcleo de dados e IA
 
 ### Hospedagem dos dados
 
@@ -149,12 +149,12 @@ A IA é opcional: quem não usa não paga.
 Para quem não aceita áudio saindo do país. O rascunho precisa ficar pronto logo depois da sessão, senão a IA perde o valor.
 
 - **Status:** decidido
-- **Escolha:** Começa como "em breve" com botão de interesse; com demanda, Whisper próprio sob demanda em São Paulo, 1,5 crédito por sessão — Entrega em cerca de 5 a 10 minutos; mais engenharia. *(recomendação do Claude)*
-- **Por quê (recomendação):** O Google em lote é barato (R$ 0,86/sessão), mas pode levar horas; o Google padrão é rápido, mas custa R$ 4,59/sessão. Whisper próprio numa GPU em São Paulo, ligada só quando há fila, entrega em minutos com custo estimado abaixo de R$ 0,50/sessão (a medir em teste). Lançar como "em breve" mede a demanda antes da engenharia.
+- **Escolha:** Não oferecer — Menos complexidade; perde clientes mais preocupados com sigilo.
+- **Por quê:** Inviável no momento (decisão de 27/12/2026). O Google em lote é barato (R$ 0,86/sessão), mas pode levar horas; o Google padrão é rápido, mas custa R$ 4,59/sessão; o Whisper próprio exigiria manter um servidor em São Paulo. A transcrição fica só no Groq, com consentimento.
 - **Outras opções:**
+  - Começa como "em breve" com botão de interesse; com demanda, Whisper próprio sob demanda em São Paulo, 1,5 crédito por sessão — Entrega em cerca de 5 a 10 minutos; mais engenharia.
   - Google Speech-to-Text padrão em São Paulo, cerca de 4 créditos por sessão — Pronto em minutos e sem servidor próprio; caro para o psicólogo. Confirmar modelo pt-BR na região.
   - Google Speech-to-Text em lote em São Paulo, 1,5 crédito — Barato, mas o rascunho pode levar horas.
-  - Não oferecer — Menos complexidade; perde clientes mais preocupados com sigilo.
 
 ### LLM para resumos, briefing e perguntas ao prontuário
 
@@ -164,7 +164,7 @@ Texto custa menos de R$ 0,10 por sessão com qualquer provedor: o que decide é 
 - **Escolha:** AWS Bedrock em São Paulo, só com inferência dentro da região — Mesma nuvem do banco; catálogo de modelos na região é menor. *(recomendação do Claude)*
 - **Por quê (recomendação):** Mesma nuvem do Supabase em São Paulo, contrato corporativo sem treino e modelos com boa escrita em português. Usar um SDK que fala com vários provedores, para trocar por configuração se a residência ou o preço mudarem. Antes de fechar, confirmar que o modelo escolhido roda dentro da região.
 - **Outras opções:**
-  - Gemini via Vertex AI em São Paulo — Junta com o Google STT da opção 100% Brasil; segunda nuvem e residência do processamento a confirmar.
+  - Gemini via Vertex AI em São Paulo — Segunda nuvem; residência do processamento a confirmar.
   - APIs diretas nos EUA com retenção zero (OpenAI, Anthropic, Google) — Modelos mais novos primeiro e mais simples; transferência internacional, cláusulas da ANPD e perde o argumento Brasil.
   - Modelo aberto no seu servidor — Controle total; GPU com custo fixo cedo e resumos de qualidade menor.
 
@@ -238,7 +238,7 @@ O selo não é obrigatório; os requisitos técnicos NGS2 são.
 Na pesquisa, o Elite (R$ 249,90) dava menos lucro que o Pro (R$ 199,90).
 
 - **Status:** decidido
-- **Escolha:** Pro R$ 199,90 e Elite R$ 249,90, ambos com IA por créditos — Elite vende prescrição sem anúncios, wearables e MCP. *(recomendação do Claude)*
+- **Escolha:** Pro R$ 199,90 e Elite R$ 249,90, ambos com IA por créditos — Elite vende prescrição sem anúncios e wearables. *(recomendação do Claude)*
 - **Por quê (recomendação):** Com a IA saindo do plano e indo para créditos, o Elite deixa de pagar o Google em lote e volta a ter margem.
 - **Outras opções:**
   - Elite a R$ 299 com transcrição no Brasil incluída — Margem volta a cerca de 60%; preço mais alto.
@@ -308,11 +308,11 @@ Queda de 2 a 4 h de sono antecede hipomania em cerca de 8 dias.
 Psicólogo ou psiquiatra consulta casos no próprio Claude ou ChatGPT.
 
 - **Status:** decidido
-- **Escolha:** Na etapa de expansão: só leitura, sem nomes (Caso_#ID), 4 ferramentas, plano de topo — OAuth 2.1, log de cada leitura. *(recomendação do Claude)*
-- **Por quê (recomendação):** Diferencial real, mas só para usuários avançados; não deve atrasar o núcleo.
+- **Escolha:** Não fazer — Sem risco; sem diferencial.
+- **Por quê:** A conexão com Claude ou ChatGPT fica só para o paciente, por limitação técnica do lado dos dados do psicólogo (decisão de 27/12/2026).
 - **Outras opções:**
+  - Na etapa de expansão: só leitura, sem nomes (Caso_#ID), 4 ferramentas, plano de topo — OAuth 2.1, log de cada leitura.
   - Junto com o módulo psiquiatra — Chega antes; tira foco do lançamento médico.
-  - Não fazer — Sem risco; sem diferencial.
 
 ### MCP para o paciente
 

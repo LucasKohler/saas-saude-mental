@@ -117,6 +117,15 @@ input[type=search]{font:inherit;font-size:16px;min-height:40px;padding:0 14px;bo
 .ev b{display:block;font-size:30px;font-weight:800;line-height:1.1}
 .ev span{font-size:14px;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
+.tb{overflow-x:auto;margin-top:14px}
+.cmp{border-collapse:collapse;width:100%;min-width:860px;font-size:15px}
+.cmp th,.cmp td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-weight:400;color:var(--mute)}
+.cmp thead th,.cmp .gr th,.cmp td.y{font-weight:600;color:var(--ink)}
+.cmp tbody th{color:var(--ink)}
+.cmp .gr th{padding-top:22px;font-size:17px;font-weight:800}
+.cmp .nos{background:var(--wash)}
+#mercado h3{margin-top:36px}
+.norma{padding-left:20px;max-width:75ch}.norma li{margin-bottom:8px}
 .stages{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .sg{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:12px;align-items:center}
 .sg .b{height:22px;background:var(--line);border-radius:6px;overflow:hidden;display:flex}
@@ -143,6 +152,7 @@ input[type=search]{font:inherit;font-size:16px;min-height:40px;padding:0 14px;bo
 <input type="search" id="q" placeholder="Buscar funcionalidade" aria-label="Buscar funcionalidade">
 <span id="pub"></span>
 <span class="sep" aria-hidden="true"></span>
+<button type="button" class="chip" id="fo" aria-pressed="false">Obrigatórias</button>
 <button type="button" class="chip" id="fd" aria-pressed="false">Diferenciais</button>
 <button type="button" class="chip" id="fi" aria-pressed="false">Com IA</button>
 <button type="button" class="chip" id="fc" aria-pressed="false">Resumido</button>
@@ -188,6 +198,22 @@ input[type=search]{font:inherit;font-size:16px;min-height:40px;padding:0 14px;bo
 </div>
 </section>
 
+<section class="band" id="mercado">
+<div class="wrap">
+<h2>Comparação com os apps existentes</h2>
+<p class="lead">"Sim" quer dizer que a página oficial do produto declara o recurso. O traço quer dizer que não apareceu nas páginas lidas, e não que o produto não tem.</p>
+<div class="tb"><table class="cmp"><thead><tr><th scope="col">Recurso</th><th scope="col">PsicoManager</th><th scope="col">OiClinic</th><th scope="col">Ordexa</th><th scope="col">Allminds</th><th scope="col">Jane (Canadá)</th><th scope="col">Protótipo antes</th><th scope="col" class="nos">Protótipo agora</th></tr></thead><tbody><tr class="gr"><th colspan="8" scope="rowgroup">Financeiro</th></tr><tr><th scope="row">Painel do mês com gráfico</th><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Previsão de quanto o mês fecha</th><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Despesas</th><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Quem deve e há quanto tempo</th><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="">Em parte</td><td class="nos y">Sim</td></tr><tr><th scope="row">Cobrar várias pessoas de uma vez</th><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Link de pagamento</th><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="y">Sim</td><td class="nos y">Sim</td></tr><tr><th scope="row">Extrato para baixar</th><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Receita Saúde</th><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="">Não se aplica</td><td class="y">Sim</td><td class="nos y">Sim</td></tr><tr><th scope="row">Nota fiscal</th><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">Não se aplica</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Cobrança de falta</th><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Financeiro de um paciente</th><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Recibo para o paciente</th><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="y">Sim</td><td class="nos y">Sim</td></tr><tr><th scope="row">Repasse aos profissionais</th><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Convênio</th><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="nos ">Fora, decisão sua</td></tr><tr class="gr"><th colspan="8" scope="rowgroup">Pacientes</th></tr><tr><th scope="row">Ficha pelo link</th><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Anamnese com modelos</th><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Contrato e termos assinados</th><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">Em parte</td><td class="nos y">Sim</td></tr><tr><th scope="row">Documentos psicológicos</th><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Arquivos do paciente</th><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Situação e etiquetas</th><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Fila de espera</th><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Quem parou de vir</th><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Importar pacientes</th><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Faltas e saldo no perfil</th><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Relatórios de faltas e pacientes</th><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="">—</td><td class="nos y">Sim</td></tr><tr class="gr"><th colspan="8" scope="rowgroup">Agenda e registro</th></tr><tr><th scope="row">Paciente pede horário por página</th><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Google Agenda</th><td class="y">Sim</td><td class="">—</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Bloquear horário</th><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Salas</th><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr><th scope="row">Modelos SOAP, DAP e BIRP</th><td class="">—</td><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="nos y">Sim</td></tr><tr class="gr"><th colspan="8" scope="rowgroup">Entre as sessões</th></tr><tr><th scope="row">Diário de humor no app</th><td class="y">Sim</td><td class="y">Sim</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="nos y">Sim</td></tr><tr><th scope="row">Elevação e depressão separadas</th><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="nos y">Sim</td></tr><tr><th scope="row">Plano de segurança a um toque</th><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="nos y">Sim</td></tr><tr><th scope="row">Aviso de risco no horário escolhido</th><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="nos y">Sim</td></tr><tr><th scope="row">Relatório com senha para o psiquiatra</th><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="y">Sim</td><td class="nos y">Sim</td></tr></tbody></table></div>
+<h3>O que a norma obriga</h3>
+<ul class="norma">
+<li><b>Resolução CFP 01/2009:</b> identificação, demanda e objetivos, evolução, encaminhamento ou encerramento; testes em pasta só do psicólogo; cópia de cada documento com data, finalidade e destinatário; registro individual também em grupo; guarda mínima de 5 anos.</li>
+<li><b>Resolução CFP 06/2019:</b> estrutura própria para declaração, atestado, relatório, laudo e parecer, e entrevista devolutiva na entrega de relatório e laudo.</li>
+<li><b>Resolução CFP 9/2024:</b> contrato com características do trabalho, recursos de tecnologia, foro e, se houver, dados da pessoa jurídica.</li>
+<li><b>Receita Saúde, manual 2.1:</b> um recibo por pagamento, com CPF de quem pagou e de quem foi atendido; cancelamento em até 10 dias; emissão até o fim de fevereiro do ano seguinte; multa de R$ 100 por mês.</li>
+</ul>
+<p class="note">Páginas lidas em 27/12/2026: psicomanager.com.br, oiclinic.com.br, ordexa.com.br, allminds.app e jane.app. SimplePractice, TherapyNotes, Tivita, Sintropia e Sinthoma não abriram.</p>
+</div>
+</section>
+
 <section class="band">
 <div class="wrap">
 <h2>Funcionalidades por etapa do roadmap</h2>
@@ -224,6 +250,24 @@ const F=[
 ['entrada','psi','nuc',1,0,'Módulos por paciente e abordagem','O psicólogo liga só as ferramentas que fazem sentido para aquele paciente.',
  ['Ao cadastrar, escolhe os módulos: ciclagem bipolar, TDAH, registro de pensamentos, DBT, tarefas e escalas.','Define a frequência do check-in e os 3 sinais precoces combinados com o paciente.','Escolhe a abordagem dos rascunhos de IA: TCC, psicanálise, DBT, Gestalt ou sistêmica.','O app do paciente mostra só o que foi ligado, sem telas vazias.'],
  'Evita impor ferramentas cognitivas a quem não trabalha com elas, queixa comum contra plataformas genéricas; app enxuto também aumenta a adesão.'],
+['entrada','psi','nuc',0,0,'Cadastro completo','Dados, responsável, contato de emergência e quem paga, num lugar só.',
+ ['Atendimento individual, de casal, de família ou de grupo.','CPF de quem é atendido e de quem paga.','Contato de emergência e responsável legal.','Etiquetas, formato, dia fixo e valor combinado.'],
+ 'O Receita Saúde exige os dois CPFs, e a resolução do CFP exige a identificação de quem é atendido.','',1],
+['entrada','pac','nuc',0,0,'Ficha e anamnese pelo link','O paciente preenche antes da primeira sessão, escrevendo ou falando.',
+ ['Vai junto com o convite.','O psicólogo escolhe o modelo: adulto, criança ou casal.','O que ficou sem resposta vira pergunta para a sessão.','Fica registrado quem escreveu cada parte.'],
+ 'Quase todos os concorrentes lidos têm; sem isso, a primeira sessão começa com digitação.','',1],
+['entrada','pac','nuc',0,0,'Contrato e termos assinados pelo celular','Contrato, atendimento online e uso da IA, com data de assinatura.',
+ ['Modelo editável com valor, faltas, sigilo, tecnologia usada e foro.','O paciente lê e assina no celular.','O psicólogo vê o que falta assinar e lembra.','A cópia fica com os dois.'],
+ 'A Resolução CFP 9/2024 pede que o contrato informe os recursos de tecnologia e o foro.','',1],
+['entrada','psi','rec',0,0,'Importar pacientes','Traz a planilha ou o arquivo do sistema antigo.',
+ ['Envia Excel ou CSV.','Confere para onde vai cada coluna.','Corrige CPF errado e junta repetidos antes de importar.','Nada entra sem conferência.'],
+ 'Trocar de sistema é a maior barreira para quem já tem carteira de pacientes.','',1],
+['entrada','pac','rec',0,0,'Página de agendamento','Quem ainda não é paciente pede um horário pelo link.',
+ ['Mostra só os horários que o psicólogo abriu.','O psicólogo confirma cada pedido ou deixa automático.','Se nenhum horário serve, a pessoa entra na fila.','Mostra o CVV 188 para quem está em crise.'],
+ 'Quatro dos cinco sistemas comparados têm.','',1],
+['entrada','psi','rec',0,0,'Fila de espera','Quem quer vaga, desde quando e em que horários pode.',
+ ['Guarda preferência de horário e motivo.','Quando um horário abre, mostra quem combina.','Oferece pelo WhatsApp com prazo para responder.','Sem resposta, passa para a próxima pessoa.'],
+ 'Transforma cancelamento em horário ocupado.','',0],
 
 ['semana','pac','nuc',1,0,'Diário de ciclagem bipolar multi-eixo','Registro diário que separa elevação e depressão, mostrando estados mistos.',
  ['Dois controles independentes: elevação de +1 a +4 e depressão de −1 a −4, que podem coexistir no mesmo dia.','Horas de sono, energia, irritabilidade, ansiedade e se tomou a medicação.','Os 3 sinais precoces pessoais combinados em sessão aparecem como sim ou não.','Leva menos de 60 segundos; uma nota curta ou um áudio são opcionais.'],
@@ -293,6 +337,12 @@ const F=[
 ['sessao','psi','rec',0,0,'Saldo de créditos à vista','O psicólogo sabe quanto vai gastar antes de gravar.',
  ['Saldo sempre visível na tela da sessão.','Mostra o custo antes de começar a gravar.','Recarga automática opcional, com limite mensal.','Os créditos valem de 6 a 12 meses.'],
  'Evita conta surpresa e reforça que a IA é opcional.'],
+['sessao','psi','rec',0,0,'Agenda completa','Dia, semana e mês, com bloqueios, grupos e Google Agenda.',
+ ['Bloqueia almoço, curso e férias, avisando se já há sessão.','Sessão de casal e de grupo, com registro separado por pessoa.','Sincroniza com o Google Agenda.','Pedidos da página de agendamento aparecem na própria semana.'],
+ 'É a tela mais usada de qualquer sistema da área; o CFP exige registro individual também em grupo.','',1],
+['sessao','psi','rec',0,0,'Falta e cancelamento','Registra o que houve e aplica o combinado do contrato.',
+ ['Faltou, cancelou em cima da hora ou avisou antes.','Sugere a cobrança conforme a regra do contrato.','O psicólogo pode cobrar metade ou não cobrar.','A falta entra no histórico e nos relatórios.'],
+ 'Falta e calote são a maior queixa financeira dos psicólogos na pesquisa.','',1],
 
 ['depois','psi','rec',1,1,'Rascunho de evolução revisável','Um rascunho de evolução na abordagem do psicólogo, pronto para revisar.',
  ['A partir da transcrição ou do ditado, a IA escreve um rascunho na abordagem escolhida.','A conferência automática avisa se faltou medicação e dose, risco ou campo obrigatório.','O psicólogo vê o rascunho lado a lado com os trechos de origem e edita.','Só depois da assinatura vira registro no prontuário.'],
@@ -304,14 +354,18 @@ const F=[
 ['depois','psi','nuc',0,0,'Prontuário em duas camadas','Separa o prontuário formal das anotações privadas do psicólogo.',
  ['Prontuário formal: evoluções assinadas, guardadas por 20 anos e acessíveis ao paciente.','Registro documental privado: anotações de trabalho do psicólogo, guardadas por 5 anos.','Cada camada tem permissões e prazos próprios.','Correções viram adendos, sem apagar o original.'],
  'Exigência da Resolução CFP 01/2009 e da Lei 13.787/2018.'],
-['depois','psi','exp',0,1,'Opção "100% processado no Brasil"','Transcrição feita em servidor próprio em São Paulo.',
- ['Começa como "em breve", com botão de interesse.','Com demanda, roda o Whisper numa GPU em São Paulo, ligada só quando há fila.','Entrega em cerca de 5 a 10 minutos.','Custa 1,5 crédito por sessão.'],
- 'Para quem não aceita áudio saindo do país; o Google em lote seria barato, mas pode levar horas.',
- 'Mesmo fluxo de revisão do rascunho de evolução.'],
-['depois','psi','exp',0,1,'Casos no próprio assistente','Consultar casos no Claude ou ChatGPT corporativo, sem nomes.',
- ['Conector só de leitura, com os casos identificados como Caso_#ID.','O psicólogo pergunta sobre a evolução de um caso no próprio assistente.','Cada leitura fica registrada.','O registro documental privado fica de fora.'],
- 'Diferencial para clínicos avançados que já usam assistentes de IA no trabalho.',
- 'Só leitura: nada volta para o prontuário.'],
+['depois','psi','nuc',0,0,'Documentos psicológicos','Declaração, atestado, relatório, laudo e parecer na estrutura do CFP.',
+ ['Cada tipo já abre com os itens que a norma pede.','Registra finalidade, quem pediu, a quem foi entregue e a conversa de devolução.','Assina e gera o PDF.','A cópia fica guardada por pelo menos 5 anos.'],
+ 'Exigência das Resoluções CFP 01/2009 e 06/2019.','',1],
+['depois','psi','nuc',0,0,'Arquivos e testes','Exames, laudos e folhas de teste junto do paciente.',
+ ['Psicólogo e paciente podem enviar arquivos.','Testes ficam numa pasta que só o psicólogo abre.','Tudo criptografado em São Paulo.','Entra na exportação completa.'],
+ 'O CFP exige pasta de acesso exclusivo para o material de avaliação.','',1],
+['depois','psi','nuc',0,0,'Modelos do seu jeito','Evolução, anamnese, contratos e mensagens editáveis.',
+ ['Evolução livre, SOAP, DAP ou BIRP.','Anamnese de adulto, criança e casal.','Contratos e termos com campos automáticos.','Mensagens do WhatsApp com o seu texto.'],
+ 'Cada abordagem escreve de um jeito; os concorrentes já deixam escolher.','',1],
+['depois','psi','nuc',0,0,'Encerrar o atendimento','Alta, encaminhamento ou interrupção, com registro.',
+ ['Registro de encerramento obrigatório.','Avisa se há pagamento em aberto.','Para os lembretes do paciente.','Guarda o prontuário pelo prazo e permite reabrir.'],
+ 'A Resolução CFP 01/2009 exige registrar o encaminhamento ou o encerramento.','',1],
 
 ['psiq','pac','nuc',1,0,'Relatório para o psiquiatra','O paciente leva 30 ou 90 dias de dados reais à consulta.',
  ['O paciente gera um link com senha e prazo de 24 h, 72 h ou 7 dias.','Mostra ciclagem, sono, medicação e escalas do período.','O psiquiatra abre sem criar conta.','Fica registrado quem abriu e quando.'],
@@ -352,8 +406,8 @@ const F=[
  ['Link de Pix antes da sessão ou Pix Automático mensal.','Pacotes de sessões com saldo visível.','Controle de inadimplência por paciente.','Recibo automático depois do pagamento.'],
  'Há relato de inadimplência caindo de 18% para 2% com contrato e cobrança antecipada.'],
 ['gestao','psi','nuc',0,0,'Receita Saúde em lote','Gera o arquivo do Carnê-Leão sem digitar recibo por recibo.',
- ['Valida o CPF do pagador e do beneficiário.','Junta os atendimentos do mês.','Exporta o arquivo no formato da Receita, com o código 255.','Mostra pendências antes de exportar.'],
- 'Obrigatório para psicólogo pessoa física desde 2025 e muito reclamado nos fóruns.'],
+ ['Valida o CPF do pagador e do beneficiário.','Junta os atendimentos do mês.','Gera o arquivo da Receita com um recibo por pagamento, até 1.000 linhas.','Mostra pendências antes de emitir e o prazo de 10 dias para cancelar.'],
+ 'Obrigatório para psicólogo pessoa física desde 2025; emitir errado ou não emitir dá multa de R$ 100 por mês.','',1],
 ['gestao','psi','rec',1,0,'Sair quando quiser, levando tudo','Cancelamento sem atrito e exportação completa.',
  ['Exportação em 1 clique: PDF assinado e dados em JSON ou CSV.','Cancelamento sem falar com ninguém.','Os dados ficam disponíveis para baixar por um prazo depois do cancelamento.','O plano grátis atende até 3 pacientes.'],
  'Cancelamento difícil e prontuário preso estão entre as maiores queixas contra os líderes do mercado.'],
@@ -361,8 +415,35 @@ const F=[
  ['Psicólogos e psiquiatras na mesma conta.','Recepção com acesso à agenda e ao financeiro, sem acesso clínico.','Financeiro consolidado da clínica.','Cada profissional mantém o próprio cofre de sigilo.'],
  'É o plano com maior valor por cliente na modelagem financeira.'],
 ['gestao','cli','exp',0,0,'Plano de topo','Reúne os diferenciais avançados num plano só.',
- ['Prescrição sem anúncios.','Wearables.','Conectores para assistentes de IA.','Suporte prioritário.'],
+ ['Prescrição sem anúncios.','Wearables.','Suporte prioritário.'],
  'Monetiza os diferenciais avançados sem pesar no plano base.'],
+['gestao','psi','rec',0,0,'Visão do mês','Recebido, a receber, em atraso, despesas e quanto deve sobrar.',
+ ['Gráfico dos últimos meses com a previsão do mês atual.','Lista do que resolver agora: atraso, conta a vencer, recibo sem CPF.','Mês, trimestre ou ano.','Mostra por onde o dinheiro entrou.'],
+ 'É a primeira tela que um consultório procura no financeiro.','',1],
+['gestao','psi','rec',0,0,'Quem deve e cobrança em grupo','Todas as cobranças com dias de atraso e um botão para cobrar.',
+ ['Filtra em atraso, a receber e recebidas.','Marca várias pessoas e envia a cobrança de uma vez.','Pix, cartão ou boleto.','Dá baixa manual quando o pagamento foi por fora.'],
+ 'Todos os sistemas comparados mostram quem deve.','',1],
+['gestao','psi','rec',0,0,'Despesas e livro-caixa','Contas do consultório por categoria, com repetição mensal.',
+ ['Lança uma vez e repete todo mês.','Avisa antes de vencer.','Guarda o comprovante.','Marca o que entra no livro-caixa.'],
+ 'Sem despesas não dá para saber quanto sobra nem fechar o Carnê-Leão.','',1],
+['gestao','psi','rec',0,0,'Extrato e relatórios','Entradas e saídas para o contador e números do consultório.',
+ ['Extrato em PDF ou planilha, com filtros.','Faltas, sessões, horários ocupados e valor médio.','Recebido por paciente.','Resumo do ano para o imposto de renda.'],
+ 'Três dos cinco sistemas comparados têm; o contador pede todo mês.','',1],
+['gestao','psi','rec',0,0,'Nota fiscal para quem tem CNPJ','Emite a nota da prefeitura quando o pagamento entra.',
+ ['Emissão automática ou em grupo.','Mostra por que a prefeitura recusou.','Envia a nota ao paciente.','Alterna com o Receita Saúde conforme o cadastro.'],
+ 'Quem atende como pessoa jurídica não usa o Receita Saúde.','',1],
+['gestao','pac','rec',0,0,'Pagamentos e documentos no app','O paciente vê o que deve, baixa recibos e assina termos.',
+ ['Pagamento em aberto com Pix.','Recibos de todos os meses.','Arquivo pronto para o imposto de renda e para pedir reembolso.','Documentos recebidos e enviados.'],
+ 'Tira do psicólogo o trabalho de reenviar recibo.','',1],
+['gestao','psi','rec',0,0,'Quem parou de vir','Pacientes sem sessão marcada há 30, 60 ou 90 dias.',
+ ['Mostra a última sessão e a anotação do motivo.','Manda mensagem para várias pessoas.','Marca a volta na hora.','Ou encerra com registro.'],
+ 'Evita perder paciente por esquecimento e deixar caso aberto sem registro.','',0],
+['gestao','cli','psq',0,0,'Repasses','Quanto cada profissional recebe e quanto fica na clínica.',
+ ['Regra por porcentagem ou por hora de sala.','Calcula só sobre o que foi recebido.','Mostra as sessões que entraram na conta.','Registra a data do pagamento.'],
+ 'Sem repasse, a clínica continua na planilha.','',1],
+['gestao','cli','psq',0,0,'Salas','Ocupação das salas por hora e profissional.',
+ ['Reserva avulsa ou toda semana.','Avisa conflito de sala.','Mostra horários que sobram.','Liga a hora de sala ao repasse.'],
+ 'Coworking clínico é o primeiro canal de venda planejado em Nova Iguaçu.','',0],
 
 ['base','cli','nuc',0,0,'Dados no Brasil e criptografados','Banco e arquivos em São Paulo, com isolamento por profissional.',
  ['Supabase em São Paulo, com criptografia em trânsito e em repouso.','Isolamento por linha no banco: cada profissional só vê o que é seu.','Trilha de auditoria de acessos.','Backup com recuperação de até 1 hora.'],
@@ -377,12 +458,12 @@ const F=[
  ['Login com dois fatores.','Sessão que expira em 15 minutos sem uso.','Registros imutáveis, com correção só por adendo.','Trilha de auditoria completa.'],
  'Requisito técnico do NGS2 para prontuário médico sem papel.']
 ];
-const A=F.map(f=>({m:f[0],p:f[1],e:f[2],d:!!f[3],ia:!!f[4],n:f[5],s:f[6],c:f[7],w:f[8],r:f[9]||''}));
+const A=F.map(f=>({m:f[0],p:f[1],e:f[2],d:!!f[3],ia:!!f[4],n:f[5],s:f[6],c:f[7],w:f[8],r:f[9]||'',o:!!f[10]}));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let fp='todos',od=false,oi=false,q='';
+let fp='todos',oo=false,od=false,oi=false,q='';
 
-$('#figs').innerHTML=[[A.length,'funcionalidades',''],[A.filter(a=>a.p==='pac').length,'para o paciente','acc'],[A.filter(a=>a.d).length,'diferenciais',''],[A.filter(a=>a.ia).length,'com IA revisada','']].map(x=>`<div class="${x[2]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+$('#figs').innerHTML=[[A.length,'funcionalidades',''],[A.filter(a=>a.p==='pac').length,'para o paciente','acc'],[A.filter(a=>a.o).length,'obrigatórias pelo mercado ou pela norma',''],[A.filter(a=>a.d).length,'diferenciais',''],[A.filter(a=>a.ia).length,'com IA revisada','']].map(x=>`<div class="${x[2]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 $('#pub').outerHTML=['todos','pac','psi','psq','cli'].map(k=>`<button type="button" class="chip pubc" data-p="${k}" aria-pressed="${k==='todos'}">${k==='todos'?'Todos':P[k]}</button>`).join('');
 
 function map(){
@@ -391,11 +472,11 @@ function map(){
  pos();addEventListener('resize',pos);
 }
 function card(a){
- return `<article class="f ${a.p}"><div class="l"><div class="tags"><span class="t ${a.p==='pac'?'pac':''}">${P[a.p]}</span><span class="t">${ET[a.e]}</span>${a.d?'<span class="t d">Diferencial</span>':''}${a.ia?'<span class="t ia">Com IA</span>':''}</div><h4>${esc(a.n)}</h4><p class="s">${esc(a.s)}</p><p class="why"><b>Por que existe:</b> ${esc(a.w)}</p></div><div class="r"><h5>Como funciona</h5><ol>${a.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${a.r?`<div class="rev"><b>Revisão humana:</b> ${esc(a.r)}</div>`:''}</div></article>`;
+ return `<article class="f ${a.p}"><div class="l"><div class="tags"><span class="t ${a.p==='pac'?'pac':''}">${P[a.p]}</span><span class="t">${ET[a.e]}</span>${a.o?'<span class="t">Obrigatória</span>':''}${a.d?'<span class="t d">Diferencial</span>':''}${a.ia?'<span class="t ia">Com IA</span>':''}</div><h4>${esc(a.n)}</h4><p class="s">${esc(a.s)}</p><p class="why"><b>Por que existe:</b> ${esc(a.w)}</p></div><div class="r"><h5>Como funciona</h5><ol>${a.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${a.r?`<div class="rev"><b>Revisão humana:</b> ${esc(a.r)}</div>`:''}</div></article>`;
 }
 function render(){
  const t=q.toLowerCase();
- const ok=a=>(fp==='todos'||a.p===fp)&&(!od||a.d)&&(!oi||a.ia)&&(!t||(a.n+' '+a.s+' '+a.c.join(' ')+' '+a.w).toLowerCase().includes(t));
+ const ok=a=>(fp==='todos'||a.p===fp)&&(!oo||a.o)&&(!od||a.d)&&(!oi||a.ia)&&(!t||(a.n+' '+a.s+' '+a.c.join(' ')+' '+a.w).toLowerCase().includes(t));
  let n=0,out='';
  M.forEach((m,i)=>{const r=A.filter(a=>a.m===m[0]&&ok(a));n+=r.length;if(!r.length)return;
   const who=[...new Set(A.filter(a=>a.m===m[0]).map(a=>a.p))].map(p=>`<span class="t ${p==='pac'?'pac':''}">${P[p]}</span>`).join('');
@@ -410,6 +491,7 @@ function stages(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('.pubc');if(b){fp=b.dataset.p;document.querySelectorAll('.pubc').forEach(x=>x.setAttribute('aria-pressed',x===b));render();return}
  const id=e.target.closest('button')?.id;
+ if(id==='fo'){oo=!oo;e.target.setAttribute('aria-pressed',oo);render()}
  if(id==='fd'){od=!od;e.target.setAttribute('aria-pressed',od);render()}
  if(id==='fi'){oi=!oi;e.target.setAttribute('aria-pressed',oi);render()}
  if(id==='fc'){const c=document.body.classList.toggle('compact');e.target.setAttribute('aria-pressed',c)}

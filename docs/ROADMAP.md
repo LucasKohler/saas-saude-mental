@@ -37,7 +37,6 @@ Transformar uso em assinatura e reduzir faltas e calotes do psicólogo.
 - [ ] Confirmação e lembrete pelo WhatsApp oficial
 - [ ] Exportação do Receita Saúde em lote
 - [ ] Plano grátis até 3 pacientes e cancelamento em 1 clique
-- [ ] Opção "100% Brasil" como "em breve", com botão de interesse
 
 **Metas para considerar a etapa pronta**
 
@@ -111,9 +110,7 @@ Diferenciais avançados e aquisição paga, com o modelo já validado.
 **Entregas**
 
 - [ ] Plano de topo com prescrição sem anúncios (Prescri)
-- [ ] MCP clínico só leitura e sem nomes
 - [ ] MCP do paciente com escopo restrito, se o interesse medido justificar
-- [ ] "100% Brasil" com Whisper próprio sob demanda em São Paulo, se o interesse justificar
 - [ ] Mídia paga nacional
 
 **Metas para considerar a etapa pronta**
@@ -123,4 +120,3 @@ Diferenciais avançados e aquisição paga, com o modelo já validado.
 ## Ajustes pendentes
 
 - As decisões "Protocolos clínicos no MVP" (todos) e "Receita Saúde" (no MVP) puxam para o núcleo itens que o roadmap ainda lista em "Protocolos extras e wearables" (registro de pensamentos falado, cartão DBT) e em "Retenção e receita" (Receita Saúde).
-- Confirmar pela Locations API se o Speech-to-Text tem modelo pt-BR em southamerica-east1 antes de usar o Google para o "100% Brasil".

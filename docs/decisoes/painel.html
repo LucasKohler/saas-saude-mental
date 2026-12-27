@@ -145,11 +145,11 @@ th{font-size:14px;color:var(--mute)}
 const L=[
 {id:'estrategia',n:'Estratégia e entrada',d:'Sequência, praça inicial e preço base',cls:'estr'},
 {id:'paciente',n:'Espaço do paciente',d:'App Expo, diários clínicos, tarefas, plano de crise',cls:'pac'},
-{id:'nucleo',n:'Núcleo de dados e IA no Brasil',d:'Hospedagem, transcrição, LLM, embeddings, cobrança da IA',cls:'nuc'},
+{id:'nucleo',n:'Núcleo de dados e IA',d:'Hospedagem, transcrição, LLM, embeddings, cobrança da IA',cls:'nuc'},
 {id:'psicologo',n:'Painel do psicólogo',d:'Prontuário, briefing, busca semântica',cls:'psi'},
 {id:'psiquiatra',n:'Módulo psiquiatra',d:'Prescrição, NGS2, planos médicos',cls:'psq'},
 {id:'operacao',n:'Operação e receita',d:'WhatsApp, Pix, Receita Saúde, impostos',cls:'ope'},
-{id:'integracoes',n:'Integrações externas',d:'Wearables, MCP clínico, MCP do paciente, convênios',cls:'int'}
+{id:'integracoes',n:'Integrações externas',d:'Wearables, MCP do paciente, convênios',cls:'int'}
 ];
 const D=[
 {id:'sequencia',l:'estrategia',t:'Quando a psiquiatria entra',c:'Sem datas: a psiquiatria abre por gatilho, não por calendário.',rec:'seq',w:'A psiquiatria depende da base médica, não da tração da psicologia; se você andar rápido, ela chega cedo sem queimar caixa antes de ter um médico testando. Na simulação da pesquisa, entrar em sequência pedia cerca de 4 vezes menos caixa que lançar tudo junto.',o:[
@@ -202,14 +202,14 @@ const D=[
 ['tab','20 por R$ 34,90 · 50 por R$ 69,90 · 100 por R$ 119,90','R$ 1,75 a R$ 1,20 por sessão.'],
 ['unico','Preço único de R$ 1,49 por sessão','Mais simples de explicar; sem incentivo a pacote maior.'],
 ['caro','20 por R$ 49,90 · 50 por R$ 99,90','Margem maior; pode afastar quem compara com plano grátis.']]},
-{id:'brasil100',l:'nucleo',t:'Opção "100% processado no Brasil"',c:'Para quem não aceita áudio saindo do país. O rascunho precisa ficar pronto logo depois da sessão, senão a IA perde o valor.',rec:'1_5',w:'O Google em lote é barato (R$ 0,86/sessão), mas pode levar horas; o Google padrão é rápido, mas custa R$ 4,59/sessão. Whisper próprio numa GPU em São Paulo, ligada só quando há fila, entrega em minutos com custo estimado abaixo de R$ 0,50/sessão (a medir em teste). Lançar como "em breve" mede a demanda antes da engenharia.',o:[
+{id:'brasil100',l:'nucleo',t:'Opção "100% processado no Brasil"',c:'Para quem não aceita áudio saindo do país. O rascunho precisa ficar pronto logo depois da sessão, senão a IA perde o valor.',rec:'',w:'Inviável no momento (decisão de 27/12/2026). O Google em lote é barato (R$ 0,86/sessão), mas pode levar horas; o Google padrão é rápido, mas custa R$ 4,59/sessão; o Whisper próprio exigiria manter um servidor em São Paulo. A transcrição fica só no Groq, com consentimento.',o:[
 ['1_5','Começa como "em breve" com botão de interesse; com demanda, Whisper próprio sob demanda em São Paulo, 1,5 crédito por sessão','Entrega em cerca de 5 a 10 minutos; mais engenharia.'],
 ['gstd','Google Speech-to-Text padrão em São Paulo, cerca de 4 créditos por sessão','Pronto em minutos e sem servidor próprio; caro para o psicólogo. Confirmar modelo pt-BR na região.'],
 ['gbatch','Google Speech-to-Text em lote em São Paulo, 1,5 crédito','Barato, mas o rascunho pode levar horas.'],
 ['nao','Não oferecer','Menos complexidade; perde clientes mais preocupados com sigilo.']]},
 {id:'llm',l:'nucleo',t:'LLM para resumos, briefing e perguntas ao prontuário',c:'Texto custa menos de R$ 0,10 por sessão com qualquer provedor: o que decide é onde o dado é processado, o contrato e a qualidade em português clínico.',rec:'bedrock',w:'Mesma nuvem do Supabase em São Paulo, contrato corporativo sem treino e modelos com boa escrita em português. Usar um SDK que fala com vários provedores, para trocar por configuração se a residência ou o preço mudarem. Antes de fechar, confirmar que o modelo escolhido roda dentro da região.',o:[
 ['bedrock','AWS Bedrock em São Paulo, só com inferência dentro da região','Mesma nuvem do banco; catálogo de modelos na região é menor.'],
-['vertex','Gemini via Vertex AI em São Paulo','Junta com o Google STT da opção 100% Brasil; segunda nuvem e residência do processamento a confirmar.'],
+['vertex','Gemini via Vertex AI em São Paulo','Segunda nuvem; residência do processamento a confirmar.'],
 ['api','APIs diretas nos EUA com retenção zero (OpenAI, Anthropic, Google)','Modelos mais novos primeiro e mais simples; transferência internacional, cláusulas da ANPD e perde o argumento Brasil.'],
 ['local','Modelo aberto no seu servidor','Controle total; GPU com custo fixo cedo e resumos de qualidade menor.']]},
 {id:'embed',l:'nucleo',t:'Embeddings da busca semântica',c:'É a chamada mais frequente: toca cada entrada do diário, evolução e tarefa.',rec:'self',w:'Um modelo pequeno multilíngue roda em CPU barata ao lado do Postgres; o registro bruto do paciente nunca sai da sua infraestrutura e o LLM externo só recebe trechos escolhidos e sem nomes.',o:[
@@ -233,7 +233,7 @@ const D=[
 ['ngs2','Seguir os requisitos NGS2 sem comprar o selo agora','Selo só quando um cliente grande exigir.'],
 ['selo','Buscar o selo SBIS desde a entrada médica','Credibilidade; custo e auditoria antes de faturar.']]},
 {id:'planos_psiq',l:'psiquiatra',t:'Planos do psiquiatra',c:'Na pesquisa, o Elite (R$ 249,90) dava menos lucro que o Pro (R$ 199,90).',rec:'cred',w:'Com a IA saindo do plano e indo para créditos, o Elite deixa de pagar o Google em lote e volta a ter margem.',o:[
-['cred','Pro R$ 199,90 e Elite R$ 249,90, ambos com IA por créditos','Elite vende prescrição sem anúncios, wearables e MCP.'],
+['cred','Pro R$ 199,90 e Elite R$ 249,90, ambos com IA por créditos','Elite vende prescrição sem anúncios e wearables.'],
 ['299','Elite a R$ 299 com transcrição no Brasil incluída','Margem volta a cerca de 60%; preço mais alto.'],
 ['so_pro','Só um plano Pro','Mais simples; perde quem pagaria mais.']]},
 
@@ -257,7 +257,7 @@ const D=[
 ['ow','Open Wearables hospedado em São Paulo, depois do núcleo','App leve lê Apple Health e Health Connect.'],
 ['terra','Terra API','Mais rápido de integrar; R$ 2.290 a R$ 2.864 por mês.'],
 ['nao','Não integrar','Menos esforço; perde o sinal mais forte da bipolaridade.']]},
-{id:'mcp_clin',l:'integracoes',t:'MCP para clínicos',c:'Psicólogo ou psiquiatra consulta casos no próprio Claude ou ChatGPT.',rec:'f4',w:'Diferencial real, mas só para usuários avançados; não deve atrasar o núcleo.',o:[
+{id:'mcp_clin',l:'integracoes',t:'MCP para clínicos',c:'Psicólogo ou psiquiatra consulta casos no próprio Claude ou ChatGPT.',rec:'',w:'A conexão com Claude ou ChatGPT fica só para o paciente, por limitação técnica do lado dos dados do psicólogo (decisão de 27/12/2026).',o:[
 ['f4','Na etapa de expansão: só leitura, sem nomes (Caso_#ID), 4 ferramentas, plano de topo','OAuth 2.1, log de cada leitura.'],
 ['cedo','Junto com o módulo psiquiatra','Chega antes; tira foco do lançamento médico.'],
 ['nao','Não fazer','Sem risco; sem diferencial.']]},
@@ -295,7 +295,7 @@ function card(d){
  return `<article class="card" id="c-${d.id}" data-id="${d.id}"><header><h4>${esc(d.t)}</h4><span class="tag">${esc(lay)}</span></header>
  <p class="ctx">${esc(d.c)}</p>
  <div class="opts" role="radiogroup" aria-label="${esc(d.t)}">${d.o.map(o=>`<label class="opt"><input type="radio" name="o-${d.id}" value="${o[0]}" id="o-${d.id}-${o[0]}"><span>${esc(o[1])}${o[0]===d.rec?'<b class="rec">recomendação</b>':''}</span><em>${esc(o[2])}</em></label>`).join('')}</div>
- <p class="why"><b>Por que recomendo:</b> ${esc(d.w)}</p>
+ <p class="why"><b>${d.rec?'Por que recomendo':'Por quê'}:</b> ${esc(d.w)}</p>
  <div class="row"><label class="st" for="s-${d.id}">Status</label><select id="s-${d.id}"><option value="aberto">Em aberto</option><option value="decidido">Decidido</option><option value="rever">Rever depois</option></select></div>
  <textarea id="n-${d.id}" placeholder="Observações, dúvidas ou condições" aria-label="Observações sobre ${esc(d.t)}"></textarea></article>`;
 }
@@ -365,7 +365,7 @@ const E=[
 ['e1a','Prontuário com duas camadas: prontuário e registro documental'],['e1b','Hospedagem em São Paulo, pseudonimização e termo de consentimento'],['e1c','App do paciente em Expo, rodando como PWA, com diário bipolar multi-eixo e TDAH'],['e1d','Tarefas e leituras enviadas pelo psicólogo'],['e1e','Plano de segurança com CVV 188 e SAMU 192'],['e1f','Briefing antes da sessão com busca e citações'],['e1g','Relatório web com senha e prazo para o psiquiatra'],['e1h','Botão "conectar ao meu assistente" só para medir interesse']],
 mt:[['e1m1','5 a 10 psicólogos parceiros usando com pacientes reais'],['e1m2','Pacientes ainda registrando na semana 4, bem acima dos 6% dos apps sem terapeuta']]},
 {id:'e2',col:1,n:'Retenção e receita',obj:'Transformar uso em assinatura e reduzir faltas e calotes do psicólogo.',dep:['e1'],it:[
-['e2a','Assinatura com Pix Automático e cartão'],['e2b','Créditos de IA e transcrição opcional'],['e2c','Confirmação e lembrete pelo WhatsApp oficial'],['e2d','Exportação do Receita Saúde em lote'],['e2e','Plano grátis até 3 pacientes e cancelamento em 1 clique'],['e2f','Opção "100% Brasil" como "em breve", com botão de interesse']],
+['e2a','Assinatura com Pix Automático e cartão'],['e2b','Créditos de IA e transcrição opcional'],['e2c','Confirmação e lembrete pelo WhatsApp oficial'],['e2d','Exportação do Receita Saúde em lote'],['e2e','Plano grátis até 3 pacientes e cancelamento em 1 clique']],
 mt:[['e2m1','Primeiros psicólogos pagantes'],['e2m2','Metade dos pacientes registrando toda semana']]},
 {id:'e3',col:1,n:'Base médica',obj:'Deixar a plataforma pronta para receber prontuário médico com segurança.',dep:['e1'],it:[
 ['e3a','Três cofres separados: psicólogo, psiquiatra e camada consentida'],['e3b','Requisitos NGS2: MFA, sessão de 15 min, logs imutáveis, adendos'],['e3c','Assinatura ICP-Brasil em nuvem'],['e3d','Termo de teleconsulta e alerta de 180 dias']],
@@ -377,7 +377,7 @@ mt:[['e5m1','Pacientes com wearable sincronizando sono toda semana']]},
 ['e4a','Exame do Estado Mental em 7 domínios'],['e4b','Prescrição pela Memed com SNCR'],['e4c','Alertas de exames: lítio, valproato, clozapina, metabólico'],['e4d','Nota de handoff consentida entre psicólogo e psiquiatra'],['e4e','Recibo pronto para reembolso do plano de saúde'],['e4f','Planos Psiquiatra Pro e Clínica híbrida']],
 mt:[['e4m1','5 psiquiatras validando EEM e prescrição'],['e4m2','Primeiros psiquiatras pagantes']]},
 {id:'e6',col:3,n:'Expansão',obj:'Diferenciais avançados e aquisição paga, com o modelo já validado.',dep:['e2','e4'],it:[
-['e6a','Plano de topo com prescrição sem anúncios (Prescri)'],['e6b','MCP clínico só leitura e sem nomes'],['e6c','MCP do paciente com escopo restrito, se o interesse medido justificar'],['e6d','"100% Brasil" com Whisper próprio sob demanda em São Paulo, se o interesse justificar'],['e6e','Mídia paga nacional']],
+['e6a','Plano de topo com prescrição sem anúncios (Prescri)'],['e6c','MCP do paciente com escopo restrito, se o interesse medido justificar'],['e6e','Mídia paga nacional']],
 mt:[['e6m1','Custo de aquisição abaixo do teto de cada plano (LTV:CAC 3:1)']]}
 ];
 const CH=['Começo','Depois do núcleo, em paralelo','Depois da base médica','Depois de receita e psiquiatria'];

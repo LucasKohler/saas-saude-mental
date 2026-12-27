@@ -12,7 +12,7 @@ Ainda não há código: o repositório guarda as decisões de produto e o roadma
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Roadmap por etapas, sem datas: entregas, metas e dependências |
 | [docs/decisoes/painel.html](docs/decisoes/painel.html) | Cópia do painel interativo onde as decisões foram tomadas |
 | [docs/decisoes/escolhas.json](docs/decisoes/escolhas.json) | As escolhas salvas no painel, no formato que ele usa |
-| [docs/pesquisas/](docs/pesquisas/) | As duas pesquisas de mercado do Gemini que embasaram as decisões |
+| [docs/pesquisas/](docs/pesquisas/) | As duas pesquisas de mercado do Gemini que embasaram as decisões, a comparação com os concorrentes e o [ponto de parada](docs/pesquisas/04-ponto-de-parada.md) do trabalho |
 
 O painel vivo, onde novas decisões são marcadas, fica em https://claude.ai/artifact/6xLpfrLpNGcojmDMFLsrAa. Quando uma decisão mudar lá, exporte de novo para `docs/`.
 
@@ -22,7 +22,7 @@ O painel vivo, onde novas decisões são marcadas, fica em https://claude.ai/art
 - Painel dos profissionais: Next.js
 - Banco, login e arquivos: Supabase em São Paulo, com RLS e pgvector
 - LLM: AWS Bedrock em São Paulo; embeddings num modelo aberto no próprio servidor
-- Transcrição: Groq com consentimento; "100% Brasil" com Whisper próprio sob demanda em São Paulo, se houver demanda
+- Transcrição: Groq, com consentimento
 - WhatsApp: API oficial, só mensagens de utilidade
 - Pagamentos: Asaas com Pix Automático
 - Prescrição (módulo psiquiatra): Memed

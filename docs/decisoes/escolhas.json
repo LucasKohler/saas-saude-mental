@@ -1,9 +1,9 @@
 {
   "fonte": "https://claude.ai/artifact/6xLpfrLpNGcojmDMFLsrAa",
-  "exportado_em": "2026-12-13",
+  "exportado_em": "2026-12-27",
   "decisoes": {
     "app_tech": {"status": "decidido", "choice": "expo", "note": ""},
-    "brasil100": {"status": "decidido", "choice": "1_5", "note": ""},
+    "brasil100": {"status": "decidido", "choice": "nao", "note": "Inviável no momento. Decidido na conversa com o Claude em 27/12/2026."},
     "briefing": {"status": "decidido", "choice": "mvp", "note": ""},
     "canal_pac": {"status": "decidido", "choice": "pwa", "note": ""},
     "cobranca_ia": {"status": "decidido", "choice": "cred", "note": ""},
@@ -14,7 +14,7 @@
     "hosp": {"status": "decidido", "choice": "supa", "note": ""},
     "imposto": {"status": "decidido", "choice": "fr", "note": ""},
     "llm": {"status": "decidido", "choice": "bedrock", "note": ""},
-    "mcp_clin": {"status": "decidido", "choice": "f4", "note": ""},
+    "mcp_clin": {"status": "decidido", "choice": "nao", "note": "Conexão com Claude ou ChatGPT só para o paciente, por limitação técnica do lado dos dados. Decidido na conversa com o Claude em 27/12/2026."},
     "mcp_pac": {"status": "decidido", "choice": "restrito", "note": ""},
     "planos_psiq": {"status": "decidido", "choice": "cred", "note": ""},
     "praca": {"status": "decidido", "choice": "ni", "note": "A prioridade seria Nova Iguaçu e Baixada, mas quero também a nacional"},
