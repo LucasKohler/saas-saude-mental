@@ -48,7 +48,7 @@
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/pesquisas/04-normas-e-precos.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
   - VALIDADOR: `npm test` (sem `package.json` ainda; verificar as 9 seções H2 obrigatórias em cada arquivo, caminhos reais em `docs/prototipo/telas/`, IA opcional revisável antes da assinatura e ausência de "100% no Brasil")
 
-- [ ] 2.7 [worker] Detalhar os módulos de financeiro do consultório, assinatura da plataforma e clínica seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro de pagamento, limite de plano grátis, recepção sem dado clínico e permissão negada), dados/retenção, degradação, riscos, fatias e pendências.
+- [x] 2.7 [worker] Detalhar os módulos de financeiro do consultório, assinatura da plataforma e clínica seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro de pagamento, limite de plano grátis, recepção sem dado clínico e permissão negada), dados/retenção, degradação, riscos, fatias e pendências.
   - ALVOS: `docs/plano/modulos/financeiro-do-consultorio.md`, `docs/plano/modulos/assinatura-da-plataforma.md`, `docs/plano/modulos/clinica.md`
   - DEPENDE DE: 1.1
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/pesquisas/04-normas-e-precos.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
