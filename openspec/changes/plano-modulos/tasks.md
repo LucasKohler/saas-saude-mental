@@ -12,25 +12,25 @@
 
 ## Onda 2
 
-- [ ] 2.1 [worker] Redigir a base técnica comum em `docs/plano/ARQUITETURA.md` cobrindo estrutura do repositório, modelo de dados de alto nível (com as duas camadas separadas do psicólogo — prontuário 20 anos e registro documental 5 anos — e preparo estrutural para o terceiro cofre futuro do psiquiatra), matriz de permissões por papel e RLS, ambientes, estratégia de testes (incluindo E2E implementado com execução local liberada e fora do CI automático, rodando no CI apenas quando o Lucas autorizar por label `e2e` ou execução manual), captura de tela e design system em código.
+- [x] 2.1 [worker] Redigir a base técnica comum em `docs/plano/ARQUITETURA.md` cobrindo estrutura do repositório, modelo de dados de alto nível (com as duas camadas separadas do psicólogo — prontuário 20 anos e registro documental 5 anos — e preparo estrutural para o terceiro cofre futuro do psiquiatra), matriz de permissões por papel e RLS, ambientes, estratégia de testes (incluindo E2E implementado com execução local liberada e fora do CI automático, rodando no CI apenas quando o Lucas autorizar por label `e2e` ou execução manual), captura de tela e design system em código.
   - ALVOS: `docs/plano/ARQUITETURA.md`
   - DEPENDE DE: 1.1
   - REF: `docs/plano/MODULOS.md`, `README.md`, `docs/DECISOES.md`, `docs/design-system/README.md`, `docs/design-system/movimento.md`, `docs/pesquisas/04-normas-e-precos.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
   - VALIDADOR: `npm test` (sem `package.json` ainda; verificar aderência à stack de `README.md`/`docs/DECISOES.md`, separação dos cofres, RLS por papel, política de E2E implementado local + sob autorização no CI e ausência de código de produto)
 
-- [ ] 2.2 [worker] Detalhar os módulos de fundação, contas/acesso e administração interna seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite e permissão negada), dados/retenção, degradação, riscos, fatias (incluindo em `fundacao.md` a estrutura da suíte E2E local + gatilho manual/label no CI fora do CI automático) e pendências.
+- [x] 2.2 [worker] Detalhar os módulos de fundação, contas/acesso e administração interna seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite e permissão negada), dados/retenção, degradação, riscos, fatias (incluindo em `fundacao.md` a estrutura da suíte E2E local + gatilho manual/label no CI fora do CI automático) e pendências.
   - ALVOS: `docs/plano/modulos/fundacao.md`, `docs/plano/modulos/contas-e-acesso.md`, `docs/plano/modulos/administracao-interna.md`
   - DEPENDE DE: 1.1
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/design-system/README.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
   - VALIDADOR: `npm test` (sem `package.json` ainda; verificar as 9 seções H2 obrigatórias em cada arquivo, caminhos reais em `docs/prototipo/telas/` e cenários de erro, limite e permissão negada)
 
-- [ ] 2.3 [worker] Detalhar os módulos de pacientes/vínculo, consentimento/LGPD e ficha/contrato/documentos seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite e permissão negada), dados/retenção, degradação, riscos, fatias e pendências.
+- [x] 2.3 [worker] Detalhar os módulos de pacientes/vínculo, consentimento/LGPD e ficha/contrato/documentos seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite e permissão negada), dados/retenção, degradação, riscos, fatias e pendências.
   - ALVOS: `docs/plano/modulos/pacientes-e-vinculo.md`, `docs/plano/modulos/consentimento-e-lgpd.md`, `docs/plano/modulos/ficha-contrato-e-documentos.md`
   - DEPENDE DE: 1.1
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/pesquisas/04-normas-e-precos.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
   - VALIDADOR: `npm test` (sem `package.json` ainda; verificar as 9 seções H2 obrigatórias em cada arquivo, caminhos reais em `docs/prototipo/telas/` e cenários de erro, limite e permissão negada)
 
-- [ ] 2.4 [worker] Detalhar os módulos do espaço clínico do paciente (registros do paciente, tarefas/escalas e crise/segurança) seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite, uso offline e permissão negada), dados/retenção, degradação, riscos clínicos, fatias e pendências.
+- [x] 2.4 [worker] Detalhar os módulos do espaço clínico do paciente (registros do paciente, tarefas/escalas e crise/segurança) seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite, uso offline e permissão negada), dados/retenção, degradação, riscos clínicos, fatias e pendências.
   - ALVOS: `docs/plano/modulos/registros-do-paciente.md`, `docs/plano/modulos/tarefas-e-escalas.md`, `docs/plano/modulos/crise-e-seguranca.md`
   - DEPENDE DE: 1.1
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/prototipo/REVISAO.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
