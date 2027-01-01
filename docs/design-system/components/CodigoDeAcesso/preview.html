@@ -1,0 +1,11 @@
+<!-- @dsCard group="Entrada" height=116 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="codigo" role="group" aria-label="Código de acesso"></div>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const g=$('.codigo',raiz);g.innerHTML=[4,8,1,'','',''].map((n,i)=>`<input inputmode="numeric" maxlength="1" value="${n}" aria-label="Dígito ${i+1}">`).join('');const c=$$('input',g);
+c.forEach((x,i)=>{x.oninput=()=>{x.value=x.value.replace(/\D/g,'');if(!x.value)return;c[i+1]?.focus();if(c.every(k=>k.value))c.forEach((k,j)=>setTimeout(()=>{k.classList.add('certo')},j*45));else c.forEach(k=>k.classList.remove('certo'))};x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&i){c[i-1].focus()}c.forEach(k=>k.classList.remove('certo'))};x.onpaste=e=>{e.preventDefault();[...e.clipboardData.getData('text').replace(/\D/g,'')].slice(0,6).forEach((n,j)=>{c[j].value=n;c[j].dispatchEvent(new Event('input'))})}});
+})();
+</script>
+</div>

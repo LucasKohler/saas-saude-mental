@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financeiro — Relatórios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, identical to psicologo-recebimentos.html */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Two-column layout */
+    .reports-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .reports-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .report-link {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .report-link.is-selected {
+      background-color: var(--quiet-fill);
+      color: var(--text-primary);
+    }
+
+    .report-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .report-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .report-title {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .report-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .choices-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .choice-btn.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Open surface for chart */
+    .open-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 24px 28px;
+    }
+
+    .chart-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Data table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 0 16px 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .data-table th.col-right,
+    .data-table td.col-right {
+      text-align: right;
+      font-variant-numeric: normal;
+    }
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+      padding-right: 0;
+    }
+
+    .data-table td {
+      height: 52px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      padding: 0 16px 0 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link is-current" aria-current="page">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Financeiro</h1>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do financeiro">
+        <a href="#" class="tab-item">Visão geral</a>
+        <a href="#" class="tab-item">Cobranças</a>
+        <a href="#" class="tab-item">Despesas</a>
+        <a href="psicologo-extrato.html" class="tab-item">Extrato</a>
+        <a href="psicologo-receita-saude.html" class="tab-item">Recibos e notas</a>
+        <a href="psicologo-relatorios.html" class="tab-item is-selected" aria-current="page">Relatórios</a>
+      </nav>
+
+      <div class="reports-layout">
+        <nav class="reports-nav" aria-label="Relatórios">
+          <a href="#" class="report-link is-selected" aria-current="page">Faltas e cancelamentos</a>
+          <a href="#" class="report-link">Sessões realizadas</a>
+          <a href="#" class="report-link">Recebido por paciente</a>
+          <a href="#" class="report-link">Valor médio por sessão</a>
+          <a href="#" class="report-link">Horários ocupados</a>
+          <a href="#" class="report-link">Entradas e saídas de pacientes</a>
+          <a href="#" class="report-link">Imposto de renda</a>
+        </nav>
+
+        <div class="report-content">
+          <div class="report-header">
+            <h2 class="report-title">Faltas e cancelamentos</h2>
+            <div class="report-controls">
+              <div class="choices-group" role="group" aria-label="Período">
+                <button type="button" class="choice-btn" aria-pressed="false">3 meses</button>
+                <button type="button" class="choice-btn is-selected" aria-pressed="true">6 meses</button>
+                <button type="button" class="choice-btn" aria-pressed="false">1 ano</button>
+              </div>
+              <button type="button" class="btn-primary">Baixar planilha</button>
+            </div>
+          </div>
+
+          <section class="open-surface" aria-labelledby="chart-heading">
+            <h3 id="chart-heading" class="chart-title">Faltas em cada 100 sessões</h3>
+            <svg class="chart-svg" viewBox="0 0 680 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Faltas em cada 100 sessões: abr 9%, mai 8%, jun 11%, jul 7%, ago 5%, set 4%">
+              <line x1="24" y1="164" x2="656" y2="164" stroke="#DBE2DE" stroke-width="1"/>
+              <polyline points="56,64 170,76 284,40 398,88 512,112 626,124" stroke="#1D6650" stroke-width="2" fill="none"/>
+
+              <rect x="52" y="60" width="8" height="8" fill="#1D6650"/>
+              <text x="56" y="52" text-anchor="middle" fill="#17211D" font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="600" style="font-variant-numeric: normal;">9%</text>
+              <text x="56" y="186" text-anchor="middle" fill="#55625C" font-family="Schibsted Grotesk, sans-serif" font-size="14">abr</text>
+
+              <rect x="166" y="72" width="8" height="8" fill="#1D6650"/>
+              <text x="170" y="64" text-anchor="middle" fill="#17211D" font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="600" style="font-variant-numeric: normal;">8%</text>
+              <text x="170" y="186" text-anchor="middle" fill="#55625C" font-family="Schibsted Grotesk, sans-serif" font-size="14">mai</text>
+
+              <rect x="280" y="36" width="8" height="8" fill="#1D6650"/>
+              <text x="284" y="28" text-anchor="middle" fill="#17211D" font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="600" style="font-variant-numeric: normal;">11%</text>
+              <text x="284" y="186" text-anchor="middle" fill="#55625C" font-family="Schibsted Grotesk, sans-serif" font-size="14">jun</text>
+
+              <rect x="394" y="84" width="8" height="8" fill="#1D6650"/>
+              <text x="398" y="76" text-anchor="middle" fill="#17211D" font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="600" style="font-variant-numeric: normal;">7%</text>
+              <text x="398" y="186" text-anchor="middle" fill="#55625C" font-family="Schibsted Grotesk, sans-serif" font-size="14">jul</text>
+
+              <rect x="508" y="108" width="8" height="8" fill="#1D6650"/>
+              <text x="512" y="100" text-anchor="middle" fill="#17211D" font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="600" style="font-variant-numeric: normal;">5%</text>
+              <text x="512" y="186" text-anchor="middle" fill="#55625C" font-family="Schibsted Grotesk, sans-serif" font-size="14">ago</text>
+
+              <rect x="622" y="120" width="8" height="8" fill="#1D6650"/>
+              <text x="626" y="112" text-anchor="middle" fill="#17211D" font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="600" style="font-variant-numeric: normal;">4%</text>
+              <text x="626" y="186" text-anchor="middle" fill="#55625C" font-family="Schibsted Grotesk, sans-serif" font-size="14">set</text>
+            </svg>
+          </section>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th class="col-right">Sessões</th>
+                <th class="col-right">Faltas</th>
+                <th class="col-right">Cancelou em cima da hora</th>
+                <th class="col-right">Não recebido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lívia Duarte</td>
+                <td class="col-right">22</td>
+                <td class="col-right">3</td>
+                <td class="col-right">1</td>
+                <td class="col-right">R$ 180,00</td>
+              </tr>
+              <tr>
+                <td>Davi Coelho</td>
+                <td class="col-right">18</td>
+                <td class="col-right">2</td>
+                <td class="col-right">1</td>
+                <td class="col-right">R$ 160,00</td>
+              </tr>
+              <tr>
+                <td>Otávio Reis</td>
+                <td class="col-right">24</td>
+                <td class="col-right">1</td>
+                <td class="col-right">2</td>
+                <td class="col-right">R$ 0,00</td>
+              </tr>
+              <tr>
+                <td>Marina Lopes</td>
+                <td class="col-right">27</td>
+                <td class="col-right">1</td>
+                <td class="col-right">0</td>
+                <td class="col-right">R$ 0,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

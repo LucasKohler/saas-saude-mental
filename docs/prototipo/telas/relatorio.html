@@ -6,7 +6,7 @@
   <title>Relatório de Marina Lopes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,18 +15,18 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
-      --sleep: #4F6B3F;
-      --risk-fg: #A3262A;
-      --risk-bg: #FBECEC;
-      --pending: #855300;
+      --quiet-fill: #E4EFEA;
+      --sleep: #2B5C94;
+      --risk-fg: #B3261E;
+      --risk-bg: #FBECEA;
+      --pending: #7A4B00;
     }
 
     html, body {
@@ -34,7 +34,7 @@
       min-height: 884px;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -80,7 +80,7 @@
       line-height: 24px;
       font-weight: 400;
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
     .header-expiry {
@@ -88,7 +88,7 @@
       line-height: 20px;
       font-weight: 400;
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
       white-space: nowrap;
     }
 
@@ -97,7 +97,7 @@
       line-height: 24px;
       font-weight: 400;
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
     /* Section typography */
@@ -121,7 +121,7 @@
       line-height: 27px;
       font-weight: 400;
       color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
     /* Dominant open white surface: 480px tall */
@@ -169,12 +169,12 @@
 
     .row-label {
       color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
     .row-value {
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
       text-align: right;
       white-space: nowrap;
     }
@@ -185,9 +185,22 @@
       line-height: 20px;
       font-weight: 400;
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <main class="page-container">
@@ -223,37 +236,37 @@
           - Date axis: y = 416
       -->
       <svg id="chart-90d" class="timeline-svg" viewBox="0 0 1024 436" role="img" aria-label="Gráfico de 90 dias de humor, sono e medicação de 18 jun a 15 set">
-        <g font-family="Hanken Grotesk, sans-serif">
+        <g font-family="Schibsted Grotesk, sans-serif">
           <!-- BAND: Humor -->
-          <text x="0" y="28" font-size="14" font-weight="600" fill="#1A2433">Humor</text>
-          <text x="76" y="28" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">+4</text>
-          <text x="76" y="109" font-size="14" font-weight="400" fill="#556277" text-anchor="end">estável</text>
-          <text x="76" y="188" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">−4</text>
+          <text x="0" y="28" font-size="14" font-weight="600" fill="#17211D">Humor</text>
+          <text x="76" y="28" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">+4</text>
+          <text x="76" y="109" font-size="14" font-weight="400" fill="#55625C" text-anchor="end">estável</text>
+          <text x="76" y="188" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">−4</text>
 
           <!-- Humor centre line -->
-          <line x1="92" y1="104" x2="940" y2="104" stroke="#CBD5DF" stroke-width="1" />
+          <line x1="92" y1="104" x2="940" y2="104" stroke="#DBE2DE" stroke-width="1" />
 
           <!-- Direct series labels -->
-          <text x="950" y="88" font-size="14" font-weight="500" fill="#2D4F7C">elevação</text>
-          <text x="950" y="112" font-size="14" font-weight="400" fill="#2D4F7C">depressão</text>
+          <text x="950" y="88" font-size="14" font-weight="500" fill="#2B5C94">elevação</text>
+          <text x="950" y="112" font-size="14" font-weight="400" fill="#2B5C94">depressão</text>
 
           <!-- BAND: Sono -->
-          <text x="0" y="232" font-size="14" font-weight="600" fill="#1A2433">Sono</text>
-          <text x="76" y="232" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">8 h</text>
-          <text x="76" y="280" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">6 h</text>
-          <text x="76" y="328" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">4 h</text>
+          <text x="0" y="232" font-size="14" font-weight="600" fill="#17211D">Sono</text>
+          <text x="76" y="232" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">8 h</text>
+          <text x="76" y="280" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">6 h</text>
+          <text x="76" y="328" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">4 h</text>
 
           <!-- Sono baseline (4 h) -->
-          <line x1="92" y1="324" x2="940" y2="324" stroke="#CBD5DF" stroke-width="1" />
+          <line x1="92" y1="324" x2="940" y2="324" stroke="#DBE2DE" stroke-width="1" />
 
           <!-- BAND: Remédio -->
-          <text x="0" y="377" font-size="14" font-weight="600" fill="#1A2433">Remédio</text>
+          <text x="0" y="377" font-size="14" font-weight="600" fill="#17211D">Remédio</text>
 
           <!-- Series containers populated deterministically -->
           <g id="chart-series"></g>
 
           <!-- Date axis labels -->
-          <g font-size="14" font-weight="400" fill="#556277" text-anchor="middle" style="font-variant-numeric: tabular-nums;">
+          <g font-size="14" font-weight="400" fill="#55625C" text-anchor="middle" style="font-variant-numeric: normal;">
             <text x="92" y="416">18 jun</text>
             <text x="225.4" y="416">2 jul</text>
             <text x="358.8" y="416">16 jul</text>
@@ -397,14 +410,14 @@
 
       container.appendChild(el('polyline', {
         fill: 'none',
-        stroke: '#2D4F7C',
+        stroke: '#2B5C94',
         'stroke-width': '2',
         points: elevPts.join(' ')
       }));
 
       container.appendChild(el('polyline', {
         fill: 'none',
-        stroke: '#2D4F7C',
+        stroke: '#2B5C94',
         'stroke-width': '2',
         'stroke-dasharray': '5 4',
         points: deprPts.join(' ')
@@ -412,7 +425,7 @@
 
       container.appendChild(el('polyline', {
         fill: 'none',
-        stroke: '#4F6B3F',
+        stroke: '#2B5C94',
         'stroke-width': '2',
         points: sonoPts.join(' ')
       }));
@@ -427,7 +440,7 @@
           y: (parseFloat(yElev(elev[i])) - 2).toFixed(1),
           width: '4',
           height: '4',
-          fill: '#2D4F7C'
+          fill: '#2B5C94'
         }));
 
         // Depression marker (4x4 outlined when non-zero or at end)
@@ -438,7 +451,7 @@
             width: '4',
             height: '4',
             fill: '#FFFFFF',
-            stroke: '#2D4F7C',
+            stroke: '#2B5C94',
             'stroke-width': '1.5'
           }));
         }
@@ -449,7 +462,7 @@
           y: (parseFloat(ySono(sono[i])) - 2).toFixed(1),
           width: '4',
           height: '4',
-          fill: '#4F6B3F'
+          fill: '#2B5C94'
         }));
 
         // Remédio square (6x6)
@@ -460,7 +473,7 @@
             width: '6',
             height: '6',
             fill: '#FFFFFF',
-            stroke: '#2D4F7C',
+            stroke: '#2B5C94',
             'stroke-width': '1.5'
           }));
         } else {
@@ -469,12 +482,13 @@
             y: '369',
             width: '6',
             height: '6',
-            fill: '#2D4F7C'
+            fill: '#2B5C94'
           }));
         }
       }
     })();
   </script>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

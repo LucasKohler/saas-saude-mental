@@ -1,0 +1,11 @@
+<!-- @dsCard group="Movimento" height=300 width=880 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="palco origem"><div class="rascunho"><h3>Avaliação</h3><p><span class="da-ia" data-de>Retomou uma saída que evitava desde julho.</span></p><p>Relata menos medo de estar sozinha na rua.</p></div>
+<div class="bloco-paciente" data-ate><p class="quando">Diário de 9 de setembro</p><p class="fala" style="font-size:18px;line-height:27px">Fui até a praça sozinha.</p></div></div><p class="repetir"><button class="ligacao" data-r>Repetir</button></p>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const p=$('.palco',raiz),go=toca(p,$('[data-r]',raiz),async()=>{await window.SaudeMental.fio(p,$('[data-de]',raiz),$('[data-ate]',raiz));await espera(1100)});$('[data-de]',raiz).onclick=go;
+})();
+</script>
+</div>

@@ -6,7 +6,7 @@
   <title>Relatório de Marina Lopes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,18 +15,18 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
-      --sleep: #4F6B3F;
-      --risk-fg: #A3262A;
-      --risk-bg: #FBECEC;
-      --pending: #855300;
+      --quiet-fill: #E4EFEA;
+      --sleep: #2B5C94;
+      --risk-fg: #B3261E;
+      --risk-bg: #FBECEA;
+      --pending: #7A4B00;
     }
 
     html, body {
@@ -34,7 +34,7 @@
       min-height: 884px;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -128,13 +128,28 @@
       line-height: 20px;
       font-weight: 400;
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .marca { display: block; margin-bottom: 24px; }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <main class="page-wrap">
     <section class="auth-column" aria-labelledby="report-open-title">
+      <svg class="marca" width="48" height="48" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#1D6650"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
       <h1 id="report-open-title" class="page-title">Relatório de Marina Lopes</h1>
 
       <div class="field-group">
@@ -154,6 +169,7 @@
       <p class="link-validity">O link vale até 22 de setembro.</p>
     </section>
   </main>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

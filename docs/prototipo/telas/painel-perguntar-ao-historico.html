@@ -6,7 +6,7 @@
   <title>Perguntar ao histórico</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,15 +15,15 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
-      --sleep: #4F6B3F;
+      --quiet-fill: #E4EFEA;
+      --sleep: #2B5C94;
     }
 
     html, body {
@@ -32,7 +32,7 @@
       min-height: 884px;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -232,7 +232,7 @@
     .panel-backdrop {
       position: absolute;
       inset: 0;
-      background-color: rgba(26, 36, 51, 0.32);
+      background-color: rgba(23, 33, 29, 0.36);
       display: flex;
       justify-content: flex-end;
       z-index: 50;
@@ -300,7 +300,7 @@
       line-height: 27px;
       font-weight: 400;
       color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
     .sources-section {
@@ -332,7 +332,7 @@
       font-size: 16px;
       line-height: 24px;
       font-weight: 400;
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
     .row-chevron {
@@ -364,7 +364,7 @@
       height: 48px;
       padding: 0 16px;
       border-radius: 10px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--controle);
       background-color: var(--bg-open);
       color: var(--text-primary);
       font-family: inherit;
@@ -391,232 +391,614 @@
       text-decoration: none;
       cursor: pointer;
     }
+  
+    @scope (.app-shell) {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+      --sleep: #2B5C94;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      min-width: 0;
+      padding: 32px 36px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .header-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+      flex-wrap: nowrap;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .content-columns {
+      display: grid;
+      grid-template-columns: 660px 300px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .open-surface {
+      width: 660px;
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .chart-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .body-text {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .topic-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .source-link {
+      color: var(--action);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-left: 8px;
+      font-variant-numeric: normal;
+      white-space: nowrap;
+    }
+
+    .footer-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+      align-self: flex-start;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .right-column {
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-top: 4px;
+    }
+
+    .side-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .side-line {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+
+    .side-line-secondary {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .side-line-pending {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--pending);
+      font-variant-numeric: normal;
+    }
+
+    .inline-link {
+      color: var(--action);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+  }
+    .screen-wrap { height: 884px; overflow: hidden; }
+    .side-panel { height: 884px; min-height: 0; }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    .voz-pac { background-color: var(--paciente-claro); box-shadow: none; border-radius: var(--raio); padding: 20px 24px; margin: 4px 0; display: flex; flex-direction: column; gap: 20px; }
+    .voz-pac .body-text { font-family: 'Literata', Georgia, serif; font-size: 19px; line-height: 29px; }
+    .voz-pac .source-link { font-family: 'Schibsted Grotesk', sans-serif; font-size: 15px; }
+    .tabs-bar { gap: 19px; }
+    @scope (.app-shell) {
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    .voz-pac { background-color: var(--paciente-claro); box-shadow: none; border-radius: var(--raio); padding: 20px 24px; margin: 4px 0; display: flex; flex-direction: column; gap: 20px; }
+    .voz-pac .body-text { font-family: 'Literata', Georgia, serif; font-size: 19px; line-height: 29px; }
+    .voz-pac .source-link { font-family: 'Schibsted Grotesk', sans-serif; font-size: 15px; }
+    .tabs-bar { gap: 19px; }
+    }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="screen-wrap">
-    <div class="app-shell" aria-hidden="true">
-      <nav class="nav-rail" aria-label="Navegação principal">
-        <div class="nav-links">
-          <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
-          <a href="#" class="nav-link">Agenda</a>
-          <a href="#" class="nav-link is-current" aria-current="page">Pacientes</a>
-          <a href="#" class="nav-link">Financeiro</a>
+    <div class="app-shell" aria-hidden="true" inert>
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link is-current" aria-current="page">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div class="header-title-group">
+          <h1 class="page-title">Marina Lopes</h1>
+          <p class="page-subtitle">34 anos, toda terça às 14:00, online, desde março de 2026</p>
         </div>
-        <div class="nav-user">Helena Prado</div>
+        <div class="header-actions">
+          <a href="painel-perguntar-ao-historico.html" class="btn-outline">Perguntar ao histórico</a>
+          <a href="psicologo-sessao.html" class="btn-primary">Iniciar sessão</a>
+        </div>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do paciente">
+        <a href="psicologo-paciente-resumo.html" class="tab-item is-selected" aria-current="page">Resumo</a>
+        <a href="psicologo-paciente-linha-do-tempo.html" class="tab-item">Linha do tempo</a>
+        <a href="psicologo-paciente-prontuario.html" class="tab-item">Prontuário</a>
+        <a href="psicologo-paciente-tarefas.html" class="tab-item">Tarefas e escalas</a>
+        <a href="psicologo-paciente-plano-seguranca.html" class="tab-item">Plano de segurança</a>
+        <a href="psicologo-paciente-sessoes.html" class="tab-item">Sessões e pagamentos</a>
+        <a href="#" class="tab-item">Documentos</a>
+        <a href="psicologo-paciente-cadastro.html" class="tab-item">Cadastro</a>
       </nav>
 
-      <main class="main-area">
-        <header class="page-header">
-          <h1 class="page-title">Marina Lopes</h1>
-          <a href="#" class="header-link">Perguntar ao histórico</a>
-        </header>
+      <div class="content-columns">
+        <section class="open-surface" aria-label="Resumo do paciente">
+          <div class="chart-block">
+            <h2 class="section-title">Últimos 14 dias</h2>
+            <!--
+              Coordinate system: viewBox 0 0 596 268
+              Left axis: x=0..34
+              Plot area: x=44..486 (13 intervals of 34px for 14 days: 2 set .. 15 set)
+              Right direct labels: x=496..596
+              Mood band: y=18..130 (centre line y=74; step=14px per unit; +4 -> y=18, -4 -> y=130)
+              Sleep band: y=162..228 (8h -> y=162, 6h -> y=195, 4h -> y=228; step=16.5px per hour)
+              Date axis: y=254
+            -->
+            <svg class="chart-svg" viewBox="0 0 596 268" role="img" aria-label="Gráfico de humor e sono dos últimos 14 dias, de 2 a 15 de setembro">
+              <g font-family="Schibsted Grotesk, sans-serif">
+                <!-- Mood Y-axis labels -->
+                <text x="34" y="22" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">+4</text>
+                <text x="34" y="78" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">0</text>
+                <text x="34" y="134" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">−4</text>
 
-        <nav class="tabs-bar" aria-label="Seções do paciente">
-          <a href="#" class="tab-item">Resumo</a>
-          <a href="#" class="tab-item is-selected" aria-current="page">Linha do tempo</a>
-          <a href="#" class="tab-item">Prontuário</a>
-          <a href="#" class="tab-item">Tarefas e escalas</a>
-          <a href="#" class="tab-item">Plano de segurança</a>
-          <a href="#" class="tab-item">Acompanhamento</a>
-        </nav>
+                <!-- Mood centre line (0) -->
+                <line x1="44" y1="74" x2="486" y2="74" stroke="#DBE2DE" stroke-width="1" />
 
-        <div class="control-row">
-          <div class="period-group" role="group" aria-label="Período">
-            <a href="#" class="period-option is-selected" aria-current="true">30 dias</a>
-            <a href="#" class="period-option">90 dias</a>
-            <a href="#" class="period-option">1 ano</a>
+                <!-- Elevation solid line (#2B5C94):
+                     days 2..15 set (idx 0..13): 0, 0, 1, 0, 0, 1, 0, 0, 1, 2, 3, 4, 2, 1
+                     y = 74 - val * 14 -->
+                <polyline
+                  fill="none"
+                  stroke="#2B5C94"
+                  stroke-width="2"
+                  points="44,74 78,74 112,60 146,74 180,74 214,60 248,74 282,74 316,60 350,46 384,32 418,18 452,46 486,60"
+                />
+
+                <!-- Depression dashed line (#2B5C94):
+                     days 2..15 set (idx 0..13): 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 2, 1, 1
+                     y = 74 + val * 14 -->
+                <polyline
+                  fill="none"
+                  stroke="#2B5C94"
+                  stroke-width="2"
+                  stroke-dasharray="5 4"
+                  points="44,74 78,88 112,74 146,74 180,88 214,74 248,74 282,88 316,74 350,74 384,88 418,102 452,88 486,88"
+                />
+
+                <!-- Elevation square markers -->
+                <g fill="#2B5C94">
+                  <rect x="41" y="71" width="6" height="6" />
+                  <rect x="75" y="71" width="6" height="6" />
+                  <rect x="109" y="57" width="6" height="6" />
+                  <rect x="143" y="71" width="6" height="6" />
+                  <rect x="177" y="71" width="6" height="6" />
+                  <rect x="211" y="57" width="6" height="6" />
+                  <rect x="245" y="71" width="6" height="6" />
+                  <rect x="279" y="71" width="6" height="6" />
+                  <rect x="313" y="57" width="6" height="6" />
+                  <rect x="347" y="43" width="6" height="6" />
+                  <rect x="381" y="29" width="6" height="6" />
+                  <rect x="415" y="15" width="6" height="6" />
+                  <rect x="449" y="43" width="6" height="6" />
+                  <rect x="483" y="57" width="6" height="6" />
+                </g>
+
+                <!-- Depression square markers (white fill, slate blue stroke) -->
+                <g fill="#FFFFFF" stroke="#2B5C94" stroke-width="1.5">
+                  <rect x="41" y="71" width="6" height="6" />
+                  <rect x="75" y="85" width="6" height="6" />
+                  <rect x="109" y="71" width="6" height="6" />
+                  <rect x="143" y="71" width="6" height="6" />
+                  <rect x="177" y="85" width="6" height="6" />
+                  <rect x="211" y="71" width="6" height="6" />
+                  <rect x="245" y="71" width="6" height="6" />
+                  <rect x="279" y="85" width="6" height="6" />
+                  <rect x="313" y="71" width="6" height="6" />
+                  <rect x="347" y="71" width="6" height="6" />
+                  <rect x="381" y="85" width="6" height="6" />
+                  <rect x="415" y="99" width="6" height="6" />
+                  <rect x="449" y="85" width="6" height="6" />
+                  <rect x="483" y="85" width="6" height="6" />
+                </g>
+
+                <!-- Direct mood labels -->
+                <text x="496" y="64" font-size="14" font-weight="500" fill="#2B5C94">elevação</text>
+                <text x="496" y="92" font-size="14" font-weight="400" fill="#2B5C94">depressão</text>
+
+                <!-- Sleep Y-axis labels -->
+                <text x="34" y="166" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">8 h</text>
+                <text x="34" y="199" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">6 h</text>
+                <text x="34" y="232" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">4 h</text>
+
+                <!-- Sleep baseline (4 h) -->
+                <line x1="44" y1="228" x2="486" y2="228" stroke="#DBE2DE" stroke-width="1" />
+
+                <!-- Sleep moss line (#2B5C94):
+                     hours: 7, 7, 6, 7, 7, 7, 6, 7, 6, 5, 4, 4, 5, 6
+                     8h=162, 7h=178.5, 6h=195, 5h=211.5, 4h=228 -->
+                <polyline
+                  fill="none"
+                  stroke="#2B5C94"
+                  stroke-width="2"
+                  points="44,178.5 78,178.5 112,195 146,178.5 180,178.5 214,178.5 248,195 282,178.5 316,195 350,211.5 384,228 418,228 452,211.5 486,195"
+                />
+
+                <!-- Sleep square markers -->
+                <g fill="#2B5C94">
+                  <rect x="41" y="175.5" width="6" height="6" />
+                  <rect x="75" y="175.5" width="6" height="6" />
+                  <rect x="109" y="192" width="6" height="6" />
+                  <rect x="143" y="175.5" width="6" height="6" />
+                  <rect x="177" y="175.5" width="6" height="6" />
+                  <rect x="211" y="175.5" width="6" height="6" />
+                  <rect x="245" y="192" width="6" height="6" />
+                  <rect x="279" y="175.5" width="6" height="6" />
+                  <rect x="313" y="192" width="6" height="6" />
+                  <rect x="347" y="208.5" width="6" height="6" />
+                  <rect x="381" y="225" width="6" height="6" />
+                  <rect x="415" y="225" width="6" height="6" />
+                  <rect x="449" y="208.5" width="6" height="6" />
+                  <rect x="483" y="192" width="6" height="6" />
+                </g>
+
+                <!-- Direct sleep label -->
+                <text x="496" y="199" font-size="14" font-weight="400" fill="#2B5C94">sono em horas</text>
+
+                <!-- Date axis labels -->
+                <g font-size="14" font-weight="400" fill="#55625C" text-anchor="middle" style="font-variant-numeric: normal;">
+                  <text x="44" y="256">2 set</text>
+                  <text x="146" y="256">5 set</text>
+                  <text x="248" y="256">8 set</text>
+                  <text x="316" y="256">10 set</text>
+                  <text x="384" y="256">12 set</text>
+                  <text x="486" y="256">15 set</text>
+                </g>
+              </g>
+            </svg>
           </div>
-          <button type="button" class="btn-outline">Baixar imagem</button>
-        </div>
 
-        <section class="chart-surface" aria-label="Linha do tempo de humor, sono e remédio">
-          <svg class="timeline-svg" viewBox="0 0 952 516" role="img" aria-label="Gráfico de humor, sono e medicação de 17 ago a 15 set">
-            <g font-family="Hanken Grotesk, sans-serif">
-              <line x1="307.2" y1="30" x2="307.2" y2="472" stroke="#CBD5DF" stroke-width="1" stroke-dasharray="4 4" />
-              <line x1="495.4" y1="30" x2="495.4" y2="472" stroke="#CBD5DF" stroke-width="1" stroke-dasharray="4 4" />
-              <line x1="683.7" y1="30" x2="683.7" y2="472" stroke="#CBD5DF" stroke-width="1" stroke-dasharray="4 4" />
+          <div class="text-group">
+            <h2 class="section-title">Última sessão</h2>
+            <p class="body-text">Vocês combinaram dormir antes da meia-noite e voltar a caminhar de manhã.<a href="psicologo-paciente-prontuario.html" class="source-link">8 de setembro</a></p>
+          </div>
 
-              <text x="307.2" y="20" font-size="14" font-weight="400" fill="#556277" text-anchor="middle">Sessão</text>
-              <text x="495.4" y="20" font-size="14" font-weight="400" fill="#556277" text-anchor="middle" style="font-variant-numeric: tabular-nums;">PHQ-9: 8</text>
+          <div class="text-group">
+            <h2 class="section-title">Esta semana</h2>
+            <p class="body-text">O sono caiu de 7 para 4 horas a partir de quinta. A irritação subiu no sábado.<a href="psicologo-paciente-linha-do-tempo.html" class="source-link">Ver os dias</a></p>
+          </div>
 
-              <line x1="791.3" y1="54" x2="774" y2="34" stroke="#556277" stroke-width="1" />
-              <line x1="774" y1="34" x2="758" y2="34" stroke="#556277" stroke-width="1" />
-              <text x="752" y="38" font-size="14" font-weight="400" fill="#1A2433" text-anchor="end">“No sábado eu não parava.”</text>
+          <div class="voz-pac">
+          <div class="text-group">
+            <h2 class="section-title">Nas palavras dela</h2>
+            <p class="body-text">“No sábado eu não parava. Arrumei a casa inteira de madrugada.”<a href="painel-registro-do-paciente.html" class="source-link">Domingo, 21:10</a></p>
+          </div>
 
-              <text x="0" y="64" font-size="14" font-weight="600" fill="#1A2433">Humor</text>
-              <text x="76" y="64" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">+4</text>
-              <text x="76" y="157" font-size="14" font-weight="400" fill="#556277" text-anchor="end">estável</text>
-              <text x="76" y="248" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">−4</text>
+          <div class="text-group">
+            <h2 class="section-title">O que ela quer conversar</h2>
+            <div class="topic-lines">
+              <p class="body-text">O trabalho</p>
+              <p class="body-text">Voltar a dormir cedo</p>
+            </div>
+          </div>
 
-              <line x1="92" y1="152" x2="872" y2="152" stroke="#CBD5DF" stroke-width="1" />
+          </div>
 
-              <polyline
-                fill="none"
-                stroke="#2D4F7C"
-                stroke-width="2"
-                points="92,152 118.9,152 145.8,129 172.7,152 199.6,152 226.5,152 253.4,129 280.3,152 307.2,152 334.1,152 361.0,129 387.9,129 414.8,152 441.7,152 468.6,152 495.4,152 522.3,129 549.2,152 576.1,152 603.0,152 629.9,129 656.8,152 683.7,152 710.6,152 737.5,129 764.4,106 791.3,60 818.2,83 845.1,106 872,129"
-              />
-
-              <polyline
-                fill="none"
-                stroke="#2D4F7C"
-                stroke-width="2"
-                stroke-dasharray="5 4"
-                points="92,152 118.9,175 145.8,152 172.7,152 199.6,175 226.5,152 253.4,152 280.3,152 307.2,175 334.1,152 361.0,152 387.9,152 414.8,175 441.7,152 468.6,152 495.4,175 522.3,152 549.2,152 576.1,175 603.0,152 629.9,152 656.8,152 683.7,175 710.6,152 737.5,152 764.4,152 791.3,198 818.2,221 845.1,175 872,152"
-              />
-
-              <g fill="#2D4F7C">
-                <rect x="89" y="149" width="6" height="6" />
-                <rect x="115.9" y="149" width="6" height="6" />
-                <rect x="142.8" y="126" width="6" height="6" />
-                <rect x="169.7" y="149" width="6" height="6" />
-                <rect x="196.6" y="149" width="6" height="6" />
-                <rect x="223.5" y="149" width="6" height="6" />
-                <rect x="250.4" y="126" width="6" height="6" />
-                <rect x="277.3" y="149" width="6" height="6" />
-                <rect x="304.2" y="149" width="6" height="6" />
-                <rect x="331.1" y="149" width="6" height="6" />
-                <rect x="358.0" y="126" width="6" height="6" />
-                <rect x="384.9" y="126" width="6" height="6" />
-                <rect x="411.8" y="149" width="6" height="6" />
-                <rect x="438.7" y="149" width="6" height="6" />
-                <rect x="465.6" y="149" width="6" height="6" />
-                <rect x="492.4" y="149" width="6" height="6" />
-                <rect x="519.3" y="126" width="6" height="6" />
-                <rect x="546.2" y="149" width="6" height="6" />
-                <rect x="573.1" y="149" width="6" height="6" />
-                <rect x="600.0" y="149" width="6" height="6" />
-                <rect x="626.9" y="126" width="6" height="6" />
-                <rect x="653.8" y="149" width="6" height="6" />
-                <rect x="680.7" y="149" width="6" height="6" />
-                <rect x="707.6" y="149" width="6" height="6" />
-                <rect x="734.5" y="126" width="6" height="6" />
-                <rect x="761.4" y="103" width="6" height="6" />
-                <rect x="788.3" y="57" width="6" height="6" />
-                <rect x="815.2" y="80" width="6" height="6" />
-                <rect x="842.1" y="103" width="6" height="6" />
-                <rect x="869" y="126" width="6" height="6" />
-              </g>
-
-              <g fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5">
-                <rect x="115.9" y="172" width="6" height="6" />
-                <rect x="196.6" y="172" width="6" height="6" />
-                <rect x="304.2" y="172" width="6" height="6" />
-                <rect x="411.8" y="172" width="6" height="6" />
-                <rect x="492.4" y="172" width="6" height="6" />
-                <rect x="573.1" y="172" width="6" height="6" />
-                <rect x="680.7" y="172" width="6" height="6" />
-                <rect x="788.3" y="195" width="6" height="6" />
-                <rect x="815.2" y="218" width="6" height="6" />
-                <rect x="842.1" y="172" width="6" height="6" />
-                <rect x="869" y="149" width="6" height="6" />
-              </g>
-
-              <text x="882" y="133" font-size="14" font-weight="500" fill="#2D4F7C">elevação</text>
-              <text x="882" y="157" font-size="14" font-weight="400" fill="#2D4F7C">depressão</text>
-
-              <text x="0" y="296" font-size="14" font-weight="600" fill="#1A2433">Sono</text>
-              <text x="76" y="296" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">8 h</text>
-              <text x="76" y="352" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">6 h</text>
-              <text x="76" y="408" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">4 h</text>
-
-              <line x1="92" y1="404" x2="872" y2="404" stroke="#CBD5DF" stroke-width="1" />
-
-              <polyline
-                fill="none"
-                stroke="#4F6B3F"
-                stroke-width="2"
-                points="92,320 118.9,320 145.8,320 172.7,334 199.6,320 226.5,306 253.4,320 280.3,320 307.2,334 334.1,320 361.0,320 387.9,306 414.8,320 441.7,320 468.6,320 495.4,334 522.3,320 549.2,320 576.1,320 603.0,306 629.9,320 656.8,320 683.7,320 710.6,320 737.5,348 764.4,376 791.3,404 818.2,404 845.1,376 872,348"
-              />
-
-              <g fill="#4F6B3F">
-                <rect x="89" y="317" width="6" height="6" />
-                <rect x="115.9" y="317" width="6" height="6" />
-                <rect x="142.8" y="317" width="6" height="6" />
-                <rect x="169.7" y="331" width="6" height="6" />
-                <rect x="196.6" y="317" width="6" height="6" />
-                <rect x="223.5" y="303" width="6" height="6" />
-                <rect x="250.4" y="317" width="6" height="6" />
-                <rect x="277.3" y="317" width="6" height="6" />
-                <rect x="304.2" y="331" width="6" height="6" />
-                <rect x="331.1" y="317" width="6" height="6" />
-                <rect x="358.0" y="317" width="6" height="6" />
-                <rect x="384.9" y="303" width="6" height="6" />
-                <rect x="411.8" y="317" width="6" height="6" />
-                <rect x="438.7" y="317" width="6" height="6" />
-                <rect x="465.6" y="317" width="6" height="6" />
-                <rect x="492.4" y="331" width="6" height="6" />
-                <rect x="519.3" y="317" width="6" height="6" />
-                <rect x="546.2" y="317" width="6" height="6" />
-                <rect x="573.1" y="317" width="6" height="6" />
-                <rect x="600.0" y="303" width="6" height="6" />
-                <rect x="626.9" y="317" width="6" height="6" />
-                <rect x="653.8" y="317" width="6" height="6" />
-                <rect x="680.7" y="317" width="6" height="6" />
-                <rect x="707.6" y="317" width="6" height="6" />
-                <rect x="734.5" y="345" width="6" height="6" />
-                <rect x="761.4" y="373" width="6" height="6" />
-                <rect x="788.3" y="401" width="6" height="6" />
-                <rect x="815.2" y="401" width="6" height="6" />
-                <rect x="842.1" y="373" width="6" height="6" />
-                <rect x="869" y="345" width="6" height="6" />
-              </g>
-
-              <text x="0" y="460" font-size="14" font-weight="600" fill="#1A2433">Remédio</text>
-              <g fill="#2D4F7C">
-                <rect x="88" y="452" width="8" height="8" />
-                <rect x="114.9" y="452" width="8" height="8" />
-                <rect x="141.8" y="452" width="8" height="8" />
-                <rect x="168.7" y="452" width="8" height="8" />
-                <rect x="195.6" y="452" width="8" height="8" />
-                <rect x="222.5" y="452" width="8" height="8" />
-                <rect x="249.4" y="452" width="8" height="8" />
-                <rect x="276.3" y="452" width="8" height="8" />
-                <rect x="303.2" y="452" width="8" height="8" />
-                <rect x="330.1" y="452" width="8" height="8" />
-                <rect x="357.0" y="452" width="8" height="8" />
-                <rect x="383.9" y="452" width="8" height="8" />
-                <rect x="410.8" y="452" width="8" height="8" />
-                <rect x="437.7" y="452" width="8" height="8" />
-                <rect x="464.6" y="452" width="8" height="8" />
-                <rect x="491.4" y="452" width="8" height="8" />
-                <rect x="518.3" y="452" width="8" height="8" />
-                <rect x="545.2" y="452" width="8" height="8" />
-                <rect x="572.1" y="452" width="8" height="8" />
-                <rect x="599.0" y="452" width="8" height="8" />
-                <rect x="625.9" y="452" width="8" height="8" />
-                <rect x="652.8" y="452" width="8" height="8" />
-                <rect x="679.7" y="452" width="8" height="8" />
-                <rect x="706.6" y="452" width="8" height="8" />
-                <rect x="733.5" y="452" width="8" height="8" />
-                <rect x="760.4" y="452" width="8" height="8" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
-                <rect x="787.3" y="452" width="8" height="8" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
-                <rect x="814.2" y="452" width="8" height="8" />
-                <rect x="841.1" y="452" width="8" height="8" />
-                <rect x="868" y="452" width="8" height="8" />
-              </g>
-
-              <g font-size="14" font-weight="400" fill="#556277" text-anchor="middle" style="font-variant-numeric: tabular-nums;">
-                <text x="92" y="502">17 ago</text>
-                <text x="199.6" y="502">21 ago</text>
-                <text x="307.2" y="502">25 ago</text>
-                <text x="414.8" y="502">29 ago</text>
-                <text x="522.3" y="502">2 set</text>
-                <text x="629.9" y="502">6 set</text>
-                <text x="737.5" y="502">10 set</text>
-                <text x="872" y="502">15 set</text>
-              </g>
-            </g>
-          </svg>
+          <a href="#" class="footer-link">Corrigir o resumo</a>
         </section>
 
-        <p class="insight-line">
-          Nos últimos 60 dias, o sono abaixo de 5 horas veio antes da irritação 4 vezes.
-          <a href="#" class="insight-link">Ver os dias</a>
-        </p>
-      </main>
-    </div>
+        <aside class="right-column" aria-label="Informações complementares">
+          <div class="side-group">
+            <h2 class="section-title">Pendente</h2>
+            <p class="side-line-pending">Registro de pensamentos, até hoje</p>
+            <p class="side-line-pending">GAD-7, enviada há 3 dias</p>
+          </div>
+
+          <div class="side-group">
+            <h2 class="section-title">Escalas</h2>
+            <p class="side-line">PHQ-9: 8, leve</p>
+            <p class="side-line-secondary">Era 12 em agosto</p>
+          </div>
+
+          <div class="side-group">
+            <h2 class="section-title">Sessões</h2>
+            <p class="side-line">27 realizadas, 1 falta</p>
+          </div>
+
+          <div class="side-group">
+            <h2 class="section-title">Pagamento</h2>
+            <p class="side-line">R$ 180,00 vence hoje<a href="psicologo-paciente-sessoes.html" class="inline-link">Ver</a></p>
+          </div>
+
+          <div class="side-group">
+            <h2 class="section-title">Contato de emergência</h2>
+            <p class="side-line">Clara, irmã</p>
+            <p class="side-line">(21) 90000-0001</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
 
     <div class="panel-backdrop">
       <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
@@ -666,6 +1048,7 @@
       </aside>
     </div>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

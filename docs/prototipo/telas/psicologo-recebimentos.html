@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Financeiro — Recebimentos</title>
+  <title>Financeiro — Cobranças</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,34 +15,34 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
-      --pending: #855300;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
     }
 
     html, body {
-      width: 1280px;
+      width: 100%;
       min-height: 884px;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
       display: grid;
       grid-template-columns: 200px 1fr;
-      width: 1280px;
+      width: 100%;
       min-height: 884px;
     }
 
-    /* Left navigation rail: 200px, identical to psicologo-hoje.html */
+    /* Left navigation rail: 200px, identical to psicologo-recebimentos.html */
     .nav-rail {
       width: 200px;
       min-height: 884px;
@@ -90,6 +90,7 @@
       display: flex;
       flex-direction: column;
       min-height: 884px;
+      min-width: 0;
     }
 
     .page-header {
@@ -124,6 +125,26 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     /* Tabs */
@@ -132,7 +153,7 @@
       align-items: center;
       gap: 28px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
     .tab-item {
@@ -152,66 +173,184 @@
       border-bottom-color: var(--action);
     }
 
-    /* Sections & hairline rows directly on page */
-    .sections-stack {
+    /* Filters line */
+    .filters-line {
       display: flex;
-      flex-direction: column;
-      gap: 32px;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
-    .list-section {
+    .filter-field {
       display: flex;
       flex-direction: column;
+      gap: 6px;
     }
 
-    .section-title {
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .field-input {
+      width: 240px;
+      height: 44px;
+      padding: 0 14px;
+      background-color: var(--bg-open);
+      border: 1px solid var(--controle);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .field-input:focus {
+      border: 2px solid var(--action);
+      padding: 0 13px;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 210px;
+    }
+
+    .field-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-secondary);
+    }
+
+    .filter-choices {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .choice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .choice-btn.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+      padding: 0 15px;
+    }
+
+    /* Data table */
+    .charges-table {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: 28px 150px 204px 188px 72px 108px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .th-right {
+      text-align: right;
+    }
+
+    .group-title-row {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-top: 12px;
+      border-bottom: 1px solid var(--line);
       font-size: 17px;
       line-height: 24px;
       font-weight: 600;
       color: var(--text-primary);
-      margin-bottom: 8px;
     }
 
-    .rows-list {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--line);
-    }
-
-    .data-row {
+    .table-row {
       display: grid;
-      grid-template-columns: 240px 1fr 140px 104px;
+      grid-template-columns: 28px 150px 204px 188px 72px 108px 1fr;
       align-items: center;
-      min-height: 56px;
+      gap: 12px;
+      min-height: 52px;
       border-bottom: 1px solid var(--line);
-      gap: 16px;
-    }
-
-    .row-name {
       font-size: 16px;
       line-height: 24px;
       font-weight: 400;
+    }
+
+    .row-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--action);
+      cursor: pointer;
+    }
+
+    .cell-primary {
       color: var(--text-primary);
     }
 
-    .row-detail {
-      font-size: 16px;
-      line-height: 24px;
-      font-weight: 400;
+    .cell-secondary {
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
     }
 
-    .row-amount {
-      font-size: 16px;
-      line-height: 24px;
-      font-weight: 400;
+    .cell-pending {
+      color: var(--pending);
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .cell-amount {
       color: var(--text-primary);
       text-align: right;
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
-    .row-action-cell {
+    .cell-action {
       text-align: right;
     }
 
@@ -222,36 +361,114 @@
       color: var(--action);
       text-decoration: underline;
       text-underline-offset: 3px;
+      white-space: nowrap;
     }
 
-    .footer-link-wrap {
-      margin-top: 28px;
+    .bulk-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--quiet-fill);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin: 12px 0 8px 0;
     }
 
-    .footer-link {
+    .bulk-text {
       font-size: 16px;
       line-height: 24px;
       font-weight: 500;
-      color: var(--action);
-      text-decoration: none;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
     }
 
-    .footer-link:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .show-more-wrap {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      border-bottom: 1px solid var(--line);
     }
+
+    /* Second section: Pacotes e mensalidades */
+    .packages-section {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .packages-head {
+      display: grid;
+      grid-template-columns: 240px 200px 160px 200px 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 0 0 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .packages-row {
+      display: grid;
+      grid-template-columns: 240px 200px 160px 200px 1fr;
+      align-items: center;
+      gap: 16px;
+      min-height: 52px;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .cell-tabular {
+      font-variant-numeric: normal;
+    }
+  
+    .table-row > span { white-space: nowrap; }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <nav class="nav-rail" aria-label="Navegação principal">
       <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
         <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
-        <a href="#" class="nav-link">Agenda</a>
-        <a href="#" class="nav-link">Pacientes</a>
-        <a href="psicologo-recebimentos.html" class="nav-link is-current" aria-current="page">Financeiro</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-financeiro.html" class="nav-link is-current" aria-current="page">Financeiro</a>
       </div>
-      <div class="nav-user">Helena Prado</div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
     </nav>
 
     <main class="main-area">
@@ -261,77 +478,202 @@
       </header>
 
       <nav class="tabs-bar" aria-label="Seções do financeiro">
-        <a href="psicologo-recebimentos.html" class="tab-item is-selected" aria-current="page">Recebimentos</a>
-        <a href="psicologo-receita-saude.html" class="tab-item">Receita Saúde</a>
+        <a href="psicologo-financeiro.html" class="tab-item">Visão geral</a>
+        <a href="psicologo-recebimentos.html" class="tab-item is-selected" aria-current="page">Cobranças</a>
+        <a href="psicologo-despesas.html" class="tab-item">Despesas</a>
+        <a href="#" class="tab-item">Extrato</a>
+        <a href="psicologo-receita-saude.html" class="tab-item">Recibos e notas</a>
+        <a href="#" class="tab-item">Relatórios</a>
       </nav>
 
-      <div class="sections-stack">
-        <section class="list-section" aria-labelledby="sec-atraso">
-          <h2 id="sec-atraso" class="section-title">Em atraso</h2>
-          <div class="rows-list">
-            <div class="data-row">
-              <span class="row-name">Lívia Duarte</span>
-              <span class="row-detail">8 de setembro</span>
-              <span class="row-amount">R$ 180,00</span>
-              <div class="row-action-cell">
-                <a href="painel-nova-cobranca.html" class="text-action">Cobrar</a>
-              </div>
-            </div>
-            <div class="data-row">
-              <span class="row-name">Davi Coelho</span>
-              <span class="row-detail">10 de setembro</span>
-              <span class="row-amount">R$ 160,00</span>
-              <div class="row-action-cell">
-                <a href="painel-nova-cobranca.html" class="text-action">Cobrar</a>
-              </div>
-            </div>
-          </div>
-        </section>
+      <div class="filters-line">
+        <div class="filter-field">
+          <label for="filtro-paciente" class="field-label">Paciente</label>
+          <input id="filtro-paciente" type="text" class="field-input">
+        </div>
 
-        <section class="list-section" aria-labelledby="sec-a-receber">
-          <h2 id="sec-a-receber" class="section-title">A receber</h2>
-          <div class="rows-list">
-            <div class="data-row">
-              <span class="row-name">Marina Lopes</span>
-              <span class="row-detail">Hoje</span>
-              <span class="row-amount">R$ 180,00</span>
-              <div class="row-action-cell"></div>
-            </div>
-            <div class="data-row">
-              <span class="row-name">Otávio Reis</span>
-              <span class="row-detail">Hoje</span>
-              <span class="row-amount">R$ 160,00</span>
-              <div class="row-action-cell"></div>
-            </div>
+        <div class="filter-field">
+          <label for="filtro-mes" class="field-label">Mês</label>
+          <div class="select-wrap">
+            <select id="filtro-mes" class="field-select">
+              <option selected>Setembro de 2026</option>
+            </select>
+            <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6L8 10L12 6"/>
+            </svg>
           </div>
-        </section>
+        </div>
 
-        <section class="list-section" aria-labelledby="sec-pacotes">
-          <h2 id="sec-pacotes" class="section-title">Pacotes</h2>
-          <div class="rows-list">
-            <div class="data-row">
-              <span class="row-name">Beatriz Nunes</span>
-              <span class="row-detail">Restam 2 de 4 sessões</span>
-              <span class="row-amount"></span>
-              <div class="row-action-cell"></div>
-            </div>
-            <div class="data-row">
-              <span class="row-name">Caio Ramos</span>
-              <span class="row-detail">Última sessão do pacote</span>
-              <span class="row-amount"></span>
-              <div class="row-action-cell">
-                <a href="painel-nova-cobranca.html" class="text-action">Renovar</a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <div class="filter-choices" role="group" aria-label="Situação">
+          <button type="button" class="choice-btn is-selected" aria-pressed="true">Todas</button>
+          <button type="button" class="choice-btn" aria-pressed="false">Em atraso</button>
+          <button type="button" class="choice-btn" aria-pressed="false">A receber</button>
+          <button type="button" class="choice-btn" aria-pressed="false">Recebidas</button>
+        </div>
       </div>
 
-      <div class="footer-link-wrap">
-        <a href="#" class="footer-link">Ver recebidos</a>
-      </div>
+      <section class="charges-table" aria-label="Cobranças">
+        <div class="table-head">
+          <span></span>
+          <span>Paciente</span>
+          <span>Referente a</span>
+          <span>Vencimento</span>
+          <span>Forma</span>
+          <span class="th-right">Valor</span>
+          <span></span>
+        </div>
+
+        <div class="group-title-row">Em atraso</div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" checked aria-label="Selecionar Lívia Duarte">
+          <span class="cell-primary">Lívia Duarte</span>
+          <span class="cell-secondary">Sessão de 8 de setembro</span>
+          <span class="cell-pending">Há 7 dias</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 180,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" checked aria-label="Selecionar Davi Coelho">
+          <span class="cell-primary">Davi Coelho</span>
+          <span class="cell-secondary">Sessão de 10 de setembro</span>
+          <span class="cell-pending">Há 5 dias</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 160,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="bulk-bar">
+          <span class="bulk-text">2 selecionadas, R$ 340,00</span>
+          <button type="button" class="btn-outline">Cobrar pelo WhatsApp</button>
+        </div>
+
+        <div class="group-title-row">A receber</div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" aria-label="Selecionar Marina Lopes">
+          <span class="cell-primary">Marina Lopes</span>
+          <span class="cell-secondary">Sessão de hoje</span>
+          <span class="cell-secondary">Hoje</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 180,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" aria-label="Selecionar Otávio Reis">
+          <span class="cell-primary">Otávio Reis</span>
+          <span class="cell-secondary">Sessão de hoje</span>
+          <span class="cell-secondary">Hoje</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 160,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" aria-label="Selecionar Tiago Senna">
+          <span class="cell-primary">Tiago Senna</span>
+          <span class="cell-secondary">Sessão de 16 de setembro</span>
+          <span class="cell-secondary">Amanhã</span>
+          <span class="cell-secondary">Cartão</span>
+          <span class="cell-amount">R$ 180,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" aria-label="Selecionar Joana Prates">
+          <span class="cell-primary">Joana Prates</span>
+          <span class="cell-secondary">Mensalidade de setembro</span>
+          <span class="cell-secondary">20 de setembro</span>
+          <span class="cell-secondary">Boleto</span>
+          <span class="cell-amount">R$ 720,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="show-more-wrap">
+          <a href="#" class="text-action">Mostrar mais</a>
+        </div>
+
+        <div class="group-title-row">Recebidas</div>
+
+        <div class="table-row">
+          <span></span>
+          <span class="cell-primary">Rafael Moura</span>
+          <span class="cell-secondary">Sessão de 14 de setembro</span>
+          <span class="cell-secondary">Paga em 14 de setembro</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 180,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Ver recibo</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <span></span>
+          <span class="cell-primary">Caio Ramos</span>
+          <span class="cell-secondary">Pacote de 4 sessões</span>
+          <span class="cell-secondary">Paga em 1 de setembro</span>
+          <span class="cell-secondary">Cartão</span>
+          <span class="cell-amount">R$ 640,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Ver recibo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="packages-section" aria-labelledby="sec-pacotes">
+        <h2 id="sec-pacotes" class="section-title">Pacotes e mensalidades</h2>
+        <div class="packages-head">
+          <span>Paciente</span>
+          <span>Combinado</span>
+          <span>Sessões usadas</span>
+          <span>Próxima cobrança</span>
+          <span></span>
+        </div>
+
+        <div class="packages-row">
+          <span class="cell-primary">Beatriz Nunes</span>
+          <span class="cell-secondary">Pacote de 4</span>
+          <span class="cell-secondary cell-tabular">2 de 4</span>
+          <span class="cell-secondary cell-tabular">29 de setembro</span>
+          <div class="cell-action"></div>
+        </div>
+
+        <div class="packages-row">
+          <span class="cell-primary">Caio Ramos</span>
+          <span class="cell-secondary">Pacote de 4</span>
+          <span class="cell-secondary cell-tabular">4 de 4</span>
+          <span class="cell-secondary">Hoje</span>
+          <div class="cell-action">
+            <a href="painel-nova-cobranca.html" class="text-action">Renovar</a>
+          </div>
+        </div>
+
+        <div class="packages-row">
+          <span class="cell-primary">Joana Prates</span>
+          <span class="cell-secondary">Mensalidade</span>
+          <span class="cell-secondary cell-tabular">2 de 4</span>
+          <span class="cell-secondary cell-tabular">20 de setembro</span>
+          <div class="cell-action"></div>
+        </div>
+      </section>
     </main>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

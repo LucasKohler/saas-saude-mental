@@ -6,7 +6,7 @@
   <title>Quem viu meus dados</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,12 +15,12 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
     }
 
@@ -30,7 +30,7 @@
       overflow-x: hidden;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -105,7 +105,7 @@
       line-height: 20px;
       font-weight: 400;
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
     .text-link {
@@ -118,7 +118,20 @@
       color: var(--action);
       text-decoration: none;
     }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    :root { --bg-page: #F4F6F5; }
+    .page-title { font-weight: 700; letter-spacing: -0.02em; }
+    .open-card, .open-surface, .chart-surface, .mood-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .nav-item.is-current { background-color: var(--verde-claro); border-radius: 10px; color: var(--verde); }
+    .choice-btn, .square-choice, .choice-option { background-color: #FFFFFF; }
+    .choice-btn.is-selected, .square-choice.is-selected, .choice-option.is-selected { background-color: var(--paciente-claro); border: 2px solid var(--paciente); }
+    .text-area, .block-text, .topic-row .row-text { font-family: 'Literata', Georgia, serif; font-size: 18px; line-height: 27px; }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="mobile-shell">
@@ -160,6 +173,7 @@
 
     <a href="#" class="text-link">Mostrar mais</a>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

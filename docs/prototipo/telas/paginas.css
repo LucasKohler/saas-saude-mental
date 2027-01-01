@@ -1,0 +1,31 @@
+/* Páginas em volta do protótipo: visualizador, jornada e movimento. Seguem o tema claro ou escuro de quem lê. */
+:root{color-scheme:light dark;--bg:light-dark(#e6ebe8,#121815);--lado:light-dark(#ffffff,#1a221e);--ink:light-dark(#17211d,#eef3f0);--sec:light-dark(#55625c,#a7b6ae);--sel:light-dark(#E4EFEA,#2a352f);--linha:light-dark(#DBE2DE,#33403a);--acao:light-dark(#1D6650,#8fd0b6);--azul:light-dark(#2B5C94,#A9C8EC);--azul-claro:light-dark(#EAF1F9,#1c2a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,sans-serif}
+button,select{font:inherit;color:var(--acao);background:none;border:0;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer}
+button:hover{background:var(--sel)}
+a{color:var(--acao)}
+:focus-visible{outline:2px solid var(--acao);outline-offset:2px}
+.aparelho{flex:none;overflow:hidden;border-radius:12px;background:#fff}
+.aparelho.e-celular{border:10px solid #17211d;border-radius:52px}
+.aparelho iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+
+/* Jornada e movimento */
+.pagina{max-width:1440px;margin-inline:auto;padding:24px clamp(20px,3vw,40px) 96px}
+.topo{display:flex;align-items:baseline;gap:24px;margin-bottom:20px}
+.topo h1{flex:1;font-size:clamp(34px,4.4vw,60px);line-height:1.05;font-weight:700;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.topo a{padding:10px 0;white-space:nowrap}
+.pagina h2{font-size:26px;line-height:32px;font-weight:700;letter-spacing:-.02em;margin:0}
+.pagina p{margin:0;max-width:62ch}
+.cheio{background:light-dark(#1D6650,#8fd0b6);color:light-dark(#fff,#121815);font-weight:600;padding:0 20px;min-height:48px;border-radius:10px}
+.cheio:hover{background:light-dark(#17473A,#A9DFC9)}
+.cena{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:40px;align-items:start}
+.lugar{height:min(82vh,864px);display:grid;place-items:center;overflow:hidden}
+.quadro{width:100%;border-collapse:collapse;margin-top:16px}
+.quadro :is(th,td){text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--linha)}
+.quadro th{font-weight:600;font-size:14px;color:var(--sec)}
+.quadro .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rola{overflow-x:auto}
+.parte{margin-top:80px}
+@media(max-width:900px){.cena{grid-template-columns:minmax(0,1fr);gap:24px}.lugar{height:76vh}.topo{flex-wrap:wrap;gap:0 24px}.topo h1{flex:1 0 100%}}

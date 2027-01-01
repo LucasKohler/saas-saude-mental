@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Movimento</title>
+<meta name="claude:search" content="Galeria das animações de um produto de saúde mental. A pessoa escolhe um movimento na lista e o vê acontecer na tela real: o botão que diz o que foi feito, a voz que vira texto, o gráfico que se desenha, a assinatura. Traz as molas e o equivalente em Expo. Também conhecido como guia de movimento, motion design ou microinterações.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paginas.css">
+<link rel="stylesheet" href="sistema.css">
+<script src="movimento.js"></script>
+<style>
+.lista{list-style:none;margin:0;padding:0;position:relative}
+.lista button{display:block;width:100%;text-align:left;color:var(--ink);padding:10px 14px;font-size:18px;line-height:24px;font-weight:500;border-radius:10px;min-height:44px}
+.lista button[aria-pressed=true]{background:var(--lado);color:var(--ink)}
+.ficha{margin-top:24px;min-height:150px}
+.ficha p+p{margin-top:8px;color:var(--sec)}
+.molas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:32px;margin-top:24px}
+.molas button{display:block;width:100%;height:auto;padding:0;text-align:left;color:var(--ink)}.molas button:hover{background:none}
+.molas svg{width:100%;height:110px;overflow:visible;display:block}
+.molas i{display:block;width:36px;height:36px;border-radius:50% 50% 50% 0;background:light-dark(#1D6650,#8fd0b6);margin:12px 0}
+.molas strong{display:block;font-weight:600}.molas span{color:var(--sec);font-size:14px;line-height:20px;display:block}
+code{font:14px/20px ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <div class="topo"><h1>Movimento</h1><a href="jornada.html">Jornada do usuário</a><a href="ui-kit.html">UI kit</a><a href="index.html">Todas as telas</a></div>
+  <section class="cena">
+    <div><ul class="lista" id="lista"></ul><div class="ficha" aria-live="polite"><p id="o"></p><p id="v"></p></div><button class="cheio" id="repetir">Repetir</button></div>
+    <div class="lugar" id="lugar"></div>
+  </section>
+  <section class="parte"><h2>Molas</h2><p style="margin-top:8px;color:var(--sec)">Toque numa para sentir. Todas chegam e param, sem passar do lugar. No Expo, os números entram direto no <code>withSpring</code>, com massa 1.</p><div class="molas" id="molas"></div></section>
+  <section class="parte"><h2>Regras</h2><div class="rola"><table class="quadro"><tbody id="regras"></tbody></table></div></section>
+  <section class="parte"><h2>No app em Expo</h2><div class="rola"><table class="quadro"><thead><tr><th>Movimento</th><th>Como fazer</th><th>Vibração</th></tr></thead><tbody id="expo"></tbody></table></div></section>
+</main>
+<script src="palco.js"></script>
+<script>
+{
+const G=globalThis.ROTEIROS=[
+{t:'O botão diz o que foi feito',o:'O texto do botão dá lugar ao resultado, sem sair do lugar. Na tela seguinte, a mesma cor aparece clara onde a coisa ficou. Verde quando a pessoa age, azul quando ela registra algo de si.',v:'620 ms no botão, 1,4 s de realce.',passos:['@paciente-hoje#limpa','Fazer registro',400,'Salvar registro'],fim:'paciente-hoje'},
+{t:'A voz vira texto',o:'As barras da gravação seguem a fala. Ao terminar, cada barra vai até o lugar de uma palavra.',v:'900 ms por barra, com 36 ms entre elas.',passos:['@paciente-gravar#limpa',2400,'Terminar',1800],fim:'paciente-revisar-pensamento'},
+{t:'A fala entra palavra por palavra',o:'Só o que o paciente disse aparece assim, com pausa na vírgula e no ponto.',v:'Até 60 ms por palavra.',passos:['@psicologo-hoje#limpa',2600],fim:'psicologo-hoje'},
+{t:'O gráfico se desenha',o:'A linha corre no tempo, da esquerda para a direita. As barras de humor saem do “bem”, para cima e para baixo.',v:'0,9 s no celular, 1,2 s na tela larga.',passos:['@paciente-tarefas#limpa','Histórico',1200],fim:'paciente-historico'},
+{t:'O rascunho mostra de onde veio',o:'Enquanto a IA escreve, as barras clareiam em sequência. Depois cada frase se liga ao trecho que a originou. Passar o mouse numa frase repete a ligação.',v:'420 ms por linha.',passos:['@psicologo-sessao#limpa','Encerrar sessão',9500],fim:'psicologo-revisar-evolucao'},
+{t:'A assinatura se escreve',o:'Uma folha aparece acima do botão, com o nome e o CRP. A tela só muda depois do último traço.',v:'900 ms de traço.',passos:['@psicologo-revisar-evolucao#limpa',1800,'Assinar evolução'],fim:'psicologo-paciente-prontuario'},
+{t:'O painel abre ao lado',o:'O painel anda 24 px e aparece. A tela de trás escurece e fica parada. Ao confirmar, o botão mostra um certo.',v:'420 ms para abrir, 180 ms para fechar.',passos:['@psicologo-agenda#limpa','Marcar sessão',900,'Marcar sessão'],fim:'psicologo-agenda'},
+{t:'As duas folhas fecham o pagamento',o:'O código some, as folhas verde e azul chegam de lados opostos e viram o certo.',v:'540 ms até o encontro.',passos:['@paciente-sessao#limpa','Pagar a sessão',600,'Copiar código Pix',900],fim:'paciente-pix-pago'},
+{t:'O nome vira título',o:'A linha tocada fica acesa enquanto o resto some, e o nome reaparece no alto da ficha. A pessoa não perde de vista quem abriu.',v:'420 ms.',passos:['@psicologo-pacientes#limpa','Marina Lopes',800],fim:'psicologo-paciente-resumo'},
+{t:'O marcador desliza',o:'No menu, na barra e nas abas, a marca vai até o novo lugar. O conteúdo só aparece, sem deslizar.',v:'360 ms.',passos:['@paciente-hoje#limpa','Tarefas','Perfil','Hoje'],fim:'paciente-hoje'},
+{t:'O toque responde',o:'A escolha desliza, o número troca, o ponto do humor vai até o novo nível.',v:'330 ms.',passos:['@paciente-diario#limpa','Acelerado hoje','Acelerado hoje','Para baixo hoje','alta','Aumentar'],fim:'paciente-diario'},
+{t:'O código confere',o:'Os números que faltam se completam e as caixas ficam verdes, uma depois da outra.',v:'45 ms entre uma caixa e outra.',passos:['@psicologo-codigo#limpa',600,'Confirmar'],fim:'psicologo-hoje'},
+{t:'O site abre com as folhas',o:'As duas folhas do símbolo aparecem no fundo e ficam paradas.',v:'900 ms.',passos:['@site-inicio#limpa',3000],fim:'site-inicio'},
+{t:'No risco, nada se mexe',o:'“Preciso de ajuda” e a resposta de risco abrem na hora, sem nenhuma animação.',v:'0 ms.',passos:['@paciente-hoje#limpa','Preciso de ajuda agora',900],fim:'paciente-plano-seguranca'}];
+const $=i=>document.getElementById(i),p=Palco($('lugar'));let n=0;
+G.forEach((g,i)=>{const li=document.createElement('li');li.innerHTML=`<button aria-pressed="false">${g.t}</button>`;$('lista').append(li);g.b=li.firstChild;g.b.onclick=()=>{leva();mostra(i)}});
+const toca=()=>p.tocar(G[n].passos).then(ok=>ok&&p.atual);
+const leva=()=>{if(innerWidth<=900)$('lugar').scrollIntoView({block:'center',behavior:MOV.parado()?'auto':'smooth'})};
+const mostra=i=>{const a=G[n].b,g=G[n=i];G.forEach(x=>x.b.setAttribute('aria-pressed',x===g));if(a!==g.b)MOV.escolha(a,g.b);$('o').textContent=g.o;$('v').textContent=g.v;[$('o'),$('v')].forEach(e=>MOV.an(e,[{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'}));return toca()};
+globalThis.JOGO={mostra,assiste:toca,get atual(){return p.atual}};
+$('repetir').onclick=()=>{leva();toca()};
+const M=[['toque','Toque','Botão, escolha, ponto do gráfico'],['troca','Troca','Marcador, painel, nome que vira título'],['entra','Entrada','Blocos, linhas e palavras'],['cena','Cena','Símbolo, barras de humor, gravação']];
+M.forEach(([k,t,o])=>{const {duration,easing}=MOV.curva(k),v=easing.slice(7,-1).split(',').map(Number),b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 200 110" aria-hidden="true"><path d="M0 30H200" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 4"/><path class="c" d="${v.map((y,i)=>(i?'L':'M')+(i*200/(v.length-1)).toFixed(1)+' '+(105-y*75).toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><i></i><strong>${t}</strong><span>${o}</span><span>rigidez ${MOV.MOLAS[k][0]}, atrito ${MOV.MOLAS[k][1]}, ${duration} ms</span>`;
+ b.onclick=()=>{const i=b.querySelector('i'),c=b.querySelector('.c'),l=c.getTotalLength();i.animate([{transform:'none'},{transform:`translateX(${b.clientWidth-36}px)`}],{duration,easing,fill:'forwards'}).finished.then(()=>setTimeout(()=>i.animate([{transform:`translateX(${b.clientWidth-36}px)`},{transform:'none'}],{duration,easing,fill:'forwards'}),260));c.animate([{strokeDasharray:l,strokeDashoffset:l},{strokeDasharray:l,strokeDashoffset:0}],{duration,easing:'linear'})};$('molas').append(b)});
+const linhas=(i,ls)=>$(i).innerHTML=ls.map(l=>'<tr>'+l.map((c,k)=>`<td>${k?c:`<strong style="font-weight:600">${c}</strong>`}</td>`).join('')+'</tr>').join('');
+linhas('regras',[['A página fica parada','Nada move, encolhe nem cobre a tela inteira. Bloco anda até 8 px, painel até 24 px, e nada passa do lugar.'],['Ninguém espera','A tela aceita toque desde o primeiro quadro, mesmo com a animação no meio.'],['O movimento explica','Ele mostra de onde a coisa veio ou para onde foi. Se não explica, sai.'],['Risco não anima','Plano de segurança, resposta de risco e faixa vermelha abrem parados.'],['Nada fica em volta','Só a gravação e o carregamento repetem. O resto termina.'],['Dá para desligar','Em Perfil, para o paciente, e em Configurações, para o psicólogo. Quem pede menos movimento no sistema já entra sem ele.']]);
+linhas('expo',[['O botão diz o que foi feito','<code>interpolateColor</code> no fundo e troca do texto por opacidade','Leve'],['A voz vira texto','Skia para as barras, com o nível do <code>expo-audio</code>','Leve ao terminar'],['A fala entra','<code>FadeIn</code> por palavra, com <code>delay</code>','Nenhuma'],['O gráfico se desenha','Skia <code>Path</code> com <code>end</code> de 0 a 1','Nenhuma'],['O nome vira título','<code>withSpring</code> em 8 px e na opacidade do título','Nenhuma'],['O marcador desliza','<code>withSpring</code> na posição e na largura','Seleção'],['O toque responde','<code>Pressable</code> com <code>withSpring</code> na escala, até 98%','Seleção'],['O painel abre ao lado','<code>withSpring</code> em 24 px e na opacidade','Nenhuma'],['A assinatura se escreve','Skia <code>Path</code> com <code>end</code>','Sucesso no fim']]);
+addEventListener('load',()=>setTimeout(()=>{G[0].b.setAttribute('aria-pressed','true');$('o').textContent=G[0].o;$('v').textContent=G[0].v;toca()},300));
+}
+</script>
+</body>
+</html>

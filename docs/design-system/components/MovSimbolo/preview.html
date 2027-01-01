@@ -1,0 +1,10 @@
+<!-- @dsCard group="Movimento" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="palco paga-palco" style="min-height:220px"><svg class="simbolo" width="150" height="150" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="var(--verde)"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="var(--azul-simbolo)"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="var(--superficie)"/></svg></div><p class="repetir"><button class="ligacao" data-r>Repetir</button></p>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+toca(raiz,$('[data-r]',raiz),async()=>{window.SaudeMental.simbolo($('.simbolo',raiz));await espera(1300)});
+})();
+</script>
+</div>

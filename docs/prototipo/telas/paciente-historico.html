@@ -6,7 +6,7 @@
   <title>Meu histórico</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,14 +15,14 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --sleep-moss: #4F6B3F;
+      --sleep-moss: #2B5C94;
     }
 
     html, body {
@@ -31,7 +31,7 @@
       overflow: hidden;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -135,7 +135,7 @@
       line-height: 24px;
       font-weight: 400;
       color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
     .row-sub {
@@ -223,7 +223,22 @@
       color: var(--action);
       font-weight: 400;
     }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    :root { --bg-page: #F4F6F5; }
+    .page-title { font-weight: 700; letter-spacing: -0.02em; }
+    .open-card, .open-surface, .chart-surface, .mood-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .nav-item.is-current { background-color: var(--verde-claro); border-radius: 10px; color: var(--verde); }
+    .choice-btn, .square-choice, .choice-option { background-color: #FFFFFF; }
+    .choice-btn.is-selected, .square-choice.is-selected, .choice-option.is-selected { background-color: var(--paciente-claro); border: 2px solid var(--paciente); }
+    .text-area, .block-text, .topic-row .row-text { font-family: 'Literata', Georgia, serif; font-size: 18px; line-height: 27px; }
+    .page-title { font-size: 28px; line-height: 34px; color: #FFFFFF; background-color: #17473A; margin: 0 -20px 24px; padding: 28px 20px 24px; }
+    .main-content { padding-top: 0; }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="mobile-shell">
@@ -238,18 +253,18 @@
 
       <section class="chart-surface" aria-label="Humor e sono nos últimos 30 dias">
         <svg class="history-chart-svg" viewBox="0 0 322 294" role="img" aria-label="Humor e sono de 17 ago a 15 set">
-          <g font-family="Hanken Grotesk, sans-serif">
+          <g font-family="Schibsted Grotesk, sans-serif">
             <!-- Left labels column: Mood -->
-            <text x="0" y="22" font-size="14" font-weight="400" fill="#556277">acelerado</text>
-            <text x="0" y="90" font-size="14" font-weight="400" fill="#556277">bem</text>
-            <text x="0" y="158" font-size="14" font-weight="400" fill="#556277">para baixo</text>
+            <text x="0" y="22" font-size="14" font-weight="400" fill="#55625C">acelerado</text>
+            <text x="0" y="90" font-size="14" font-weight="400" fill="#55625C">bem</text>
+            <text x="0" y="158" font-size="14" font-weight="400" fill="#55625C">para baixo</text>
 
             <!-- Mood centre line (y=86; unit=17px -> +4=18, -4=154) -->
-            <line x1="78" y1="86" x2="320" y2="86" stroke="#CBD5DF" stroke-width="1" />
+            <line x1="78" y1="86" x2="320" y2="86" stroke="#DBE2DE" stroke-width="1" />
 
             <!-- 30 days from 17 ago (x=82) to 15 set (x=314), step = 8px -->
             <!-- Last 6 days (25..30): 1/0, 2/0, 4/2, 3/3, 2/1, 1/0 -->
-            <g stroke="#2D4F7C" stroke-width="1.5">
+            <g stroke="#2B5C94" stroke-width="1.5">
               <!-- Days 1..24: mostly small values -->
               <line x1="90" y1="69" x2="90" y2="86" />
               <line x1="98" y1="86" x2="98" y2="103" />
@@ -281,7 +296,7 @@
             </g>
 
             <!-- Square markers for each day -->
-            <g fill="#2D4F7C">
+            <g fill="#2B5C94">
               <rect x="80" y="84" width="4" height="4" />
               <rect x="88" y="67" width="4" height="4" />
               <rect x="88" y="84" width="4" height="4" />
@@ -342,26 +357,26 @@
             </g>
 
             <!-- Separator before Sono band -->
-            <line x1="0" y1="184" x2="320" y2="184" stroke="#CBD5DF" stroke-width="1" />
+            <line x1="0" y1="184" x2="320" y2="184" stroke="#DBE2DE" stroke-width="1" />
 
             <!-- Sono band: 8h at y=212, 4h at y=260 (12px per hour) -->
-            <text x="0" y="204" font-size="14" font-weight="400" fill="#556277">Sono</text>
-            <text x="66" y="217" font-size="14" font-weight="400" fill="#556277" text-anchor="end">8 h</text>
-            <text x="66" y="265" font-size="14" font-weight="400" fill="#556277" text-anchor="end">4 h</text>
+            <text x="0" y="204" font-size="14" font-weight="400" fill="#55625C">Sono</text>
+            <text x="66" y="217" font-size="14" font-weight="400" fill="#55625C" text-anchor="end">8 h</text>
+            <text x="66" y="265" font-size="14" font-weight="400" fill="#55625C" text-anchor="end">4 h</text>
 
-            <line x1="78" y1="212" x2="320" y2="212" stroke="#CBD5DF" stroke-width="1" />
-            <line x1="78" y1="260" x2="320" y2="260" stroke="#CBD5DF" stroke-width="1" />
+            <line x1="78" y1="212" x2="320" y2="212" stroke="#DBE2DE" stroke-width="1" />
+            <line x1="78" y1="260" x2="320" y2="260" stroke="#DBE2DE" stroke-width="1" />
 
             <!-- Sono moss line: ~7h (y=224), then 6h(236), 5h(248), 4h(260), 4h(260), 5h(248), 6h(236) -->
             <polyline
               fill="none"
-              stroke="#4F6B3F"
+              stroke="#2B5C94"
               stroke-width="2"
               points="82,224 90,218 98,230 106,224 114,218 122,224 130,230 138,224 146,218 154,224 162,224 170,230 178,224 186,218 194,224 202,224 210,230 218,224 226,218 234,224 242,224 250,230 258,224 266,224 274,236 282,248 290,260 298,260 306,248 314,236"
             />
 
             <!-- Square marker on every day (all 30 days) -->
-            <g fill="#4F6B3F">
+            <g fill="#2B5C94">
               <rect x="80" y="222" width="4" height="4" />
               <rect x="88" y="216" width="4" height="4" />
               <rect x="96" y="228" width="4" height="4" />
@@ -395,8 +410,8 @@
             </g>
 
             <!-- Date axis labels -->
-            <text x="78" y="286" font-size="14" font-weight="400" fill="#556277" text-anchor="start">17 ago</text>
-            <text x="318" y="286" font-size="14" font-weight="400" fill="#556277" text-anchor="end">15 set</text>
+            <text x="78" y="286" font-size="14" font-weight="400" fill="#55625C" text-anchor="start">17 ago</text>
+            <text x="318" y="286" font-size="14" font-weight="400" fill="#55625C" text-anchor="end">15 set</text>
           </g>
         </svg>
       </section>
@@ -407,7 +422,7 @@
             <span class="row-title">Domingo, 21:10</span>
             <span class="row-sub">Áudio</span>
           </div>
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#556277" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55625C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </a>
@@ -417,7 +432,7 @@
             <span class="row-title">Sábado, 12 de setembro</span>
             <span class="row-sub">Diário</span>
           </div>
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#556277" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55625C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </a>
@@ -466,6 +481,7 @@
       </nav>
     </div>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

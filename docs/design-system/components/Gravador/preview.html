@@ -1,0 +1,14 @@
+<!-- @dsCard group="Paciente" height=232 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds ds-app">
+<div class="gravador"><span class="tempo">0:12</span><div class="barras" aria-hidden="true"></div><div class="lado" style="justify-content:center"><button class="botao cheio" data-a>Terminar</button><button class="botao" data-b>Pausar</button></div></div>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const b=$('.barras',raiz),t=$('.tempo',raiz),p=$('[data-b]',raiz);b.innerHTML='<i></i>'.repeat(23);const is=[...b.children];let s=12,q=0,vivo=!window.SaudeMental.parado();
+const fixa=()=>is.forEach((e,i)=>e.style.height=10+26*Math.abs(Math.sin(i*1.7)*Math.cos(i*.5))+'px');fixa();
+setInterval(()=>{if(!vivo||!raiz.isConnected)return;q++;is.forEach((e,i)=>e.style.height=10+22*Math.abs(Math.sin(q*.22+i*.9)*Math.sin(q*.11+i*.37))+'px');if(q%8===0){s++;t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}},125);
+p.onclick=()=>{vivo=!vivo;p.textContent=vivo?'Pausar':'Continuar'};if(!vivo)p.textContent='Continuar';
+$('[data-a]',raiz).onclick=()=>{vivo=false;p.textContent='Continuar';is.forEach((e,i)=>setTimeout(()=>e.style.height='3px',i*14))};
+})();
+</script>
+</div>

@@ -6,7 +6,7 @@
   <title>Como você está hoje?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,14 +15,14 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
+      --quiet-fill: #E4EFEA;
     }
 
     html, body {
@@ -31,7 +31,7 @@
       overflow: hidden;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -129,7 +129,7 @@
       width: 48px;
       height: 48px;
       border-radius: 10px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--controle);
       background-color: var(--bg-open);
       color: var(--text-primary);
       font-family: inherit;
@@ -149,7 +149,7 @@
       line-height: 24px;
       font-weight: 600;
       color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
     }
 
     /* Choice buttons (48px tall) */
@@ -164,7 +164,7 @@
       height: 48px;
       padding: 0 14px;
       border-radius: 10px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--controle);
       background-color: var(--bg-open);
       color: var(--text-primary);
       font-family: inherit;
@@ -213,7 +213,20 @@
       text-decoration: none;
       cursor: pointer;
     }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    :root { --bg-page: #F4F6F5; }
+    .page-title { font-weight: 700; letter-spacing: -0.02em; }
+    .open-card, .open-surface, .chart-surface, .mood-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .nav-item.is-current { background-color: var(--verde-claro); border-radius: 10px; color: var(--verde); }
+    .choice-btn, .square-choice, .choice-option { background-color: #FFFFFF; }
+    .choice-btn.is-selected, .square-choice.is-selected, .choice-option.is-selected { background-color: var(--paciente-claro); border: 2px solid var(--paciente); }
+    .text-area, .block-text, .topic-row .row-text { font-family: 'Literata', Georgia, serif; font-size: 18px; line-height: 27px; }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="mobile-shell">
@@ -243,68 +256,68 @@
           qua: x=94, qui: x=126, sex: x=158, sáb: x=190, dom: x=222, seg: x=254, hoje: x=294 (wider quiet fill column x=268..320)
       -->
       <svg class="mood-chart-svg" viewBox="0 0 322 196" role="img" aria-label="Humor dos últimos 7 dias">
-        <g font-family="Hanken Grotesk, sans-serif">
+        <g font-family="Schibsted Grotesk, sans-serif">
           <!-- Quiet fill column for "hoje" -->
-          <rect x="268" y="4" width="54" height="188" rx="10" fill="#E6EDF5" />
+          <rect x="268" y="4" width="54" height="188" rx="10" fill="#EAF1F9" />
 
           <!-- Left labels column -->
-          <text x="0" y="24" font-size="14" font-weight="400" fill="#556277">acelerado</text>
-          <text x="0" y="92" font-size="14" font-weight="400" fill="#556277">bem</text>
-          <text x="0" y="160" font-size="14" font-weight="400" fill="#556277">para baixo</text>
+          <text x="0" y="24" font-size="14" font-weight="400" fill="#55625C">acelerado</text>
+          <text x="0" y="92" font-size="14" font-weight="400" fill="#55625C">bem</text>
+          <text x="0" y="160" font-size="14" font-weight="400" fill="#55625C">para baixo</text>
 
           <!-- Centre line -->
-          <line x1="78" y1="88" x2="322" y2="88" stroke="#CBD5DF" stroke-width="1" />
+          <line x1="78" y1="88" x2="322" y2="88" stroke="#DBE2DE" stroke-width="1" />
 
           <!-- qua: 0 / 0 -->
-          <rect x="91" y="85" width="6" height="6" fill="#2D4F7C" />
+          <rect x="91" y="85" width="6" height="6" fill="#2B5C94" />
 
           <!-- qui: 1 / 0 (up 1 -> y=71, down 0 -> y=88) -->
-          <line x1="126" y1="71" x2="126" y2="88" stroke="#2D4F7C" stroke-width="2" />
-          <rect x="123" y="68" width="6" height="6" fill="#2D4F7C" />
-          <rect x="123" y="85" width="6" height="6" fill="#2D4F7C" />
+          <line x1="126" y1="71" x2="126" y2="88" stroke="#2B5C94" stroke-width="2" />
+          <rect x="123" y="68" width="6" height="6" fill="#2B5C94" />
+          <rect x="123" y="85" width="6" height="6" fill="#2B5C94" />
 
           <!-- sex: 2 / 0 (up 2 -> y=54, down 0 -> y=88) -->
-          <line x1="158" y1="54" x2="158" y2="88" stroke="#2D4F7C" stroke-width="2" />
-          <rect x="155" y="51" width="6" height="6" fill="#2D4F7C" />
-          <rect x="155" y="85" width="6" height="6" fill="#2D4F7C" />
+          <line x1="158" y1="54" x2="158" y2="88" stroke="#2B5C94" stroke-width="2" />
+          <rect x="155" y="51" width="6" height="6" fill="#2B5C94" />
+          <rect x="155" y="85" width="6" height="6" fill="#2B5C94" />
 
           <!-- sáb: 4 / 2 (up 4 -> y=20, down 2 -> y=122) -->
-          <line x1="190" y1="20" x2="190" y2="122" stroke="#2D4F7C" stroke-width="2" />
-          <rect x="187" y="17" width="6" height="6" fill="#2D4F7C" />
-          <rect x="187" y="119" width="6" height="6" fill="#2D4F7C" />
+          <line x1="190" y1="20" x2="190" y2="122" stroke="#2B5C94" stroke-width="2" />
+          <rect x="187" y="17" width="6" height="6" fill="#2B5C94" />
+          <rect x="187" y="119" width="6" height="6" fill="#2B5C94" />
 
           <!-- dom: 3 / 3 (up 3 -> y=37, down 3 -> y=139) -->
-          <line x1="222" y1="37" x2="222" y2="139" stroke="#2D4F7C" stroke-width="2" />
-          <rect x="219" y="34" width="6" height="6" fill="#2D4F7C" />
-          <rect x="219" y="136" width="6" height="6" fill="#2D4F7C" />
+          <line x1="222" y1="37" x2="222" y2="139" stroke="#2B5C94" stroke-width="2" />
+          <rect x="219" y="34" width="6" height="6" fill="#2B5C94" />
+          <rect x="219" y="136" width="6" height="6" fill="#2B5C94" />
 
           <!-- seg: 2 / 1 (up 2 -> y=54, down 1 -> y=105) -->
-          <line x1="254" y1="54" x2="254" y2="105" stroke="#2D4F7C" stroke-width="2" />
-          <rect x="251" y="51" width="6" height="6" fill="#2D4F7C" />
-          <rect x="251" y="102" width="6" height="6" fill="#2D4F7C" />
+          <line x1="254" y1="54" x2="254" y2="105" stroke="#2B5C94" stroke-width="2" />
+          <rect x="251" y="51" width="6" height="6" fill="#2B5C94" />
+          <rect x="251" y="102" width="6" height="6" fill="#2B5C94" />
 
           <!-- hoje: two 48px outlined square handles, one just above centre line (y=36..84), one just below (y=92..140) -->
-          <rect x="271" y="36" width="48" height="48" rx="8" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
-          <g fill="none" stroke="#2D4F7C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="271" y="36" width="48" height="48" rx="8" fill="#FFFFFF" stroke="#2B5C94" stroke-width="1.5" />
+          <g fill="none" stroke="#2B5C94" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="295" y1="67" x2="295" y2="53" />
             <polyline points="289 59 295 53 301 59" />
           </g>
 
-          <rect x="271" y="92" width="48" height="48" rx="8" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
-          <g fill="none" stroke="#2D4F7C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="271" y="92" width="48" height="48" rx="8" fill="#FFFFFF" stroke="#2B5C94" stroke-width="1.5" />
+          <g fill="none" stroke="#2B5C94" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="295" y1="109" x2="295" y2="123" />
             <polyline points="289 117 295 123 301 117" />
           </g>
 
           <!-- Day column labels -->
-          <g font-size="14" font-weight="400" fill="#556277" text-anchor="middle">
+          <g font-size="14" font-weight="400" fill="#55625C" text-anchor="middle">
             <text x="94" y="186">qua</text>
             <text x="126" y="186">qui</text>
             <text x="158" y="186">sex</text>
             <text x="190" y="186">sáb</text>
             <text x="222" y="186">dom</text>
             <text x="254" y="186">seg</text>
-            <text x="295" y="186" fill="#1A2433">hoje</text>
+            <text x="295" y="186" fill="#17211D">hoje</text>
           </g>
         </g>
       </svg>
@@ -323,9 +336,9 @@
       <div class="form-row">
         <span class="row-label">Energia</span>
         <div class="choices" role="group" aria-label="Energia">
-          <button type="button" class="choice-btn">baixa</button>
+          <button type="button" class="choice-btn" aria-pressed="false">baixa</button>
           <button type="button" class="choice-btn is-selected" aria-pressed="true">normal</button>
-          <button type="button" class="choice-btn">alta</button>
+          <button type="button" class="choice-btn" aria-pressed="false">alta</button>
         </div>
       </div>
 
@@ -333,15 +346,15 @@
         <span class="row-label">Tomou o remédio</span>
         <div class="choices" role="group" aria-label="Tomou o remédio">
           <button type="button" class="choice-btn is-selected" aria-pressed="true">sim</button>
-          <button type="button" class="choice-btn">não</button>
+          <button type="button" class="choice-btn" aria-pressed="false">não</button>
         </div>
       </div>
 
       <div class="form-row">
         <span class="row-label">Gastei mais do que devia</span>
         <div class="choices" role="group" aria-label="Gastei mais do que devia">
-          <button type="button" class="choice-btn">sim</button>
-          <button type="button" class="choice-btn">não</button>
+          <button type="button" class="choice-btn" aria-pressed="false">sim</button>
+          <button type="button" class="choice-btn" aria-pressed="false">não</button>
         </div>
       </div>
     </div>
@@ -358,6 +371,7 @@
 
     <button type="button" class="btn-primary">Salvar registro</button>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

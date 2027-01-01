@@ -1,0 +1,17 @@
+<!-- @dsCard group="Conteúdo" height=352 width=880 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="agenda" aria-label="Agenda de três dias">
+  <div class="ah"></div><div class="ah">seg 14</div><div class="ah hoje">ter 15, hoje</div><div class="ah">qua 16</div>
+  <div class="horas"><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span></div>
+  <div class="dia"><a href="#" class="sessao" style="top:54px"><b>14:00</b> Otávio Reis</a><div class="ocupado" style="top:158px">Supervisão</div></div>
+  <div class="dia hoje"><i class="agora" style="top:43px"></i><a href="#" class="sessao" style="top:54px"><b>14:00</b> Marina Lopes</a><a href="#" class="sessao" style="top:210px"><b>17:00</b> Lívia Duarte<span class="pendente">Não confirmou</span></a></div>
+  <div class="dia"><button class="pedido" style="top:54px">14:00 Pedido de Sofia Andrade</button><a href="#" class="sessao" style="top:158px"><b>16:00</b> Tiago Senna</a></div>
+</div>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+$$('.sessao,.pedido,.ocupado',raiz).forEach((b,i)=>an(b,[{opacity:0},{opacity:1}],{duration:300,easing:'ease-out',delay:200+i*30}));
+const p=$('.pedido',raiz);p.onclick=()=>{p.outerHTML='<a href="#" class="sessao" style="top:54px"><b>14:00</b> Sofia Andrade</a>';an($('.dia:last-child .sessao',raiz),[{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'})};
+})();
+</script>
+</div>

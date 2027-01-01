@@ -1,0 +1,33 @@
+<!-- @dsCard height=288 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+.capa{position:relative;width:960px;height:288px;overflow:hidden;background:var(--superficie);font-family:var(--font-interface)}
+.capa svg{position:absolute;left:0;top:0}
+.capa div{position:absolute;left:32px;bottom:32px;width:420px}
+.capa h1{margin:0;font-size:80px;line-height:.95;font-weight:700;letter-spacing:-.03em;color:var(--texto)}
+.capa p{margin:16px 0 0;font-size:14px;line-height:20px;color:var(--texto-secundario)}
+.menu-f{fill:var(--verde-menu)}.verde-f{fill:var(--verde)}.folha-f{fill:var(--verde-simbolo)}.claro-f{fill:var(--verde-claro)}.azul-f{fill:var(--azul)}.azul-s{fill:var(--azul-simbolo)}.azul-c{fill:var(--azul-claro)}.branco{fill:var(--superficie)}
+</style>
+<!--
+blocos: verde-menu 192x288, azul-simbolo 192x192, verde 96x192, verde-claro 192x96, azul 96x96
+arranjo: ladrilhos de 96px encostados, com o símbolo inteiro no bloco mais alto
+padrão: folhas do símbolo repetidas, porque o README diz que o símbolo são duas folhas que se encostam
+medidas: 96 = 3 x espaco-8; folhas de 96 e 48; margens em espaco-8
+-->
+<div class="capa">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+  <defs><path id="f" d="M24 0a24 24 0 0 1 0 48H0V24A24 24 0 0 1 24 0Z"/></defs>
+  <rect class="menu-f" x="480" width="192" height="288"/>
+  <rect class="azul-s" x="672" width="192" height="192"/>
+  <rect class="verde-f" x="864" width="96" height="192"/>
+  <rect class="claro-f" x="672" y="192" width="192" height="96"/>
+  <rect class="azul-f" x="864" y="192" width="96" height="96"/>
+  <g transform="translate(492 60) scale(3.5)"><path class="folha-f" d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z"/><path class="azul-s" d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z"/><path class="branco" d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z"/></g>
+  <g class="azul-c"><use href="#f" transform="translate(672 0) scale(2)"/><use href="#f" transform="translate(864 192) rotate(180) scale(2)"/></g>
+  <g class="azul-f"><use href="#f" transform="translate(864 0) scale(-2 2)"/><use href="#f" transform="translate(672 192) scale(2 -2)"/></g>
+  <g class="claro-f"><use href="#f" transform="translate(888 24)"/><use href="#f" transform="translate(936 168) rotate(180)"/></g>
+  <g class="verde-f"><use href="#f" transform="translate(696 216)"/><use href="#f" transform="translate(840 264) rotate(180)"/></g>
+  <use class="azul-s" href="#f" transform="translate(888 216)"/>
+</svg>
+<div><h1>Saúde<br>mental</h1><p>Verde age. Azul é o que o paciente registrou.</p></div>
+</div>

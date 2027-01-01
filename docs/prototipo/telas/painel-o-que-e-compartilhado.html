@@ -6,7 +6,7 @@
   <title>O que Marina compartilha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,14 +15,14 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
+      --quiet-fill: #E4EFEA;
     }
 
     html, body {
@@ -31,7 +31,7 @@
       min-height: 884px;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -213,7 +213,7 @@
       height: 26px;
       border-radius: 13px;
       border: none;
-      background-color: #7B889A;
+      background-color: #6B7A72;
       cursor: pointer;
       flex-shrink: 0;
       padding: 0;
@@ -242,7 +242,7 @@
     .panel-backdrop {
       position: absolute;
       inset: 0;
-      background-color: rgba(26, 36, 51, 0.32);
+      background-color: rgba(23, 33, 29, 0.36);
       display: flex;
       justify-content: flex-end;
       z-index: 50;
@@ -315,100 +315,398 @@
       font-weight: 400;
       color: var(--text-secondary);
     }
+  
+    @scope (.app-shell) {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      min-width: 0;
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .header-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .settings-list {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .setting-row--last {
+      border-bottom: none;
+      padding-top: 24px;
+    }
+
+    .setting-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .setting-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .setting-value {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .row-link {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      flex-shrink: 0;
+    }
+
+    .plain-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .plain-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .switch-btn {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      border-radius: 13px;
+      border: none;
+      background-color: #6B7A72;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .switch-btn[aria-checked="true"] {
+      background-color: var(--action);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      background-color: var(--on-action);
+    }
+
+    .switch-btn[aria-checked="true"] .switch-thumb {
+      left: 21px;
+      background-color: var(--on-action);
+    }
+  
+    .tabs-bar { gap: 24px; flex-wrap: nowrap; }
+    .page-header { height: auto; min-height: 44px; align-items: flex-start; }
+    .header-title-group { display: flex; flex-direction: column; gap: 4px; }
+    .page-subtitle { font-size: 14px; line-height: 20px; color: var(--text-secondary); font-variant-numeric: normal; }
+    .sub-tabs-bar { display: flex; align-items: center; gap: 20px; margin-bottom: 32px; }
+    .sub-tab-item { padding: 6px 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+    .sub-tab-item.is-selected { color: var(--text-primary); border-bottom-color: var(--action); }
+  }
+    .screen-wrap { height: 884px; overflow: hidden; }
+    .side-panel { height: 884px; min-height: 0; }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    .tabs-bar { gap: 19px; }
+    @scope (.app-shell) {
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    .tabs-bar { gap: 19px; }
+    }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="screen-wrap">
-    <div class="app-shell" aria-hidden="true">
-      <nav class="nav-rail" aria-label="Navegação principal">
-        <div class="nav-links">
-          <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
-          <a href="#" class="nav-link">Agenda</a>
-          <a href="#" class="nav-link is-current" aria-current="page">Pacientes</a>
-          <a href="#" class="nav-link">Financeiro</a>
+    <div class="app-shell" aria-hidden="true" inert>
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="#" class="nav-link">Agenda</a>
+        <a href="#" class="nav-link is-current" aria-current="page">Pacientes</a>
+        <a href="#" class="nav-link">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div class="header-title-group">
+          <h1 class="page-title">Marina Lopes</h1>
+          <p class="page-subtitle">34 anos, toda terça às 14:00, online, desde março de 2026</p>
         </div>
-        <div class="nav-user">Helena Prado</div>
+        <a href="#" class="header-link">Perguntar ao histórico</a>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do paciente">
+        <a href="psicologo-paciente-resumo.html" class="tab-item">Resumo</a>
+        <a href="psicologo-paciente-linha-do-tempo.html" class="tab-item">Linha do tempo</a>
+        <a href="psicologo-paciente-prontuario.html" class="tab-item">Prontuário</a>
+        <a href="psicologo-paciente-tarefas.html" class="tab-item">Tarefas e escalas</a>
+        <a href="psicologo-paciente-plano-seguranca.html" class="tab-item">Plano de segurança</a>
+        <a href="psicologo-paciente-sessoes.html" class="tab-item">Sessões e pagamentos</a>
+        <a href="psicologo-paciente-documentos.html" class="tab-item">Documentos</a>
+        <a href="psicologo-paciente-cadastro.html" class="tab-item is-selected" aria-current="page">Cadastro</a>
       </nav>
 
-      <main class="main-area">
-        <header class="page-header">
-          <h1 class="page-title">Marina Lopes</h1>
-          <a href="#" class="header-link">Perguntar ao histórico</a>
-        </header>
+      <nav class="sub-tabs-bar" aria-label="Subseções do cadastro">
+        <a href="psicologo-paciente-cadastro.html" class="sub-tab-item">Dados</a>
+        <a href="psicologo-paciente-acompanhamento.html" class="sub-tab-item is-selected" aria-current="page">Acompanhamento</a>
+      </nav>
 
-        <nav class="tabs-bar" aria-label="Seções do paciente">
-          <a href="psicologo-paciente-resumo.html" class="tab-item">Resumo</a>
-          <a href="psicologo-paciente-linha-do-tempo.html" class="tab-item">Linha do tempo</a>
-          <a href="psicologo-paciente-prontuario.html" class="tab-item">Prontuário</a>
-          <a href="psicologo-paciente-tarefas.html" class="tab-item">Tarefas e escalas</a>
-          <a href="psicologo-paciente-plano-seguranca.html" class="tab-item">Plano de segurança</a>
-          <a href="psicologo-paciente-acompanhamento.html" class="tab-item is-selected" aria-current="page">Acompanhamento</a>
-        </nav>
-
-        <div class="settings-list" role="region" aria-label="Configurações de acompanhamento">
-          <div class="setting-row">
-            <div class="setting-info">
-              <span class="setting-label">O que ela registra</span>
-              <span class="setting-value">Humor e sono, remédio</span>
-            </div>
-            <a href="#" class="row-link">Mudar</a>
+      <div class="settings-list" role="region" aria-label="Configurações de acompanhamento">
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">O que ela registra</span>
+            <span class="setting-value">Humor e sono, remédio</span>
           </div>
-
-          <div class="setting-row">
-            <div class="setting-info">
-              <span class="setting-label">Frequência</span>
-              <span class="setting-value">Todo dia</span>
-            </div>
-            <a href="#" class="row-link">Mudar</a>
-          </div>
-
-          <div class="setting-row">
-            <div class="setting-info">
-              <span class="setting-label">Sinais de alerta</span>
-              <span class="setting-value">Gastei mais do que devia, dormi pouco e acordei com energia, discuti com alguém</span>
-            </div>
-            <a href="#" class="row-link">Mudar</a>
-          </div>
-
-          <div class="setting-row">
-            <div class="setting-info">
-              <span class="setting-label">Abordagem</span>
-              <span class="setting-value">Terapia cognitivo-comportamental</span>
-            </div>
-            <a href="#" class="row-link">Mudar</a>
-          </div>
-
-          <div class="setting-row">
-            <div class="setting-info">
-              <span class="setting-label">Transcrever sessões</span>
-            </div>
-            <button type="button" class="switch-btn" role="switch" aria-checked="true" aria-label="Transcrever sessões">
-              <span class="switch-thumb"></span>
-            </button>
-          </div>
-
-          <div class="setting-row" title="Só agenda, tarefas, orientações e plano de segurança">
-            <div class="setting-info">
-              <span class="setting-label">Paciente pode conectar o Claude ou o ChatGPT</span>
-            </div>
-            <button type="button" class="switch-btn" role="switch" aria-checked="true" aria-label="Paciente pode conectar o Claude ou o ChatGPT">
-              <span class="switch-thumb"></span>
-            </button>
-          </div>
-
-          <div class="setting-row">
-            <div class="setting-info">
-              <span class="setting-label">O que ela compartilha com você</span>
-            </div>
-            <a href="#" class="row-link">Ver</a>
-          </div>
-
-          <div class="setting-row setting-row--last">
-            <a href="#" class="plain-link">Arquivar paciente</a>
-          </div>
+          <a href="#" class="row-link">Mudar</a>
         </div>
-      </main>
-    </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Frequência</span>
+            <span class="setting-value">Todo dia</span>
+          </div>
+          <a href="#" class="row-link">Mudar</a>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Sinais de alerta</span>
+            <span class="setting-value">Gastei mais do que devia, dormi pouco e acordei com energia, discuti com alguém</span>
+          </div>
+          <a href="#" class="row-link">Mudar</a>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Abordagem</span>
+            <span class="setting-value">Terapia cognitivo-comportamental</span>
+          </div>
+          <a href="#" class="row-link">Mudar</a>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Transcrever sessões</span>
+          </div>
+          <button type="button" class="switch-btn" role="switch" aria-checked="true" aria-label="Transcrever sessões">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="setting-row" title="Só agenda, tarefas, orientações e plano de segurança">
+          <div class="setting-info">
+            <span class="setting-label">Paciente pode conectar o Claude ou o ChatGPT</span>
+          </div>
+          <button type="button" class="switch-btn" role="switch" aria-checked="true" aria-label="Paciente pode conectar o Claude ou o ChatGPT">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">O que ela compartilha com você</span>
+          </div>
+          <a href="#" class="row-link">Ver</a>
+        </div>
+      </div>
+    </main>
+  </div>
 
     <div class="panel-backdrop">
       <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
@@ -444,6 +742,7 @@
       </aside>
     </div>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

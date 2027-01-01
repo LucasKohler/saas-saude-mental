@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      min-height: 884px;
+      padding: 16px 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 12px;
+    }
+
+    .top-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .icon {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .open-card {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+    }
+
+    .card-heading {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .card-amount {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+      margin-bottom: 4px;
+    }
+
+    .card-due {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--pending);
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .paid-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .paid-date {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .paid-amount {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+      text-align: right;
+    }
+
+    .row-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-left: 8px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      flex-shrink: 0;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .row-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    :root { --bg-page: #F4F6F5; }
+    .page-title { font-weight: 700; letter-spacing: -0.02em; }
+    .open-card, .open-surface, .chart-surface, .mood-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .nav-item.is-current { background-color: var(--verde-claro); border-radius: 10px; color: var(--verde); }
+    .choice-btn, .square-choice, .choice-option { background-color: #FFFFFF; }
+    .choice-btn.is-selected, .square-choice.is-selected, .choice-option.is-selected { background-color: var(--paciente-claro); border: 2px solid var(--paciente); }
+    .text-area, .block-text, .topic-row .row-text { font-family: 'Literata', Georgia, serif; font-size: 18px; line-height: 27px; }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="top-bar">
+      <a href="paciente-perfil.html" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Perfil</span>
+      </a>
+      <a href="paciente-plano-seguranca.html" class="top-action">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Preciso de ajuda</span>
+      </a>
+    </header>
+
+    <main>
+      <h1 class="page-title">Pagamentos</h1>
+
+      <section class="open-card" aria-label="Sessão de hoje">
+        <h2 class="card-heading">Sessão de hoje</h2>
+        <p class="card-amount">R$ 180,00</p>
+        <p class="card-due">Vence hoje</p>
+        <button type="button" class="btn-primary">Pagar com Pix</button>
+      </section>
+
+      <h2 class="section-title">Pagos</h2>
+
+      <div class="rows-list">
+        <div class="paid-row">
+          <span class="paid-date">8 de setembro</span>
+          <span class="paid-amount">R$ 180,00</span>
+          <a href="#" class="row-link">Recibo</a>
+        </div>
+
+        <div class="paid-row">
+          <span class="paid-date">1 de setembro</span>
+          <span class="paid-amount">R$ 180,00</span>
+          <a href="#" class="row-link">Recibo</a>
+        </div>
+
+        <div class="paid-row">
+          <span class="paid-date">25 de agosto</span>
+          <span class="paid-amount">R$ 180,00</span>
+          <a href="#" class="row-link">Recibo</a>
+        </div>
+
+        <div class="paid-row">
+          <span class="paid-date">18 de agosto</span>
+          <span class="paid-amount">R$ 180,00</span>
+          <a href="#" class="row-link">Recibo</a>
+        </div>
+      </div>
+
+      <a href="#" class="text-link">Ver todos</a>
+
+      <div class="rows-list">
+        <a href="#" class="nav-row">
+          <span class="row-label">Baixar para o imposto de renda</span>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55625C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
+
+        <a href="#" class="nav-row">
+          <span class="row-label">Baixar para pedir reembolso</span>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55625C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
+      </div>
+    </main>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

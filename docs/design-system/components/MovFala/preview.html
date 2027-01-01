@@ -1,0 +1,10 @@
+<!-- @dsCard group="Movimento" height=220 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="bloco-paciente"><p class="quando">Quarta, 9 de setembro</p><p class="fala">Fui até a praça sozinha. Fiquei vinte minutos e não voltei correndo.</p></div><p class="repetir"><button class="ligacao" data-r>Repetir</button></p>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const f=$('.fala',raiz);toca(raiz,$('[data-r]',raiz),async()=>{window.SaudeMental.fala(f);await espera(1900)});
+})();
+</script>
+</div>

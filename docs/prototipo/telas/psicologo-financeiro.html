@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financeiro — Visão geral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, identical to psicologo-recebimentos.html */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Period bar */
+    .period-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .month-label {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 148px;
+      text-align: center;
+      font-variant-numeric: normal;
+    }
+
+    .period-choices {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .choice-sm.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+      padding: 0 13px;
+    }
+
+    /* Figures line */
+    .figures-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 48px;
+      margin-bottom: 28px;
+    }
+
+    .figure-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .figure-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .figure-value {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+
+    .figure-value.is-pending {
+      color: var(--pending);
+    }
+
+    /* Dominant open surface: money chart */
+    .chart-surface {
+      width: 100%;
+      height: 300px;
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 20px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      height: 228px;
+    }
+
+    /* Two columns below */
+    .columns-below {
+      display: grid;
+      grid-template-columns: 620px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .list-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .list-section .section-title {
+      margin-bottom: 8px;
+    }
+
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 110px 140px;
+      align-items: center;
+      min-height: 52px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .method-row {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      align-items: center;
+      min-height: 52px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .row-name {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .row-amount {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      text-align: right;
+      font-variant-numeric: normal;
+    }
+
+    .row-action-cell {
+      text-align: right;
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-financeiro.html" class="nav-link is-current" aria-current="page">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Financeiro</h1>
+        <div class="header-actions">
+          <a href="psicologo-despesas.html" class="btn-outline">Nova despesa</a>
+          <a href="painel-nova-cobranca.html" class="btn-primary">Nova cobrança</a>
+        </div>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do financeiro">
+        <a href="psicologo-financeiro.html" class="tab-item is-selected" aria-current="page">Visão geral</a>
+        <a href="psicologo-recebimentos.html" class="tab-item">Cobranças</a>
+        <a href="psicologo-despesas.html" class="tab-item">Despesas</a>
+        <a href="#" class="tab-item">Extrato</a>
+        <a href="psicologo-receita-saude.html" class="tab-item">Recibos e notas</a>
+        <a href="#" class="tab-item">Relatórios</a>
+      </nav>
+
+      <div class="period-bar">
+        <div class="month-nav">
+          <button type="button" class="arrow-btn" aria-label="Mês anterior">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 12.5L5.5 8L10 3.5"/>
+            </svg>
+          </button>
+          <span class="month-label">Setembro de 2026</span>
+          <button type="button" class="arrow-btn" aria-label="Próximo mês">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="period-choices" role="group" aria-label="Período">
+          <button type="button" class="choice-sm is-selected" aria-pressed="true">Mês</button>
+          <button type="button" class="choice-sm" aria-pressed="false">Trimestre</button>
+          <button type="button" class="choice-sm" aria-pressed="false">Ano</button>
+        </div>
+      </div>
+
+      <section class="figures-line" aria-label="Resumo do mês">
+        <div class="figure-item">
+          <span class="figure-label">Recebido</span>
+          <span class="figure-value">R$ 4.280,00</span>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">A receber até dia 30</span>
+          <span class="figure-value">R$ 3.420,00</span>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">Em atraso</span>
+          <span class="figure-value is-pending">R$ 340,00</span>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">Despesas</span>
+          <span class="figure-value">R$ 1.642,00</span>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">Deve sobrar</span>
+          <span class="figure-value">R$ 6.398,00</span>
+        </div>
+      </section>
+
+      <section class="chart-surface" aria-labelledby="chart-title">
+        <h2 id="chart-title" class="section-title">Recebido e despesas</h2>
+        <div class="chart-wrap">
+          <svg viewBox="0 0 952 228" width="952" height="228" role="img" aria-label="Gráfico de recebido e despesas de abril a setembro">
+            <!-- Horizontal baseline at y=194 (value 0) -->
+            <line x1="28" y1="194" x2="770" y2="194" stroke="#DBE2DE" stroke-width="1"/>
+
+            <!-- X coordinates: abr=50, mai=194, jun=338, jul=482, ago=626, set=770 -->
+            <!-- Y scale: 0 -> 194, 8500 -> 24 (height=170, factor = 0.02 px per unit) -->
+            <!-- Recebido:
+                 abr: 6240 -> 194 - 124.8 = 69.2
+                 mai: 6900 -> 194 - 138.0 = 56.0
+                 jun: 6720 -> 194 - 134.4 = 59.6
+                 jul: 5880 -> 194 - 117.6 = 76.4
+                 ago: 7760 -> 194 - 155.2 = 38.8
+                 set (até hoje): 4280 -> 194 - 85.6 = 108.4
+                 set (previsto): 8040 -> 194 - 160.8 = 33.2
+            -->
+            <!-- Despesas:
+                 abr: 1590 -> 194 - 31.8 = 162.2
+                 mai: 1610 -> 194 - 32.2 = 161.8
+                 jun: 1980 -> 194 - 39.6 = 154.4
+                 jul: 1600 -> 194 - 32.0 = 162.0
+                 ago: 1655 -> 194 - 33.1 = 160.9
+                 set: 1642 -> 194 - 32.8 = 161.2
+            -->
+
+            <!-- Recebido solid line (abr to ago to set 4.280) -->
+            <polyline
+              fill="none"
+              stroke="#1D6650"
+              stroke-width="2"
+              points="50,69.2 194,56.0 338,59.6 482,76.4 626,38.8 770,108.4"/>
+
+            <!-- Recebido dashed forecast segment (ago to set 8.040) -->
+            <line
+              x1="626" y1="38.8"
+              x2="770" y2="33.2"
+              stroke="#1D6650"
+              stroke-width="2"
+              stroke-dasharray="5 4"/>
+
+            <!-- Despesas solid line -->
+            <polyline
+              fill="none"
+              stroke="#7A4B00"
+              stroke-width="2"
+              points="50,162.2 194,161.8 338,154.4 482,162.0 626,160.9 770,161.2"/>
+
+            <!-- Recebido square markers -->
+            <rect x="46.5" y="65.7" width="7" height="7" fill="#1D6650"/>
+            <rect x="190.5" y="52.5" width="7" height="7" fill="#1D6650"/>
+            <rect x="334.5" y="56.1" width="7" height="7" fill="#1D6650"/>
+            <rect x="478.5" y="72.9" width="7" height="7" fill="#1D6650"/>
+            <rect x="622.5" y="35.3" width="7" height="7" fill="#1D6650"/>
+            <rect x="766.5" y="104.9" width="7" height="7" fill="#1D6650"/>
+            <!-- Hollow marker for 8.040 previsto -->
+            <rect x="766.5" y="29.7" width="7" height="7" fill="#FFFFFF" stroke="#1D6650" stroke-width="2"/>
+
+            <!-- Despesas square markers -->
+            <rect x="46.5" y="158.7" width="7" height="7" fill="#7A4B00"/>
+            <rect x="190.5" y="158.3" width="7" height="7" fill="#7A4B00"/>
+            <rect x="334.5" y="150.9" width="7" height="7" fill="#7A4B00"/>
+            <rect x="478.5" y="158.5" width="7" height="7" fill="#7A4B00"/>
+            <rect x="622.5" y="157.4" width="7" height="7" fill="#7A4B00"/>
+            <rect x="766.5" y="157.7" width="7" height="7" fill="#7A4B00"/>
+
+            <!-- Value labels for Recebido -->
+            <text x="50" y="57" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#17211D" style="font-variant-numeric: normal;">6.240</text>
+            <text x="194" y="44" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#17211D" style="font-variant-numeric: normal;">6.900</text>
+            <text x="338" y="48" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#17211D" style="font-variant-numeric: normal;">6.720</text>
+            <text x="482" y="64" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#17211D" style="font-variant-numeric: normal;">5.880</text>
+            <text x="626" y="27" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#17211D" style="font-variant-numeric: normal;">7.760</text>
+            <text x="782" y="37" text-anchor="start" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#17211D" style="font-variant-numeric: normal;">8.040 previsto</text>
+            <text x="782" y="109" text-anchor="start" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#17211D" style="font-variant-numeric: normal;">4.280 até hoje</text>
+            <!-- Direct label at Recebido line end -->
+            <text x="782" y="127" text-anchor="start" font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="600" fill="#1D6650">Recebido</text>
+
+            <!-- Value labels for Despesas -->
+            <text x="50" y="149" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C" style="font-variant-numeric: normal;">1.590</text>
+            <text x="194" y="149" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C" style="font-variant-numeric: normal;">1.610</text>
+            <text x="338" y="142" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C" style="font-variant-numeric: normal;">1.980</text>
+            <text x="482" y="149" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C" style="font-variant-numeric: normal;">1.600</text>
+            <text x="626" y="148" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C" style="font-variant-numeric: normal;">1.655</text>
+            <text x="782" y="165" text-anchor="start" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C" style="font-variant-numeric: normal;">1.642</text>
+            <!-- Direct label at Despesas line end -->
+            <text x="826" y="165" text-anchor="start" font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="600" fill="#7A4B00">Despesas</text>
+
+            <!-- Months on horizontal axis -->
+            <text x="50" y="216" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C">abr</text>
+            <text x="194" y="216" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C">mai</text>
+            <text x="338" y="216" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C">jun</text>
+            <text x="482" y="216" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C">jul</text>
+            <text x="626" y="216" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C">ago</text>
+            <text x="770" y="216" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#55625C">set</text>
+          </svg>
+        </div>
+      </section>
+
+      <div class="columns-below">
+        <section class="list-section" aria-labelledby="sec-resolver">
+          <h2 id="sec-resolver" class="section-title">Resolver agora</h2>
+          <div class="rows-list">
+            <div class="action-row">
+              <span class="row-name">2 cobranças em atraso</span>
+              <span class="row-amount">R$ 340,00</span>
+              <div class="row-action-cell">
+                <a href="psicologo-recebimentos.html" class="text-action">Cobrar</a>
+              </div>
+            </div>
+            <div class="action-row">
+              <span class="row-name">Aluguel da sala vence amanhã</span>
+              <span class="row-amount">R$ 900,00</span>
+              <div class="row-action-cell">
+                <a href="psicologo-despesas.html" class="text-action">Marcar como paga</a>
+              </div>
+            </div>
+            <div class="action-row">
+              <span class="row-name">2 recibos sem CPF</span>
+              <span class="row-amount"></span>
+              <div class="row-action-cell">
+                <a href="psicologo-receita-saude.html" class="text-action">Preencher</a>
+              </div>
+            </div>
+            <div class="action-row">
+              <span class="row-name">Pacote de Caio Ramos chegou à última sessão</span>
+              <span class="row-amount"></span>
+              <div class="row-action-cell">
+                <a href="painel-nova-cobranca.html" class="text-action">Renovar</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="list-section" aria-labelledby="sec-como-recebeu">
+          <h2 id="sec-como-recebeu" class="section-title">Como você recebeu</h2>
+          <div class="rows-list">
+            <div class="method-row">
+              <span class="row-name">Pix</span>
+              <span class="row-amount">R$ 3.060,00</span>
+            </div>
+            <div class="method-row">
+              <span class="row-name">Cartão</span>
+              <span class="row-amount">R$ 860,00</span>
+            </div>
+            <div class="method-row">
+              <span class="row-name">Dinheiro</span>
+              <span class="row-amount">R$ 360,00</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

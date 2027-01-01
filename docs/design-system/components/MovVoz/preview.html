@@ -1,0 +1,11 @@
+<!-- @dsCard group="Movimento" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds ds-app">
+<div class="palco voz-palco"><div class="barras" aria-hidden="true"></div><p class="fala-g">Achei que ia travar na reunião, mas consegui falar até o fim.</p></div><p class="repetir"><button class="ligacao" data-r>Repetir</button></p>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const b=$('.barras',raiz),t=$('.fala-g',raiz);b.innerHTML='<i></i>'.repeat(23);const is=[...b.children];
+toca(raiz,$('[data-r]',raiz),async()=>{t.style.visibility='hidden';is.forEach((e,i)=>{e.style.opacity=1;e.style.height=10+30*Math.abs(Math.sin(i*1.7)*Math.cos(i*.5))+'px'});for(let q=0;q<9;q++){await espera(120);is.forEach((e,i)=>e.style.height=10+22*Math.abs(Math.sin(q*.22+i*.9)*Math.sin(q*.13+i*.4))+'px')}const f=window.SaudeMental.vozEmTexto(is,t);is.forEach(e=>e.style.opacity=0);await f});
+})();
+</script>
+</div>

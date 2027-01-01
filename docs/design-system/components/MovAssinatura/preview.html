@@ -1,0 +1,10 @@
+<!-- @dsCard group="Movimento" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="palco" style="min-height:204px;max-width:420px"><div class="folha-assina"></div><button class="botao cheio" data-ir>Assinar evolução</button></div><p class="repetir"><button class="ligacao" data-r>Repetir</button></p>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const f=$('.folha-assina',raiz),go=toca(raiz,$('[data-r]',raiz),async()=>{await window.SaudeMental.assinatura(f,{nome:'Helena Prado, CRP 05/41872'});await espera(300)});$('[data-ir]',raiz).onclick=go;if(window.SaudeMental.parado())go();
+})();
+</script>
+</div>

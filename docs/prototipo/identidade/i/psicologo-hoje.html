@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoje — Terça, 15 de setembro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --graphite: #1F231B;
+      --on-graphite: #FFFFFF;
+      --pistachio: #D5E79B;
+      --text-secondary: #565C4C;
+      --hairline: #D9DDD0;
+      --pending: #7A4B00;
+      --risk: #B3261E;
+      --on-risk: #FFFFFF;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--graphite);
+      font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-stretch: 100%;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--graphite);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      width: 100%;
+      max-width: 1280px;
+      min-height: 100vh;
+      margin: 0 auto;
+    }
+
+    /* Left navigation rail: 200px */
+    .nav-rail {
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .nav-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .nav-symbol {
+      display: block;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 12px;
+      margin: 0 -12px;
+      border-radius: 0;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: var(--graphite);
+    }
+
+    .nav-link.is-current {
+      color: var(--on-graphite);
+      background-color: var(--graphite);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 40px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 48px;
+    }
+
+    .page-title {
+      font-size: 44px;
+      line-height: 48px;
+      font-weight: 700;
+      font-stretch: 125%;
+      letter-spacing: -0.02em;
+      color: var(--graphite);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 0;
+      border: 1px solid var(--graphite);
+      background: transparent;
+      color: var(--graphite);
+      font-family: inherit;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Risk bar: solid #B3261E with white text */
+    .risk-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--risk);
+      color: var(--on-risk);
+      border-radius: 0;
+      padding: 16px 24px;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+    }
+
+    .risk-link {
+      color: var(--on-risk);
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .risk-link:focus-visible {
+      outline-color: var(--on-risk);
+    }
+
+    /* Flat timeline list with hairlines */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 80px minmax(0, 1fr);
+      align-items: center;
+      min-height: 56px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .timeline-row:last-child {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .timeline-row--open {
+      align-items: start;
+      padding: 24px 0;
+    }
+
+    .hour-cell {
+      padding-right: 24px;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+
+    .timeline-row--open .hour-cell {
+      padding-top: 4px;
+      font-weight: 700;
+      color: var(--graphite);
+    }
+
+    .row-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .row-name {
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--graphite);
+    }
+
+    .row-name--past {
+      color: var(--text-secondary);
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .pending-text {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--pending);
+    }
+
+    .pending-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--pending);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .text-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--graphite);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Open patient block */
+    .open-patient {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .open-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .open-name {
+      font-size: 32px;
+      line-height: 36px;
+      font-weight: 700;
+      font-stretch: 125%;
+      letter-spacing: -0.02em;
+      color: var(--graphite);
+    }
+
+    .open-mode {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .open-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .open-note {
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--graphite);
+    }
+
+    .open-note--muted {
+      color: var(--text-secondary);
+    }
+
+    /* Signature element: 220px tall full-width horizontal interval strip */
+    .interval-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .sleep-title {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .interval-strip {
+      display: grid;
+      grid-template-columns: 32px repeat(7, minmax(0, 1fr)) 32px;
+      width: 100%;
+      height: 220px;
+      gap: 0;
+    }
+
+    .session-block {
+      background-color: var(--graphite);
+      height: 220px;
+    }
+
+    .interval-days {
+      grid-column: 2 / 9;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      height: 220px;
+      background-color: var(--pistachio);
+    }
+
+    .interval-line-svg {
+      position: absolute;
+      top: 16px;
+      left: 0;
+      width: 100%;
+      height: 152px;
+      pointer-events: none;
+      display: block;
+    }
+
+    .day-col {
+      position: relative;
+      height: 220px;
+      border-right: 1px solid rgba(31, 35, 27, 0.08);
+    }
+
+    .day-col:last-child {
+      border-right: none;
+    }
+
+    .day-plot {
+      position: relative;
+      width: 100%;
+      height: 152px;
+      margin-top: 16px;
+    }
+
+    .sleep-mark {
+      position: absolute;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background-color: var(--graphite);
+      transform: translate(-50%, -50%);
+    }
+
+    .sleep-value {
+      position: absolute;
+      left: calc(50% + 10px);
+      transform: translateY(-50%);
+      padding: 0 3px;
+      background-color: var(--pistachio);
+      z-index: 2;
+      font-size: 28px;
+      line-height: 28px;
+      font-weight: 700;
+      font-stretch: 125%;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--graphite);
+    }
+
+    .day-label {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--graphite);
+    }
+
+    /* Patient's sentence set right under the days where it happened (sáb) */
+    .interval-quote-grid {
+      display: grid;
+      grid-template-columns: 32px repeat(7, minmax(0, 1fr)) 32px;
+      width: 100%;
+    }
+
+    .sleep-quote {
+      grid-column: 5 / 9;
+      padding-top: 8px;
+      border-top: 2px solid var(--graphite);
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--graphite);
+    }
+
+    /* Actions: exactly one filled primary button */
+    .open-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 0;
+      border: none;
+      background-color: var(--graphite);
+      color: var(--on-graphite);
+      font-family: inherit;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--graphite);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Mobile 390px */
+    @media (max-width: 767px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-rail {
+        padding: 16px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+        gap: 12px;
+      }
+
+      .nav-top {
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .nav-link {
+        margin: 0;
+        padding: 0 12px;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .main-area {
+        padding: 24px 20px 32px 20px;
+      }
+
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .page-title {
+        font-size: 32px;
+        line-height: 36px;
+      }
+
+      .risk-line {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+      }
+
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 12px 0;
+      }
+
+      .timeline-row--open {
+        padding: 20px 0;
+      }
+
+      .hour-cell {
+        padding-right: 0;
+      }
+
+      .row-content {
+        flex-wrap: wrap;
+        min-height: 48px;
+      }
+
+      .interval-strip {
+        grid-template-columns: 16px repeat(7, minmax(0, 1fr)) 16px;
+      }
+
+      .sleep-value {
+        font-size: 18px;
+        line-height: 20px;
+        left: calc(50% + 6px);
+      }
+
+      .interval-quote-grid {
+        grid-template-columns: 16px repeat(7, minmax(0, 1fr)) 16px;
+      }
+
+      .sleep-quote {
+        grid-column: 2 / 9;
+      }
+    }
+      .sleep-value { left: 50%; transform: translate(-50%, calc(-100% - 8px)); background: none; padding: 0; font-size: 22px; line-height: 24px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-top">
+        <svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" role="img" aria-label="Símbolo"><path d="M3 6h42v36H3z" fill="#D5E79B"/><path d="M3 6h10v36H3zM35 6h10v36H35z" fill="#1F231B"/><path d="M15.500 26h5v5h-5zM21.500 14h5v5h-5zM27.500 21h5v5h-5z" fill="#1F231B"/></svg>
+        <div class="nav-links">
+          <a href="#" class="nav-link is-current" aria-current="page">Hoje</a>
+          <a href="#" class="nav-link">Agenda</a>
+          <a href="#" class="nav-link">Pacientes</a>
+          <a href="#" class="nav-link">Financeiro</a>
+        </div>
+      </div>
+      <div class="nav-user">Helena Prado</div>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Terça, 15 de setembro</h1>
+        <a href="#" class="btn-outline">Marcar sessão</a>
+      </header>
+
+      <div class="risk-line" role="status">
+        <span>Rafael Moura marcou pensamentos de se machucar na escala de ontem à noite.</span>
+        <a href="#" class="risk-link">Ver resposta</a>
+      </div>
+
+      <section class="timeline" aria-label="Linha do tempo do dia">
+        <!-- 09:00 -->
+        <div class="timeline-row">
+          <div class="hour-cell">09:00</div>
+          <div class="row-content">
+            <div class="row-left">
+              <span class="row-name row-name--past">Caio Ramos</span>
+            </div>
+            <div class="row-right">
+              <a href="#" class="pending-action">Assinar evolução</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10:00 -->
+        <div class="timeline-row">
+          <div class="hour-cell">10:00</div>
+          <div class="row-content">
+            <div class="row-left">
+              <span class="row-name row-name--past">Beatriz Nunes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14:00 (Open item) -->
+        <div class="timeline-row timeline-row--open">
+          <div class="hour-cell">14:00</div>
+          <article class="open-patient">
+            <div class="open-header">
+              <h2 class="open-name">Marina Lopes</h2>
+              <span class="open-mode">Online</span>
+            </div>
+
+            <div class="open-notes">
+              <p class="open-note">Vocês combinaram dormir antes da meia-noite e voltar a caminhar de manhã.</p>
+              <p class="open-note">Ela quer conversar sobre o trabalho.</p>
+              <p class="open-note open-note--muted">Não fez o registro de pensamentos.</p>
+            </div>
+
+            <div class="interval-section">
+              <h3 class="sleep-title">Horas de sono</h3>
+              <div class="interval-strip" role="img" aria-label="Horas de sono nos últimos 7 dias: quarta 7, quinta 6, sexta 5, sábado 4, domingo 4, segunda 5, terça 6">
+                <div class="session-block" aria-hidden="true"></div>
+                <div class="interval-days">
+                  <svg class="interval-line-svg" viewBox="0 0 700 152" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline
+                      fill="none"
+                      stroke="#1F231B"
+                      stroke-width="2"
+                      vector-effect="non-scaling-stroke"
+                      points="50,30 150,60 250,90 350,120 450,120 550,90 650,60"
+                    />
+                  </svg>
+
+                  <div class="day-col">
+                    <div class="day-plot">
+                      <span class="sleep-mark" style="top: 19.7%;"></span>
+                      <span class="sleep-value" style="top: 19.7%;">7</span>
+                    </div>
+                    <span class="day-label">qua</span>
+                  </div>
+
+                  <div class="day-col">
+                    <div class="day-plot">
+                      <span class="sleep-mark" style="top: 39.5%;"></span>
+                      <span class="sleep-value" style="top: 39.5%;">6</span>
+                    </div>
+                    <span class="day-label">qui</span>
+                  </div>
+
+                  <div class="day-col">
+                    <div class="day-plot">
+                      <span class="sleep-mark" style="top: 59.2%;"></span>
+                      <span class="sleep-value" style="top: 59.2%;">5</span>
+                    </div>
+                    <span class="day-label">sex</span>
+                  </div>
+
+                  <div class="day-col">
+                    <div class="day-plot">
+                      <span class="sleep-mark" style="top: 78.9%;"></span>
+                      <span class="sleep-value" style="top: 78.9%;">4</span>
+                    </div>
+                    <span class="day-label">sáb</span>
+                  </div>
+
+                  <div class="day-col">
+                    <div class="day-plot">
+                      <span class="sleep-mark" style="top: 78.9%;"></span>
+                      <span class="sleep-value" style="top: 78.9%;">4</span>
+                    </div>
+                    <span class="day-label">dom</span>
+                  </div>
+
+                  <div class="day-col">
+                    <div class="day-plot">
+                      <span class="sleep-mark" style="top: 59.2%;"></span>
+                      <span class="sleep-value" style="top: 59.2%;">5</span>
+                    </div>
+                    <span class="day-label">seg</span>
+                  </div>
+
+                  <div class="day-col">
+                    <div class="day-plot">
+                      <span class="sleep-mark" style="top: 39.5%;"></span>
+                      <span class="sleep-value" style="top: 39.5%;">6</span>
+                    </div>
+                    <span class="day-label">ter</span>
+                  </div>
+                </div>
+                <div class="session-block" aria-hidden="true"></div>
+              </div>
+
+              <div class="interval-quote-grid">
+                <p class="sleep-quote">“No sábado eu não parava. Arrumei a casa inteira de madrugada.”</p>
+              </div>
+            </div>
+
+            <div class="open-actions">
+              <a href="#" class="btn-primary">Iniciar sessão</a>
+              <a href="#" class="open-link">Abrir resumo completo</a>
+              <a href="#" class="open-link">Perguntar ao histórico</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 15:30 -->
+        <div class="timeline-row">
+          <div class="hour-cell">15:30</div>
+          <div class="row-content">
+            <div class="row-left">
+              <span class="row-name">Otávio Reis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 17:00 -->
+        <div class="timeline-row">
+          <div class="hour-cell">17:00</div>
+          <div class="row-content">
+            <div class="row-left">
+              <span class="row-name">Lívia Duarte</span>
+            </div>
+            <div class="row-right">
+              <span class="pending-text">Não confirmou</span>
+              <a href="#" class="text-action">Lembrar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

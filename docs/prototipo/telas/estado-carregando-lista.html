@@ -6,7 +6,7 @@
   <title>Pacientes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,14 +15,16 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
+      --quiet-fill: #E4EFEA;
+      --risk-fg: #B3261E;
+      --pending: #7A4B00;
     }
 
     html, body {
@@ -30,7 +32,7 @@
       min-height: 884px;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -41,7 +43,7 @@
       min-height: 884px;
     }
 
-    /* Left navigation rail: 200px, identical to psicologo-hoje.html */
+    /* Left navigation rail: 200px, identical to psicologo-recebimentos.html */
     .nav-rail {
       width: 200px;
       min-height: 884px;
@@ -89,6 +91,7 @@
       display: flex;
       flex-direction: column;
       min-height: 884px;
+      min-width: 0;
     }
 
     .page-header {
@@ -96,7 +99,7 @@
       align-items: center;
       justify-content: space-between;
       height: 44px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .page-title {
@@ -105,6 +108,12 @@
       font-weight: 600;
       color: var(--text-primary);
       letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .btn-primary {
@@ -123,15 +132,76 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    /* Search field */
-    .search-field {
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Filters line */
+    .filters-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .filter-field {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      width: 400px;
-      margin-bottom: 28px;
+      gap: 6px;
+    }
+
+    .filter-field--search {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .filter-field--select {
+      width: 180px;
     }
 
     .field-label {
@@ -141,12 +211,13 @@
       color: var(--text-primary);
     }
 
-    .field-input {
-      width: 400px;
-      height: 48px;
+    .field-input,
+    .field-select {
+      width: 100%;
+      height: 44px;
       padding: 0 14px;
       background-color: var(--bg-open);
-      border: 1px solid var(--line);
+      border: 1px solid var(--controle);
       border-radius: 10px;
       font-family: inherit;
       font-size: 16px;
@@ -156,7 +227,23 @@
       outline: none;
     }
 
-    /* Plain table directly on the page */
+    .field-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2355625C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      cursor: pointer;
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      border: 2px solid var(--action);
+      padding-left: 13px;
+    }
+
+    /* Data table */
     .patients-table {
       display: flex;
       flex-direction: column;
@@ -165,9 +252,9 @@
 
     .table-head {
       display: grid;
-      grid-template-columns: 1fr 220px 200px 28px;
+      grid-template-columns: minmax(190px, 1fr) 124px 108px 168px 116px 172px 20px;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
       font-size: 14px;
@@ -176,104 +263,234 @@
       color: var(--text-secondary);
     }
 
-    .skeleton-row {
+    .table-row {
       display: grid;
-      grid-template-columns: 1fr 220px 200px 28px;
+      grid-template-columns: minmax(190px, 1fr) 124px 108px 168px 116px 172px 20px;
       align-items: center;
-      gap: 16px;
-      min-height: 56px;
+      gap: 12px;
+      min-height: 60px;
+      padding: 8px 0;
       border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--text-primary);
     }
 
+    .col-right {
+      text-align: right;
+    }
+
+    .patient-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .patient-name {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .patient-sub {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .patient-sub.is-risk {
+      color: var(--risk-fg);
+    }
+
+    .patient-sub.is-pending {
+      color: var(--pending);
+    }
+
+    .mood-cell {
+      display: flex;
+      align-items: center;
+    }
+
+    .mood-empty-text {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .cell-text {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+
+    .cell-secondary {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .is-pending-text {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--pending);
+      font-variant-numeric: normal;
+    }
+
+    .row-chevron {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      color: var(--text-secondary);
+    }
+
+    .footer-link-wrap {
+      margin-top: 24px;
+    }
+
+    .footer-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  
     .skeleton-bar {
       height: 16px;
       background-color: var(--quiet-fill);
       border-radius: 6px;
     }
+    .table-row .skeleton-bar { display: block; max-width: 100%; }
+    .table-row > .skeleton-bar:nth-child(5), .table-row > .skeleton-bar:nth-child(6) { justify-self: end; }
+    .patient-cell .skeleton-bar + .skeleton-bar { margin-top: 8px; }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <nav class="nav-rail" aria-label="Navegação principal">
       <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
         <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
         <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
         <a href="psicologo-pacientes.html" class="nav-link is-current" aria-current="page">Pacientes</a>
         <a href="psicologo-recebimentos.html" class="nav-link">Financeiro</a>
       </div>
-      <div class="nav-user">Helena Prado</div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
     </nav>
 
     <main class="main-area">
       <header class="page-header">
         <h1 class="page-title">Pacientes</h1>
-        <a href="psicologo-novo-paciente.html" class="btn-primary">Novo paciente</a>
+        <div class="header-actions">
+          <a href="#" class="btn-outline">Importar</a>
+          <a href="psicologo-novo-paciente.html" class="btn-primary">Novo paciente</a>
+        </div>
       </header>
 
-      <div class="search-field">
-        <label class="field-label" for="buscar-paciente">Buscar paciente</label>
-        <input class="field-input" id="buscar-paciente" name="buscar" type="search">
+      <nav class="tabs-bar" aria-label="Seções de pacientes">
+        <a href="psicologo-pacientes.html" class="tab-item is-selected" aria-current="page">Em atendimento</a>
+        <a href="psicologo-pacientes-espera.html" class="tab-item">Fila de espera</a>
+        <a href="psicologo-pacientes-sem-sessao.html" class="tab-item">Sem sessão marcada</a>
+        <a href="psicologo-pacientes-encerrados.html" class="tab-item">Encerrados</a>
+      </nav>
+
+      <div class="filters-bar">
+        <div class="filter-field filter-field--search">
+          <label class="field-label" for="filtro-busca">Nome, telefone ou CPF</label>
+          <input class="field-input" id="filtro-busca" type="search">
+        </div>
+        <div class="filter-field filter-field--select">
+          <label class="field-label" for="filtro-etiqueta">Etiqueta</label>
+          <select class="field-select" id="filtro-etiqueta">
+                <option>Todas</option>
+                <option>Humor</option>
+                <option>TDAH</option>
+                <option>Ansiedade</option>
+              </select>
+        </div>
+        <div class="filter-field filter-field--select">
+          <label class="field-label" for="filtro-formato">Formato</label>
+          <select class="field-select" id="filtro-formato">
+                <option>Todos</option>
+                <option>Online</option>
+                <option>Presencial</option>
+              </select>
+        </div>
+        <div class="filter-field filter-field--select">
+          <label class="field-label" for="filtro-pagamento">Pagamento</label>
+          <select class="field-select" id="filtro-pagamento">
+                <option>Todos</option>
+                <option>Em aberto</option>
+                <option>Em atraso</option>
+              </select>
+        </div>
       </div>
 
-      <section class="patients-table" aria-label="Lista de pacientes">
+      <section class="patients-table" aria-label="Pacientes em atendimento">
         <div class="table-head">
-          <span>Nome</span>
-          <span>Próxima sessão</span>
+          <span>Paciente</span>
+          <span>Humor em 14 dias</span>
           <span>Último registro</span>
+          <span>Próxima sessão</span>
+          <span class="col-right">Faltas em 90 dias</span>
+          <span class="col-right">Em aberto</span>
           <span></span>
         </div>
 
-        <div class="skeleton-row" aria-hidden="true">
-          <div class="skeleton-bar" style="width: 148px;"></div>
-          <div class="skeleton-bar" style="width: 140px;"></div>
-          <div class="skeleton-bar" style="width: 64px;"></div>
-          <div></div>
-        </div>
-        <div class="skeleton-row" aria-hidden="true">
-          <div class="skeleton-bar" style="width: 124px;"></div>
-          <div class="skeleton-bar" style="width: 96px;"></div>
-          <div class="skeleton-bar" style="width: 48px;"></div>
-          <div></div>
-        </div>
-        <div class="skeleton-row" aria-hidden="true">
-          <div class="skeleton-bar" style="width: 112px;"></div>
-          <div class="skeleton-bar" style="width: 96px;"></div>
-          <div class="skeleton-bar" style="width: 64px;"></div>
-          <div></div>
-        </div>
-        <div class="skeleton-row" aria-hidden="true">
-          <div class="skeleton-bar" style="width: 118px;"></div>
-          <div class="skeleton-bar" style="width: 96px;"></div>
-          <div class="skeleton-bar" style="width: 76px;"></div>
-          <div></div>
-        </div>
-        <div class="skeleton-row" aria-hidden="true">
-          <div class="skeleton-bar" style="width: 108px;"></div>
-          <div class="skeleton-bar" style="width: 136px;"></div>
-          <div class="skeleton-bar" style="width: 48px;"></div>
-          <div></div>
-        </div>
-        <div class="skeleton-row" aria-hidden="true">
-          <div class="skeleton-bar" style="width: 132px;"></div>
-          <div class="skeleton-bar" style="width: 136px;"></div>
-          <div class="skeleton-bar" style="width: 48px;"></div>
-          <div></div>
-        </div>
-        <div class="skeleton-row" aria-hidden="true">
-          <div class="skeleton-bar" style="width: 116px;"></div>
-          <div class="skeleton-bar" style="width: 140px;"></div>
-          <div class="skeleton-bar" style="width: 64px;"></div>
-          <div></div>
-        </div>
-        <div class="skeleton-row" aria-hidden="true">
-          <div class="skeleton-bar" style="width: 138px;"></div>
-          <div class="skeleton-bar" style="width: 136px;"></div>
-          <div class="skeleton-bar" style="width: 132px;"></div>
-          <div></div>
-        </div>
+        <!-- 1. Rafael Moura -->
+        <div class="table-row" aria-hidden="true"><div class="patient-cell"><span class="skeleton-bar" style="width: 96px;"></span><span class="skeleton-bar" style="width: 132px;"></span></div><span class="skeleton-bar" style="width: 112px;"></span><span class="skeleton-bar" style="width: 56px;"></span><span class="skeleton-bar" style="width: 120px;"></span><span class="skeleton-bar" style="width: 16px;"></span><span class="skeleton-bar" style="width: 72px;"></span><span></span></div>
+        <div class="table-row" aria-hidden="true"><div class="patient-cell"><span class="skeleton-bar" style="width: 88px;"></span><span class="skeleton-bar" style="width: 124px;"></span></div><span class="skeleton-bar" style="width: 112px;"></span><span class="skeleton-bar" style="width: 56px;"></span><span class="skeleton-bar" style="width: 120px;"></span><span class="skeleton-bar" style="width: 16px;"></span><span class="skeleton-bar" style="width: 72px;"></span><span></span></div>
+        <div class="table-row" aria-hidden="true"><div class="patient-cell"><span class="skeleton-bar" style="width: 80px;"></span><span class="skeleton-bar" style="width: 116px;"></span></div><span class="skeleton-bar" style="width: 112px;"></span><span class="skeleton-bar" style="width: 56px;"></span><span class="skeleton-bar" style="width: 120px;"></span><span class="skeleton-bar" style="width: 16px;"></span><span class="skeleton-bar" style="width: 72px;"></span><span></span></div>
+        <div class="table-row" aria-hidden="true"><div class="patient-cell"><span class="skeleton-bar" style="width: 92px;"></span><span class="skeleton-bar" style="width: 128px;"></span></div><span class="skeleton-bar" style="width: 112px;"></span><span class="skeleton-bar" style="width: 56px;"></span><span class="skeleton-bar" style="width: 120px;"></span><span class="skeleton-bar" style="width: 16px;"></span><span class="skeleton-bar" style="width: 72px;"></span><span></span></div>
+        <div class="table-row" aria-hidden="true"><div class="patient-cell"><span class="skeleton-bar" style="width: 84px;"></span><span class="skeleton-bar" style="width: 120px;"></span></div><span class="skeleton-bar" style="width: 112px;"></span><span class="skeleton-bar" style="width: 56px;"></span><span class="skeleton-bar" style="width: 120px;"></span><span class="skeleton-bar" style="width: 16px;"></span><span class="skeleton-bar" style="width: 72px;"></span><span></span></div>
+        <div class="table-row" aria-hidden="true"><div class="patient-cell"><span class="skeleton-bar" style="width: 100px;"></span><span class="skeleton-bar" style="width: 136px;"></span></div><span class="skeleton-bar" style="width: 112px;"></span><span class="skeleton-bar" style="width: 56px;"></span><span class="skeleton-bar" style="width: 120px;"></span><span class="skeleton-bar" style="width: 16px;"></span><span class="skeleton-bar" style="width: 72px;"></span><span></span></div>
+        <div class="table-row" aria-hidden="true"><div class="patient-cell"><span class="skeleton-bar" style="width: 82px;"></span><span class="skeleton-bar" style="width: 118px;"></span></div><span class="skeleton-bar" style="width: 112px;"></span><span class="skeleton-bar" style="width: 56px;"></span><span class="skeleton-bar" style="width: 120px;"></span><span class="skeleton-bar" style="width: 16px;"></span><span class="skeleton-bar" style="width: 72px;"></span><span></span></div>
+        <div class="table-row" aria-hidden="true"><div class="patient-cell"><span class="skeleton-bar" style="width: 86px;"></span><span class="skeleton-bar" style="width: 122px;"></span></div><span class="skeleton-bar" style="width: 112px;"></span><span class="skeleton-bar" style="width: 56px;"></span><span class="skeleton-bar" style="width: 120px;"></span><span class="skeleton-bar" style="width: 16px;"></span><span class="skeleton-bar" style="width: 72px;"></span><span></span></div>
+        
       </section>
+
+      <div class="footer-link-wrap">
+        
+      </div>
     </main>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

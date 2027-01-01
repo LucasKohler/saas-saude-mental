@@ -1,0 +1,18 @@
+<!-- @dsCard group="Paciente" height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds ds-app">
+<div class="bloco-aberto" style="max-width:350px;margin:0 auto;padding:16px"><svg class="grafico" viewBox="0 0 322 196" role="group" aria-label="Humor dos últimos 7 dias">
+<rect class="coluna" x="268" y="4" width="54" height="188" rx="10"/><text x="0" y="24">acelerado</text><text x="0" y="92">bem</text><text x="0" y="160">para baixo</text><line class="base" x1="78" y1="88" x2="322" y2="88"/><g class="dias"></g><g class="hoje-g"></g></svg></div>
+<p class="apoio-2" style="text-align:center;margin-top:12px" role="status"></p>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const N='http://www.w3.org/2000/svg',el=(n,a,p)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e},D=$('.dias',raiz),H=$('.hoje-g',raiz),fala=$('[role=status]',raiz),h=[0,0];
+[['qua',0,0],['qui',1,0],['sex',2,0],['sáb',4,2],['dom',3,3],['seg',2,1]].forEach(([d,u,b],i)=>{const x=94+i*32,y=88-u*17,z=88+b*17;if(u||b)el('line',{class:'traco',x1:x,y1:y,x2:x,y2:z},D);el('rect',{class:'marca',x:x-3,y:y-3,width:6,height:6},D);if(z!==y)el('rect',{class:'marca',x:x-3,y:z-3,width:6,height:6},D);el('text',{x,y:186,'text-anchor':'middle'},D).textContent=d});
+el('text',{class:'hoje',x:295,y:186,'text-anchor':'middle'},H).textContent='hoje';
+const diz=()=>fala.textContent=[h[0]&&'acelerado '+h[0]+' de 4',h[1]&&'para baixo '+h[1]+' de 4'].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())||'Toque para cima, para baixo ou nos dois';
+[-1,1].forEach((s,i)=>{const pos=v=>88+s*Math.max(28,17*v),f=el('line',{class:'traco',x1:295,y1:88,x2:295,y2:88},H),b=el('g',{role:'button',tabindex:0},H),q=el('rect',{class:'puxador',x:271,y:pos(0)-24,width:48,height:48,rx:8},b),seta=el('path',{class:'seta',d:s<0?'M295 67V53M289 59l6-6 6 6':'M295 109v14M289 117l6 6 6-6'},b),n=el('text',{class:'nivel',x:295,y:pos(0)+6,'text-anchor':'middle'},b);
+ const nome=()=>b.setAttribute('aria-label',(i?'Para baixo hoje':'Acelerado hoje')+', '+h[i]+' de 4'),vai=()=>{const a=pos(h[i]);h[i]=(h[i]+1)%5;const c=pos(h[i]);q.setAttribute('y',c-24);n.setAttribute('y',c+6);n.textContent=h[i]||'';seta.style.display=h[i]?'none':'';f.setAttribute('y2',h[i]?c:88);an(b,[{transform:`translateY(${a-c}px)`},{transform:'none'}],{m:'toque'});nome();diz()};
+ b.onclick=vai;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vai()}};nome()});diz();
+})();
+</script>
+</div>

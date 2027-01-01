@@ -1,0 +1,14 @@
+<!-- @dsCard group="Movimento" height=400 width=880 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="palco pagina-mini"><div class="pag"><h2>Agenda</h2><button class="botao cheio" data-ir>Marcar sessão</button><div class="linhas"><span class="linha"><span>Marina Lopes</span><span>14:00</span></span><span class="linha"><span>Lívia Duarte</span><span>17:00</span></span><span class="linha"><span>Bruno Teles</span><span>18:00</span></span></div></div>
+<div class="veu-mini" hidden></div><div class="folha-painel" hidden><header><h2>Marcar sessão</h2><button class="ligacao" data-f style="text-decoration:none">Fechar</button></header><div class="campo"><label for="mp-p">Paciente</label><input id="mp-p" value="Bruno Teles"></div><button class="botao cheio">Marcar sessão</button></div></div><p class="repetir"><button class="ligacao" data-r>Repetir</button></p>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const S=window.SaudeMental,p=$('.palco',raiz),b=$('[data-ir]',raiz),f=$('.folha-painel',raiz),v=$('.veu-mini',raiz),ido={opacity:0,transform:'translateX(24px)'},aqui={opacity:1,transform:'none'};
+const abre=async()=>{f.hidden=v.hidden=false;an(v,[{opacity:0},{opacity:1}],{duration:240});await S.fim(an(f,[ido,aqui],{m:'troca'}))};
+const fecha=async()=>{if(f.hidden)return;an(v,[{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});const a=an(f,[aqui,ido],{duration:180,easing:'ease-out',fill:'forwards'});await S.fim(a);f.hidden=v.hidden=true;[f,v].forEach(e=>e.getAnimations().forEach(x=>x.cancel()))};
+b.onclick=abre;$('[data-f]',raiz).onclick=fecha;v.onclick=fecha;toca(p,$('[data-r]',raiz),async()=>{await fecha();await abre();await espera(1300);await fecha()});
+})();
+</script>
+</div>

@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cobrar 2 pessoas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .filters-line {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bg-field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .bg-field-input {
+      width: 240px;
+      height: 44px;
+      padding: 0 14px;
+      background-color: var(--bg-open);
+      border: 1px solid var(--controle);
+      border-radius: 10px;
+    }
+
+    .bg-field-select {
+      width: 210px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .filter-choices {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .choice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      font-size: 15px;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .choice-btn.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+      padding: 0 15px;
+    }
+
+    .charges-table {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: 24px 148px 188px 164px 72px 104px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .th-right { text-align: right; }
+
+    .group-title-row {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-top: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 24px 148px 188px 164px 72px 104px 1fr;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .row-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--action);
+    }
+
+    .cell-primary { color: var(--text-primary); }
+    .cell-secondary { color: var(--text-secondary); }
+    .cell-pending { color: var(--pending); font-size: 14px; line-height: 20px; }
+    .cell-amount { color: var(--text-primary); text-align: right; font-variant-numeric: normal; }
+    .cell-action { text-align: right; }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .bulk-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--quiet-fill);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin: 12px 0 8px 0;
+    }
+
+    .bulk-text {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+
+    .show-more-wrap {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .packages-section {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .packages-head, .packages-row {
+      display: grid;
+      grid-template-columns: 240px 200px 160px 200px 1fr;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .packages-head {
+      padding: 0 0 10px 0;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .packages-row {
+      min-height: 52px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .cell-tabular { font-variant-numeric: normal; }
+
+    /* Dimmed overlay & 480px side panel */
+    .panel-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(23, 33, 29, 0.36);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .side-panel {
+      width: 480px;
+      min-height: 884px;
+      height: 100%;
+      background-color: var(--bg-open);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-close {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .panel-close:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .panel-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .panel-rows {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .recipient-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .recipient-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recipient-name {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .recipient-detail {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .recipient-amount {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+      flex-shrink: 0;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .textarea-input {
+      width: 100%;
+      min-height: 112px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      resize: vertical;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .choice-option.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .panel-footer {
+      padding-top: 24px;
+    }
+
+    .btn-panel-primary {
+      width: 100%;
+    }
+  
+    @scope (.app-shell) {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, identical to psicologo-recebimentos.html */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Filters line */
+    .filters-line {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .field-input {
+      width: 240px;
+      height: 44px;
+      padding: 0 14px;
+      background-color: var(--bg-open);
+      border: 1px solid var(--controle);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .field-input:focus {
+      border: 2px solid var(--action);
+      padding: 0 13px;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 210px;
+    }
+
+    .field-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-secondary);
+    }
+
+    .filter-choices {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .choice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .choice-btn.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+      padding: 0 15px;
+    }
+
+    /* Data table */
+    .charges-table {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: 28px 150px 204px 188px 72px 108px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .th-right {
+      text-align: right;
+    }
+
+    .group-title-row {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-top: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 28px 150px 204px 188px 72px 108px 1fr;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .row-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--action);
+      cursor: pointer;
+    }
+
+    .cell-primary {
+      color: var(--text-primary);
+    }
+
+    .cell-secondary {
+      color: var(--text-secondary);
+    }
+
+    .cell-pending {
+      color: var(--pending);
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .cell-amount {
+      color: var(--text-primary);
+      text-align: right;
+      font-variant-numeric: normal;
+    }
+
+    .cell-action {
+      text-align: right;
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .bulk-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--quiet-fill);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin: 12px 0 8px 0;
+    }
+
+    .bulk-text {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+
+    .show-more-wrap {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Second section: Pacotes e mensalidades */
+    .packages-section {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .packages-head {
+      display: grid;
+      grid-template-columns: 240px 200px 160px 200px 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 0 0 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .packages-row {
+      display: grid;
+      grid-template-columns: 240px 200px 160px 200px 1fr;
+      align-items: center;
+      gap: 16px;
+      min-height: 52px;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .cell-tabular {
+      font-variant-numeric: normal;
+    }
+  
+    .table-row > span { white-space: nowrap; }
+  }
+    .screen-wrap { height: 884px; overflow: hidden; }
+    .side-panel { height: 884px; min-height: 0; }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    @scope (.app-shell) {
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="screen-wrap">
+    <div class="app-shell" aria-hidden="true" inert>
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-financeiro.html" class="nav-link is-current" aria-current="page">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Financeiro</h1>
+        <a href="painel-nova-cobranca.html" class="btn-primary">Nova cobrança</a>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do financeiro">
+        <a href="psicologo-financeiro.html" class="tab-item">Visão geral</a>
+        <a href="psicologo-recebimentos.html" class="tab-item is-selected" aria-current="page">Cobranças</a>
+        <a href="psicologo-despesas.html" class="tab-item">Despesas</a>
+        <a href="#" class="tab-item">Extrato</a>
+        <a href="psicologo-receita-saude.html" class="tab-item">Recibos e notas</a>
+        <a href="#" class="tab-item">Relatórios</a>
+      </nav>
+
+      <div class="filters-line">
+        <div class="filter-field">
+          <label for="filtro-paciente" class="field-label">Paciente</label>
+          <input id="filtro-paciente" type="text" class="field-input">
+        </div>
+
+        <div class="filter-field">
+          <label for="filtro-mes" class="field-label">Mês</label>
+          <div class="select-wrap">
+            <select id="filtro-mes" class="field-select">
+              <option selected>Setembro de 2026</option>
+            </select>
+            <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6L8 10L12 6"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="filter-choices" role="group" aria-label="Situação">
+          <button type="button" class="choice-btn is-selected" aria-pressed="true">Todas</button>
+          <button type="button" class="choice-btn" aria-pressed="false">Em atraso</button>
+          <button type="button" class="choice-btn" aria-pressed="false">A receber</button>
+          <button type="button" class="choice-btn" aria-pressed="false">Recebidas</button>
+        </div>
+      </div>
+
+      <section class="charges-table" aria-label="Cobranças">
+        <div class="table-head">
+          <span></span>
+          <span>Paciente</span>
+          <span>Referente a</span>
+          <span>Vencimento</span>
+          <span>Forma</span>
+          <span class="th-right">Valor</span>
+          <span></span>
+        </div>
+
+        <div class="group-title-row">Em atraso</div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" checked aria-label="Selecionar Lívia Duarte">
+          <span class="cell-primary">Lívia Duarte</span>
+          <span class="cell-secondary">Sessão de 8 de setembro</span>
+          <span class="cell-pending">Há 7 dias</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 180,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" checked aria-label="Selecionar Davi Coelho">
+          <span class="cell-primary">Davi Coelho</span>
+          <span class="cell-secondary">Sessão de 10 de setembro</span>
+          <span class="cell-pending">Há 5 dias</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 160,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="bulk-bar">
+          <span class="bulk-text">2 selecionadas, R$ 340,00</span>
+          <button type="button" class="btn-outline">Cobrar pelo WhatsApp</button>
+        </div>
+
+        <div class="group-title-row">A receber</div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" aria-label="Selecionar Marina Lopes">
+          <span class="cell-primary">Marina Lopes</span>
+          <span class="cell-secondary">Sessão de hoje</span>
+          <span class="cell-secondary">Hoje</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 180,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" aria-label="Selecionar Otávio Reis">
+          <span class="cell-primary">Otávio Reis</span>
+          <span class="cell-secondary">Sessão de hoje</span>
+          <span class="cell-secondary">Hoje</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 160,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" aria-label="Selecionar Tiago Senna">
+          <span class="cell-primary">Tiago Senna</span>
+          <span class="cell-secondary">Sessão de 16 de setembro</span>
+          <span class="cell-secondary">Amanhã</span>
+          <span class="cell-secondary">Cartão</span>
+          <span class="cell-amount">R$ 180,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <input type="checkbox" class="row-checkbox" aria-label="Selecionar Joana Prates">
+          <span class="cell-primary">Joana Prates</span>
+          <span class="cell-secondary">Mensalidade de setembro</span>
+          <span class="cell-secondary">20 de setembro</span>
+          <span class="cell-secondary">Boleto</span>
+          <span class="cell-amount">R$ 720,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Registrar pagamento</a>
+          </div>
+        </div>
+
+        <div class="show-more-wrap">
+          <a href="#" class="text-action">Mostrar mais</a>
+        </div>
+
+        <div class="group-title-row">Recebidas</div>
+
+        <div class="table-row">
+          <span></span>
+          <span class="cell-primary">Rafael Moura</span>
+          <span class="cell-secondary">Sessão de 14 de setembro</span>
+          <span class="cell-secondary">Paga em 14 de setembro</span>
+          <span class="cell-secondary">Pix</span>
+          <span class="cell-amount">R$ 180,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Ver recibo</a>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <span></span>
+          <span class="cell-primary">Caio Ramos</span>
+          <span class="cell-secondary">Pacote de 4 sessões</span>
+          <span class="cell-secondary">Paga em 1 de setembro</span>
+          <span class="cell-secondary">Cartão</span>
+          <span class="cell-amount">R$ 640,00</span>
+          <div class="cell-action">
+            <a href="#" class="text-action">Ver recibo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="packages-section" aria-labelledby="sec-pacotes">
+        <h2 id="sec-pacotes" class="section-title">Pacotes e mensalidades</h2>
+        <div class="packages-head">
+          <span>Paciente</span>
+          <span>Combinado</span>
+          <span>Sessões usadas</span>
+          <span>Próxima cobrança</span>
+          <span></span>
+        </div>
+
+        <div class="packages-row">
+          <span class="cell-primary">Beatriz Nunes</span>
+          <span class="cell-secondary">Pacote de 4</span>
+          <span class="cell-secondary cell-tabular">2 de 4</span>
+          <span class="cell-secondary cell-tabular">29 de setembro</span>
+          <div class="cell-action"></div>
+        </div>
+
+        <div class="packages-row">
+          <span class="cell-primary">Caio Ramos</span>
+          <span class="cell-secondary">Pacote de 4</span>
+          <span class="cell-secondary cell-tabular">4 de 4</span>
+          <span class="cell-secondary">Hoje</span>
+          <div class="cell-action">
+            <a href="painel-nova-cobranca.html" class="text-action">Renovar</a>
+          </div>
+        </div>
+
+        <div class="packages-row">
+          <span class="cell-primary">Joana Prates</span>
+          <span class="cell-secondary">Mensalidade</span>
+          <span class="cell-secondary cell-tabular">2 de 4</span>
+          <span class="cell-secondary cell-tabular">20 de setembro</span>
+          <div class="cell-action"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+    <div class="panel-backdrop">
+      <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="panel-top">
+          <header class="panel-header">
+            <h2 id="panel-title" class="panel-title">Cobrar 2 pessoas</h2>
+            <a href="psicologo-recebimentos.html" class="panel-close">Fechar</a>
+          </header>
+
+          <form class="panel-form">
+            <div class="panel-rows">
+              <div class="recipient-row">
+                <div class="recipient-info">
+                  <span class="recipient-name">Lívia Duarte</span>
+                  <span class="recipient-detail">Sessão de 8 de setembro</span>
+                </div>
+                <span class="recipient-amount">R$ 180,00</span>
+              </div>
+
+              <div class="recipient-row">
+                <div class="recipient-info">
+                  <span class="recipient-name">Davi Coelho</span>
+                  <span class="recipient-detail">Sessão de 10 de setembro</span>
+                </div>
+                <span class="recipient-amount">R$ 160,00</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="mensagem-input" class="field-label">Mensagem</label>
+              <textarea id="mensagem-input" class="textarea-input">Oi, [nome]. A sessão de [data], de [valor], ainda está em aberto. Você pode pagar por aqui: [link]</textarea>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Quando</span>
+              <div class="choice-row" role="radiogroup" aria-label="Quando">
+                <button type="button" class="choice-option is-selected" aria-checked="true">Agora</button>
+                <button type="button" class="choice-option" aria-checked="false">Amanhã às 09:00</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="btn-primary btn-panel-primary">Enviar para 2 pessoas</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

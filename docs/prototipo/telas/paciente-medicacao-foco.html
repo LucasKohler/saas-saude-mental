@@ -6,7 +6,7 @@
   <title>Remédio e foco</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,14 +15,14 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
+      --quiet-fill: #E4EFEA;
     }
 
     html, body {
@@ -30,7 +30,7 @@
       min-height: 884px;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -93,7 +93,7 @@
       line-height: 24px;
       font-weight: 600;
       color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
       margin-bottom: 12px;
     }
 
@@ -108,7 +108,7 @@
       height: 48px;
       padding: 0 14px;
       border-radius: 10px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--controle);
       background-color: var(--bg-open);
       color: var(--text-primary);
       font-family: inherit;
@@ -250,7 +250,20 @@
       text-decoration: none;
       cursor: pointer;
     }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    :root { --bg-page: #F4F6F5; }
+    .page-title { font-weight: 700; letter-spacing: -0.02em; }
+    .open-card, .open-surface, .chart-surface, .mood-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .nav-item.is-current { background-color: var(--verde-claro); border-radius: 10px; color: var(--verde); }
+    .choice-btn, .square-choice, .choice-option { background-color: #FFFFFF; }
+    .choice-btn.is-selected, .square-choice.is-selected, .choice-option.is-selected { background-color: var(--paciente-claro); border: 2px solid var(--paciente); }
+    .text-area, .block-text, .topic-row .row-text { font-family: 'Literata', Georgia, serif; font-size: 18px; line-height: 27px; }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="mobile-shell">
@@ -286,28 +299,28 @@
           15h -> x = 2 + 7 * 25.5 = 180.5 (~181)
         -->
         <svg class="day-line-svg" viewBox="0 0 310 114" role="img" aria-label="Horário do efeito entre 08h e 20h">
-          <g font-family="Hanken Grotesk, sans-serif">
+          <g font-family="Schibsted Grotesk, sans-serif">
             <!-- Base track -->
-            <line x1="2" y1="52" x2="308" y2="52" stroke="#CBD5DF" stroke-width="2" stroke-linecap="round" />
+            <line x1="2" y1="52" x2="308" y2="52" stroke="#DBE2DE" stroke-width="2" stroke-linecap="round" />
             <!-- Active span between handles -->
-            <line x1="28" y1="52" x2="181" y2="52" stroke="#2D4F7C" stroke-width="2" />
+            <line x1="28" y1="52" x2="181" y2="52" stroke="#2B5C94" stroke-width="2" />
 
             <!-- Endpoint ticks and labels under the two ends -->
-            <line x1="2" y1="46" x2="2" y2="58" stroke="#CBD5DF" stroke-width="1.5" />
-            <text x="2" y="76" font-size="14" font-weight="400" fill="#556277" text-anchor="start">08h</text>
+            <line x1="2" y1="46" x2="2" y2="58" stroke="#DBE2DE" stroke-width="1.5" />
+            <text x="2" y="76" font-size="14" font-weight="400" fill="#55625C" text-anchor="start">08h</text>
 
-            <line x1="308" y1="46" x2="308" y2="58" stroke="#CBD5DF" stroke-width="1.5" />
-            <text x="308" y="76" font-size="14" font-weight="400" fill="#556277" text-anchor="end">20h</text>
+            <line x1="308" y1="46" x2="308" y2="58" stroke="#DBE2DE" stroke-width="1.5" />
+            <text x="308" y="76" font-size="14" font-weight="400" fill="#55625C" text-anchor="end">20h</text>
 
             <!-- Handle 1: fez efeito 09h -->
-            <text x="16" y="22" font-size="14" font-weight="400" fill="#1A2433" text-anchor="start">fez efeito 09h</text>
-            <rect x="16" y="40" width="24" height="24" rx="4" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
-            <line x1="28" y1="47" x2="28" y2="57" stroke="#2D4F7C" stroke-width="1.5" stroke-linecap="round" />
+            <text x="16" y="22" font-size="14" font-weight="400" fill="#17211D" text-anchor="start">fez efeito 09h</text>
+            <rect x="16" y="40" width="24" height="24" rx="4" fill="#FFFFFF" stroke="#2B5C94" stroke-width="1.5" />
+            <line x1="28" y1="47" x2="28" y2="57" stroke="#2B5C94" stroke-width="1.5" stroke-linecap="round" />
 
             <!-- Handle 2: passou 15h -->
-            <rect x="169" y="40" width="24" height="24" rx="4" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
-            <line x1="181" y1="47" x2="181" y2="57" stroke="#2D4F7C" stroke-width="1.5" stroke-linecap="round" />
-            <text x="181" y="102" font-size="14" font-weight="400" fill="#1A2433" text-anchor="middle">passou 15h</text>
+            <rect x="169" y="40" width="24" height="24" rx="4" fill="#FFFFFF" stroke="#2B5C94" stroke-width="1.5" />
+            <line x1="181" y1="47" x2="181" y2="57" stroke="#2B5C94" stroke-width="1.5" stroke-linecap="round" />
+            <text x="181" y="102" font-size="14" font-weight="400" fill="#17211D" text-anchor="middle">passou 15h</text>
           </g>
         </svg>
       </section>
@@ -366,6 +379,7 @@
       });
     });
   </script>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

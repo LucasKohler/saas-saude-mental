@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financeiro — Relatórios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .reports-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .reports-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .report-link {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .report-link.is-selected {
+      background-color: var(--quiet-fill);
+      color: var(--text-primary);
+    }
+
+    .report-content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .report-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .report-title {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .report-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .choices-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .choice-btn.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 0 8px 10px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .data-table th:first-child {
+      padding-left: 0;
+    }
+
+    .data-table th.col-num,
+    .data-table td.col-num {
+      text-align: right;
+      font-variant-numeric: normal;
+    }
+
+    .data-table th.col-day,
+    .data-table td.col-day {
+      text-align: center;
+      font-variant-numeric: normal;
+      width: 76px;
+    }
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+      padding-right: 0;
+    }
+
+    .data-table td {
+      height: 52px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      padding: 0 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .data-table td:first-child {
+      padding-left: 0;
+    }
+
+    .list-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .free-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .row-name {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .row-detail {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="clinica-agenda.html" class="nav-link">Agenda</a>
+        <a href="clinica-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="clinica-salas.html" class="nav-link">Salas</a>
+        <a href="clinica-equipe.html" class="nav-link">Equipe</a>
+        <a href="clinica-financeiro.html" class="nav-link is-current" aria-current="page">Financeiro</a>
+        <a href="clinica-dados.html" class="nav-link">Dados da clínica</a>
+      </div>
+      <div class="nav-user">Sônia Aroeira</div>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Financeiro</h1>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do financeiro">
+        <a href="clinica-financeiro.html" class="tab-item">Visão geral</a>
+        <a href="clinica-repasses.html" class="tab-item">Repasses</a>
+        <a href="clinica-relatorios.html" class="tab-item is-selected" aria-current="page">Relatórios</a>
+      </nav>
+
+      <div class="reports-layout">
+        <nav class="reports-nav" aria-label="Relatórios">
+          <a href="clinica-relatorios.html" class="report-link is-selected" aria-current="page">Salas ocupadas</a>
+          <a href="#" class="report-link">Sessões por profissional</a>
+          <a href="#" class="report-link">Faltas e cancelamentos</a>
+          <a href="#" class="report-link">Recebido por profissional</a>
+          <a href="#" class="report-link">Entradas e saídas de pacientes</a>
+          <a href="#" class="report-link">Receitas e despesas do ano</a>
+        </nav>
+
+        <div class="report-content">
+          <div class="report-header">
+            <h2 class="report-title">Salas ocupadas</h2>
+            <div class="report-controls">
+              <div class="choices-group" role="group" aria-label="Período">
+                <button type="button" class="choice-btn is-selected" aria-pressed="true">Semana</button>
+                <button type="button" class="choice-btn" aria-pressed="false">Mês</button>
+              </div>
+              <button type="button" class="btn-primary">Baixar planilha</button>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sala</th>
+                <th class="col-day">Seg</th>
+                <th class="col-day">Ter</th>
+                <th class="col-day">Qua</th>
+                <th class="col-day">Qui</th>
+                <th class="col-day">Sex</th>
+                <th class="col-num">Horas livres</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sala 1</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.22);">8 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.16);">6 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.19);">7 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.22);">8 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.11);">4 h</td>
+                <td class="col-num">17 h</td>
+              </tr>
+              <tr>
+                <td>Sala 2</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.14);">5 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.08);">3 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.16);">6 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.11);">4 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.08);">3 h</td>
+                <td class="col-num">29 h</td>
+              </tr>
+              <tr>
+                <td>Sala infantil</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.06);">2 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.03);">1 h</td>
+                <td class="col-day">0 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.08);">3 h</td>
+                <td class="col-day" style="background-color: rgba(29, 102, 80, 0.06);">2 h</td>
+                <td class="col-num">42 h</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <section class="list-section" aria-labelledby="sec-sobram">
+            <h3 id="sec-sobram" class="section-title">Horários que mais sobram</h3>
+            <div class="rows-list">
+              <div class="free-row">
+                <span class="row-name">Sala infantil, manhãs</span>
+                <span class="row-detail">20 horas por semana</span>
+              </div>
+              <div class="free-row">
+                <span class="row-name">Sala 2, sexta à tarde</span>
+                <span class="row-detail">5 horas por semana</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

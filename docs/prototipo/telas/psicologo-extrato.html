@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financeiro — Extrato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, identical to psicologo-recebimentos.html */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background-color: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Filters */
+    .filters-row {
+      display: grid;
+      grid-template-columns: 220px 210px 180px 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .select-input,
+    .text-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .select-input {
+      padding: 0 38px 0 14px;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .text-input {
+      padding: 0 14px;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-secondary);
+    }
+
+    /* Figures line */
+    .figures-line {
+      display: flex;
+      align-items: baseline;
+      gap: 48px;
+      margin-bottom: 28px;
+    }
+
+    .figure-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .figure-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .figure-value {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+
+    /* Data table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 0 16px 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .data-table th.col-right,
+    .data-table td.col-right {
+      text-align: right;
+      padding-right: 0;
+      font-variant-numeric: normal;
+    }
+
+    .data-table td {
+      height: 52px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      padding: 0 16px 0 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .data-table td.col-date {
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+      width: 160px;
+    }
+
+    .data-table td.col-category {
+      color: var(--text-secondary);
+      width: 160px;
+    }
+
+    .data-table td.col-method {
+      color: var(--text-secondary);
+      width: 140px;
+    }
+
+    .data-table td.col-right {
+      width: 160px;
+    }
+
+    .footer-link-wrap {
+      margin-top: 24px;
+    }
+
+    .footer-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link is-current" aria-current="page">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Financeiro</h1>
+        <div class="header-actions">
+          <button type="button" class="btn-outline">Baixar PDF</button>
+          <button type="button" class="btn-primary">Baixar planilha</button>
+        </div>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do financeiro">
+        <a href="#" class="tab-item">Visão geral</a>
+        <a href="#" class="tab-item">Cobranças</a>
+        <a href="#" class="tab-item">Despesas</a>
+        <a href="psicologo-extrato.html" class="tab-item is-selected" aria-current="page">Extrato</a>
+        <a href="psicologo-receita-saude.html" class="tab-item">Recibos e notas</a>
+        <a href="psicologo-relatorios.html" class="tab-item">Relatórios</a>
+      </nav>
+
+      <div class="filters-row">
+        <div class="filter-field">
+          <label for="filtro-periodo" class="field-label">Período</label>
+          <div class="select-wrap">
+            <select id="filtro-periodo" class="select-input">
+              <option value="2026-09" selected>Setembro de 2026</option>
+            </select>
+            <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="filter-field">
+          <label for="filtro-tipo" class="field-label">Tipo</label>
+          <div class="select-wrap">
+            <select id="filtro-tipo" class="select-input">
+                <option>Entradas e saídas</option>
+                <option>Entradas</option>
+                <option>Saídas</option>
+              </select>
+            <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="filter-field">
+          <label for="filtro-categoria" class="field-label">Categoria</label>
+          <div class="select-wrap">
+            <select id="filtro-categoria" class="select-input">
+                <option>Todas</option>
+                <option>Sessões</option>
+                <option>Contador</option>
+                <option>Formação</option>
+                <option>Contas</option>
+              </select>
+            <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="filter-field">
+          <label for="filtro-paciente" class="field-label">Paciente</label>
+          <input id="filtro-paciente" type="text" class="text-input">
+        </div>
+      </div>
+
+      <div class="figures-line">
+        <div class="figure-item">
+          <span class="figure-label">Entradas</span>
+          <span class="figure-value">R$ 4.280,00</span>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">Saídas</span>
+          <span class="figure-value">R$ 742,00</span>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">Saldo</span>
+          <span class="figure-value">R$ 3.538,00</span>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Lançamento</th>
+            <th>Categoria</th>
+            <th>Forma</th>
+            <th class="col-right">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-date">14 de setembro</td>
+            <td>Rafael Moura, sessão</td>
+            <td class="col-category">Sessões</td>
+            <td class="col-method">Pix</td>
+            <td class="col-right">R$ 180,00</td>
+          </tr>
+          <tr>
+            <td class="col-date">11 de setembro</td>
+            <td>Bruno Teles, sessão</td>
+            <td class="col-category">Sessões</td>
+            <td class="col-method">Pix</td>
+            <td class="col-right">R$ 160,00</td>
+          </tr>
+          <tr>
+            <td class="col-date">10 de setembro</td>
+            <td>Contador</td>
+            <td class="col-category">Contador</td>
+            <td class="col-method">Pix</td>
+            <td class="col-right">− R$ 180,00</td>
+          </tr>
+          <tr>
+            <td class="col-date">9 de setembro</td>
+            <td>Tiago Senna, sessão</td>
+            <td class="col-category">Sessões</td>
+            <td class="col-method">Cartão</td>
+            <td class="col-right">R$ 180,00</td>
+          </tr>
+          <tr>
+            <td class="col-date">8 de setembro</td>
+            <td>Marina Lopes, sessão</td>
+            <td class="col-category">Sessões</td>
+            <td class="col-method">Pix</td>
+            <td class="col-right">R$ 180,00</td>
+          </tr>
+          <tr>
+            <td class="col-date">5 de setembro</td>
+            <td>Supervisão</td>
+            <td class="col-category">Formação</td>
+            <td class="col-method">Pix</td>
+            <td class="col-right">− R$ 400,00</td>
+          </tr>
+          <tr>
+            <td class="col-date">3 de setembro</td>
+            <td>Internet</td>
+            <td class="col-category">Contas</td>
+            <td class="col-method">Débito</td>
+            <td class="col-right">− R$ 92,10</td>
+          </tr>
+          <tr>
+            <td class="col-date">1 de setembro</td>
+            <td>Caio Ramos, pacote de 4</td>
+            <td class="col-category">Sessões</td>
+            <td class="col-method">Cartão</td>
+            <td class="col-right">R$ 640,00</td>
+          </tr>
+          <tr>
+            <td class="col-date">1 de setembro</td>
+            <td>Beatriz Nunes, pacote de 4</td>
+            <td class="col-category">Sessões</td>
+            <td class="col-method">Pix</td>
+            <td class="col-right">R$ 640,00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="footer-link-wrap">
+        <a href="#" class="footer-link">Mostrar mais</a>
+      </div>
+    </main>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de privacidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --sleep: #2B5C94;
+      --risk-fg: #B3261E;
+      --risk-bg: #FBECEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-shell {
+      width: 1080px;
+      min-height: 884px;
+      margin: 0 auto;
+      padding: 32px 0 48px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 56px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .site-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .page-title {
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .updated-line {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+      margin-bottom: 16px;
+    }
+
+    /* Two-column legal layout: 240px nav + 720px content */
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 240px 720px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .section-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-nav-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .section-nav-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .legal-content {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .legal-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-body {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .footer-link {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .site-shell { padding-top: 0; }
+    .site-header { width: 1280px; height: 72px; margin: 0 0 48px -100px; padding: 0 48px; border-bottom: 1px solid var(--line); }
+    .site-header .header-nav { align-items: center; }
+    .site-header .header-link.is-current { font-weight: 500; color: var(--verde); }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <nav class="header-nav" aria-label="Navegação principal">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#1D6650"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="site-inicio.html" class="header-link">Início</a>
+        <a href="site-precos.html" class="header-link">Preços</a>
+        <a href="site-seguranca.html" class="header-link">Segurança</a>
+      </nav>
+      <div class="header-actions">
+        <a href="psicologo-entrar.html" class="header-link">Entrar</a>
+        <a href="psicologo-criar-conta.html" class="btn-outline">Criar conta</a>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <h1 class="page-title">Política de privacidade</h1>
+
+      <nav class="tabs-bar" aria-label="Documentos legais">
+        <a href="site-termos.html" class="tab-item">Termos de uso</a>
+        <a href="site-privacidade.html" class="tab-item is-selected" aria-current="page">Política de privacidade</a>
+      </nav>
+
+      <p class="updated-line">Rascunho, falta a revisão de um advogado.</p>
+
+      <div class="legal-layout">
+        <nav class="section-nav" aria-label="Seções de política de privacidade">
+          <a href="#o-que-guardamos" class="section-nav-link">O que guardamos</a>
+          <a href="#para-que-usamos" class="section-nav-link">Para que usamos</a>
+          <a href="#quem-recebe" class="section-nav-link">Quem recebe</a>
+          <a href="#por-quanto-tempo" class="section-nav-link">Por quanto tempo</a>
+          <a href="#seus-direitos" class="section-nav-link">Seus direitos</a>
+          <a href="#seguranca" class="section-nav-link">Segurança</a>
+          <a href="#fale-com-a-gente" class="section-nav-link">Fale com a gente</a>
+        </nav>
+
+        <div class="legal-content">
+          <section id="o-que-guardamos" class="legal-section">
+            <h2 class="section-title">O que guardamos</h2>
+            <p class="section-body">Do profissional: nome, contato, registro no conselho e dados de cobrança. Do paciente: cadastro, registros do diário, respostas de escalas, documentos e o prontuário escrito pelo profissional.</p>
+          </section>
+
+          <section id="para-que-usamos" class="legal-section">
+            <h2 class="section-title">Para que usamos</h2>
+            <p class="section-body">Para o atendimento, a agenda e a cobrança. A transcrição com IA e o envio de dados a outro profissional só acontecem com o consentimento do paciente. Não vendemos dados nem mostramos anúncios.</p>
+          </section>
+
+          <section id="quem-recebe" class="legal-section">
+            <h2 class="section-title">Quem recebe</h2>
+            <p class="section-body">Fornecedores que fazem o sistema funcionar: hospedagem em São Paulo, transcrição nos Estados Unidos, pagamentos, mensagens de WhatsApp e videochamada. Cada um recebe só o necessário.</p>
+          </section>
+
+          <section id="por-quanto-tempo" class="legal-section">
+            <h2 class="section-title">Por quanto tempo</h2>
+            <p class="section-body">O prontuário fica guardado por 20 anos, e as anotações privadas e os documentos emitidos, por 5 anos. O áudio da sessão é apagado quando a evolução é assinada.</p>
+          </section>
+
+          <section id="seus-direitos" class="legal-section">
+            <h2 class="section-title">Seus direitos</h2>
+            <p class="section-body">Você pode ver, corrigir e baixar seus dados, saber quem acessou e retirar um consentimento quando quiser. O que a lei manda guardar não pode ser apagado antes do prazo.</p>
+          </section>
+
+          <section id="seguranca" class="legal-section">
+            <h2 class="section-title">Segurança</h2>
+            <p class="section-body">Os dados são criptografados, e cada acesso fica registrado. Se houver um incidente que traga risco a você, avisamos você e a autoridade de proteção de dados.</p>
+          </section>
+
+          <section id="fale-com-a-gente" class="legal-section">
+            <h2 class="section-title">Fale com a gente</h2>
+            <p class="section-body">O encarregado pelos dados responde em privacidade@exemplo.com.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a href="site-termos.html" class="footer-link">Termos</a>
+      <a href="site-privacidade.html" class="footer-link">Privacidade</a>
+      <a href="#" class="footer-link">Contato</a>
+    </footer>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

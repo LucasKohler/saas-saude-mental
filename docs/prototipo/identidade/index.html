@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identidade visual: três direções</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#eef0ee;--papel:#fff;--tinta:#1b1f1c;--texto2:#555c57;--linha:#cfd4d0;--foco:#1b1f1c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--fundo:#151816;--papel:#1f2321;--tinta:#eef1ee;--texto2:#a9b1ab;--linha:#3a403c;--foco:#eef1ee}}
+:root[data-theme=dark]{--fundo:#151816;--papel:#1f2321;--tinta:#eef1ee;--texto2:#a9b1ab;--linha:#3a403c;--foco:#eef1ee}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/27px "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:40px 24px 72px}
+h1{font-size:34px;line-height:40px;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:30px;margin:0 0 8px}
+p{margin:0;max-width:68ch;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.dir{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 24px}
+.dir button{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;text-align:left;padding:12px;background:var(--papel);border:2px solid transparent;border-radius:12px}
+.dir button[aria-checked=true]{border-color:var(--tinta)}
+.sim{width:96px;height:96px;border-radius:8px;display:grid;place-items:center}.sim svg{width:60px;display:block}
+.dir b{display:block;font-size:19px;line-height:26px}.dir span span{display:block;font-size:15px;line-height:22px;color:var(--texto2)}
+.telas{display:flex;flex-wrap:wrap;gap:4px 24px;border-bottom:1px solid var(--linha);margin-bottom:20px}
+.telas button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;color:var(--texto2)}
+.telas button[aria-selected=true]{color:var(--tinta);border-color:var(--tinta)}
+.palco{display:grid;gap:16px}.palco.tres{grid-template-columns:repeat(3,1fr)}
+.quadro{position:relative;overflow:hidden;border-radius:10px;background:#fff}
+.quadro iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}
+.palco.cel:not(.tres){justify-content:center;grid-template-columns:minmax(0,390px)}
+figure{margin:0}figcaption{font-size:15px;color:var(--texto2);margin-bottom:6px}
+.notas{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:32px 0 56px}
+.notas h3{font-size:17px;line-height:24px;margin:0 0 4px}.notas p{font-size:16px;line-height:25px;color:var(--texto2)}
+.merc{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:20px}
+.amostras{display:flex;height:56px;border-radius:8px;overflow:hidden;margin-bottom:10px}.amostras i{flex:1}
+.merc b{display:block}.merc span{font-size:15px;line-height:22px;color:var(--texto2)}
+@media(max-width:860px){main{padding:24px 16px 48px}h1{font-size:28px;line-height:34px}.dir,.notas,.palco.tres{grid-template-columns:1fr}.dir{gap:8px}.dir button{grid-template-columns:64px 1fr}.sim{width:64px;height:64px}.sim svg{width:42px}.notas{gap:20px}.merc{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Três identidades para o mesmo produto</h1>
+<p>Menu, agenda e textos são os mesmos nas três. Mudam a cor, a letra, a forma e o símbolo.</p>
+<div class="dir" role="radiogroup" aria-label="Direção">
+<button role="radio" aria-checked="true" data-d="v"><span class="sim" style="background:#123B2E"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#1E6B50"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#FFC4D3"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg></span><span><b>Duas vozes</b><span>A cor mostra quem falou: rosa é o paciente, verde é o psicólogo. O rosa foi testado no protótipo inteiro e rejeitado; ficaram o verde, a Literata e o símbolo, com azul no lugar do rosa.</span></span></button>
+<button role="radio" aria-checked="false" data-d="c"><span class="sim" style="background:#fff"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="7"><path d="M8.5 6v12A15.5 15.5 0 0 0 24 33.5" stroke="#A3A8B3"/><path d="M39.5 6v12A15.5 15.5 0 0 1 24 33.5" stroke="#1A2FB5"/><path d="M24 6v38" stroke="#1A2FB5"/></g></svg></span><span><b>Caderno</b><span>Uma tinta só. A IA escreve a lápis, o psicólogo passa a caneta.</span></span></button>
+<button role="radio" aria-checked="false" data-d="i"><span class="sim" style="background:#D5E79B"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 6h42v36H3z" fill="#D5E79B"/><path d="M3 6h10v36H3zM35 6h10v36H35z" fill="#1F231B"/><path d="M15.500 26h5v5h-5zM21.500 14h5v5h-5zM27.500 21h5v5h-5z" fill="#1F231B"/></svg></span><span><b>Intervalo</b><span>Os dias entre duas sessões viram a marca.</span></span></button>
+</div>
+<div class="telas" role="tablist" aria-label="Tela"></div>
+<div class="palco" id="palco"></div>
+<div class="notas" id="notas" aria-live="polite"></div>
+<section><h2>Como o mercado se veste hoje</h2>
+<p>Cores tiradas da página inicial de onze concorrentes em 27 de dezembro de 2026. O azul da primeira versão do protótipo cai no primeiro grupo. Nenhum usa rosa ou pistache como cor principal, e o verde-escuro só aparece no SimplePractice, dos Estados Unidos.</p>
+<div class="merc">
+<div><div class="amostras" aria-hidden="true"><i style="background:#000e7a"></i><i style="background:#0239e8"></i><i style="background:#0e195e"></i></div><b>Azul</b><span>PsicoManager, Psicodoc, Allminds</span></div>
+<div><div class="amostras" aria-hidden="true"><i style="background:#177b92"></i><i style="background:#1a7380"></i><i style="background:#00b1b8"></i><i style="background:#d14a20"></i></div><b>Verde-água e laranja</b><span>Ordexa, OiClinic, Jane</span></div>
+<div><div class="amostras" aria-hidden="true"><i style="background:#62296f"></i><i style="background:#6732d1"></i><i style="background:#6927f0"></i></div><b>Roxo</b><span>PsicoPlanner, Zenklub, Upheal</span></div>
+<div><div class="amostras" aria-hidden="true"><i style="background:#ff7708"></i><i style="background:#ffc600"></i></div><b>Laranja e amarelo</b><span>Vittude, SimplePractice</span></div>
+</div></section>
+</main>
+<script>
+const T=[['psicologo-hoje','Hoje',1280],['psicologo-revisar-evolucao','Evolução com IA',1280],['paciente-hoje','App do paciente',390],['site-inicio','Site',1280]];
+const ALT={v:[800,800,844,1229],c:[942,800,844,1200],i:[1078,800,844,1218]};
+const N={v:'Duas vozes',c:'Caderno',i:'Intervalo'};
+const X={"v": [["O que só ela tem", "A cor diz a origem de cada informação. A fala do paciente, a nota do psicólogo e o rascunho da IA se separam antes da leitura."], ["O que o psicólogo reconhece", "Menu na esquerda, dia por horário, ficha com abas. A letra também muda na fala do paciente, então quem não distingue as cores não perde nada."], ["Cuidado", "Verde e rosa lembram a Mangueira. No Rio isso pode ser simpático, mas é uma associação forte."]], "c": [["O que só ela tem", "Rascunho a lápis e texto assinado a caneta. Explica a revisão da IA sem nenhuma legenda."], ["O que o psicólogo reconhece", "É o caderno de sessão: pauta, margem e uma caneta azul. Das três, é a mais próxima do hábito."], ["Cuidado", "Continua no azul, a cor de três concorrentes. A diferença vem da página, não da cor."]], "i": [["O que só ela tem", "A faixa de dias entre as sessões aparece igual no painel, no app e no site. É a promessa do produto em uma forma."], ["O que o psicólogo reconhece", "A leitura de uma agenda: blocos de sessão e dias no meio."], ["Cuidado", "É a mais gráfica e a menos acolhedora. O app do paciente pede mais cuidado com o tom."]]};
+let d='v',t=0,tres=false;const $=s=>document.querySelector(s);
+const abas=$('.telas');T.forEach((x,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=x[1];b.onclick=()=>{t=i;desenha()};abas.append(b)});
+const lado=document.createElement('button');lado.textContent='Ver as três lado a lado';lado.style.marginLeft='auto';lado.style.textDecoration='underline';lado.onclick=()=>{tres=!tres;desenha()};abas.append(lado);
+function ajusta(){document.querySelectorAll('.quadro').forEach(q=>{const f=q.firstChild,w=+f.dataset.w,h=+f.dataset.h,e=q.clientWidth/w;f.style.width=w+'px';f.style.height=h+'px';f.style.transform=`scale(${e})`;q.style.height=h*e+'px'})}
+function desenha(){document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-checked',b.dataset.d===d));[...abas.children].slice(0,4).forEach((b,i)=>b.setAttribute('aria-selected',i===t));lado.textContent=tres?'Ver uma por vez':'Ver as três lado a lado';
+const p=$('#palco');p.className='palco'+(tres?' tres':'')+(T[t][2]<500?' cel':'');p.replaceChildren(...(tres?['v','c','i']:[d]).map(k=>{const g=document.createElement('figure'),q=document.createElement('div'),f=document.createElement('iframe');if(tres){const c=document.createElement('figcaption');c.textContent=N[k];g.append(c)}q.className='quadro';f.title=N[k]+', '+T[t][1];f.src=k+'/'+T[t][0]+'.html';f.dataset.w=T[t][2];f.dataset.h=ALT[k][t];f.inert=true;f.tabIndex=-1;q.append(f);g.append(q);return g}));
+$('#notas').replaceChildren(...X[d].map(([a,b])=>{const s=document.createElement('div');s.innerHTML=`<h3>${a}</h3><p>${b}</p>`;return s}));ajusta()}
+
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{d=b.dataset.d;tres=false;desenha()});
+$('.dir').addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!s)return;e.preventDefault();const b=[...document.querySelectorAll('[data-d]')],n=b[(b.findIndex(x=>x.dataset.d===d)+s+3)%3];n.click();n.focus()});
+addEventListener('resize',ajusta);desenha();
+</script>
+</body>
+</html>

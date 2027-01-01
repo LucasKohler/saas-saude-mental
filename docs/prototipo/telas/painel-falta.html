@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar falta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --hour-line: #DBE2DE;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      padding: 32px 48px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 24px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      font-variant-numeric: normal;
+    }
+
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--controle);
+      border-radius: 8px;
+      background-color: transparent;
+      color: var(--text-primary);
+    }
+
+    .today-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .agenda-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 20px 24px 24px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .week-grid-header {
+      display: grid;
+      grid-template-columns: 64px repeat(5, 1fr);
+      border-bottom: 1px solid var(--hour-line);
+    }
+
+    .day-col-header {
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      font-variant-numeric: normal;
+      color: var(--text-secondary);
+    }
+
+    .day-col-header.is-today {
+      background-color: var(--quiet-fill);
+      color: var(--text-primary);
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .week-grid-body {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px repeat(5, 1fr);
+      height: 624px;
+    }
+
+    .hours-col { position: relative; }
+
+    .hour-label {
+      height: 52px;
+      padding-right: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      font-size: 14px;
+      line-height: 20px;
+      font-variant-numeric: normal;
+      color: var(--text-secondary);
+      transform: translateY(-10px);
+    }
+
+    .hairlines-layer {
+      position: absolute;
+      left: 64px;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+    }
+
+    .hour-hairline {
+      height: 52px;
+      border-bottom: 1px solid var(--hour-line);
+    }
+
+    .hour-hairline:last-child { border-bottom: none; }
+
+    .day-col {
+      position: relative;
+      height: 624px;
+    }
+
+    .day-col.is-today {
+      background-color: var(--quiet-fill);
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    .session-block {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      z-index: 2;
+      background-color: var(--quiet-fill);
+      border-radius: 10px;
+      padding: 4px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .day-col.is-today .session-block {
+      background-color: var(--bg-open);
+    }
+
+    .session-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--text-primary);
+    }
+
+    .session-time {
+      font-weight: 600;
+      font-variant-numeric: normal;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .session-name { color: var(--text-primary); }
+
+    .session-pending {
+      font-size: 14px;
+      line-height: 16px;
+      color: var(--pending);
+    }
+
+    /* Dimmed overlay & 480px side panel */
+    .panel-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(23, 33, 29, 0.36);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .side-panel {
+      width: 480px;
+      min-height: 884px;
+      height: 100%;
+      background-color: var(--bg-open);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .panel-header-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-subtitle {
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .panel-close {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .panel-close:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .panel-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .choice-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .choice-option {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .choice-option.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+      padding: 0 15px;
+    }
+
+    .contract-note {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .panel-rows {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .panel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-row-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .switch-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 44px;
+      height: 24px;
+      padding: 2px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--action);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--bg-open);
+    }
+
+    .panel-footer {
+      padding-top: 24px;
+    }
+
+    .btn-panel-primary {
+      width: 100%;
+    }
+  
+    @scope (.app-shell) {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      min-width: 0;
+      padding: 32px 32px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 44px;
+      margin-bottom: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      font-variant-numeric: normal;
+      white-space: nowrap;
+    }
+
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--controle);
+      border-radius: 8px;
+      background-color: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .today-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .today-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .view-choices {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 2px;
+    }
+
+    .view-choice {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .view-choice.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sub-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+
+    .sub-link {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Open white surface for week grid */
+    .agenda-surface {
+      background-color: var(--bg-open);
+      border-radius: 14px;
+      padding: 20px 24px 24px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .week-grid-header {
+      display: grid;
+      grid-template-columns: 64px repeat(5, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .day-col-header {
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      font-variant-numeric: normal;
+      color: var(--text-secondary);
+    }
+
+    .day-col-header.is-today {
+      background-color: var(--quiet-fill);
+      color: var(--text-primary);
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .week-grid-body {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px repeat(5, 1fr);
+      /* 12 hours: 08:00 to 19:00, 52px per hour = 624px */
+      height: 624px;
+    }
+
+    .hours-col {
+      position: relative;
+    }
+
+    .hour-label {
+      height: 52px;
+      padding-right: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      font-variant-numeric: normal;
+      color: var(--text-secondary);
+      transform: translateY(-10px);
+    }
+
+    .hairlines-layer {
+      position: absolute;
+      left: 64px;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+    }
+
+    .hour-hairline {
+      height: 52px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hour-hairline:last-child {
+      border-bottom: none;
+    }
+
+    .day-col {
+      position: relative;
+      height: 624px;
+    }
+
+    .day-col.is-today {
+      background-color: var(--quiet-fill);
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    .session-block {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      z-index: 2;
+      background-color: var(--quiet-fill);
+      border-radius: 10px;
+      padding: 4px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .day-col.is-today .session-block {
+      background-color: var(--bg-open);
+    }
+
+    .session-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--text-primary);
+    }
+
+    .session-time {
+      font-weight: 600;
+      font-variant-numeric: normal;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .session-name {
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .session-block.is-past .session-name {
+      color: var(--text-secondary);
+    }
+
+    .session-sub {
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .session-pending {
+      font-size: 14px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--pending);
+    }
+
+    /* Blocked period: quiet diagonal hatch with 14px text */
+    .blocked-block {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      z-index: 2;
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.72);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(219, 226, 222, 0.55) 6px,
+        rgba(219, 226, 222, 0.55) 7px
+      );
+      border: 1px solid var(--line);
+    }
+
+    .day-col.is-today .blocked-block {
+      background-color: rgba(255, 255, 255, 0.72);
+    }
+
+    .blocked-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Pending request dashed slot */
+    .request-block {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      z-index: 2;
+      border-radius: 10px;
+      padding: 4px 10px;
+      border: 1px dashed var(--pending);
+      background-color: var(--bg-open);
+      display: flex;
+      align-items: center;
+    }
+
+    .request-text {
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--pending);
+      font-variant-numeric: normal;
+    }
+  }
+    .screen-wrap { height: 884px; overflow: hidden; }
+    .side-panel { height: 884px; min-height: 0; }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    @scope (.app-shell) {
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="screen-wrap">
+    <div class="app-shell" aria-hidden="true" inert>
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link is-current" aria-current="page">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div class="header-left">
+          <h1 class="page-title">14 a 18 de setembro</h1>
+          <div class="week-nav">
+            <button type="button" class="icon-btn" aria-label="Semana anterior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" aria-label="Próxima semana">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <a href="psicologo-hoje.html" class="today-link">Hoje</a>
+          <div class="view-choices" role="radiogroup" aria-label="Visualização">
+            <button type="button" class="view-choice" aria-checked="false">Dia</button>
+            <button type="button" class="view-choice is-selected" aria-checked="true">Semana</button>
+            <button type="button" class="view-choice" aria-checked="false">Mês</button>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="painel-bloquear-horario.html" class="btn-outline">Bloquear horário</a>
+          <a href="painel-marcar-sessao.html" class="btn-primary">Marcar sessão</a>
+        </div>
+      </header>
+
+      <div class="sub-links">
+        <a href="psicologo-agenda-online.html" class="sub-link">Agendamento online</a>
+        <a href="#" class="sub-link">Google Agenda conectado</a>
+      </div>
+
+      <section class="agenda-surface" aria-label="Agenda da semana">
+        <div class="week-grid-header">
+          <div></div>
+          <div class="day-col-header">seg 14</div>
+          <div class="day-col-header is-today">ter 15</div>
+          <div class="day-col-header">qua 16</div>
+          <div class="day-col-header">qui 17</div>
+          <div class="day-col-header">sex 18</div>
+        </div>
+
+        <div class="week-grid-body">
+          <div class="hairlines-layer" aria-hidden="true">
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+            <div class="hour-hairline"></div>
+          </div>
+
+          <div class="hours-col" aria-hidden="true">
+            <div class="hour-label">08:00</div>
+            <div class="hour-label">09:00</div>
+            <div class="hour-label">10:00</div>
+            <div class="hour-label">11:00</div>
+            <div class="hour-label">12:00</div>
+            <div class="hour-label">13:00</div>
+            <div class="hour-label">14:00</div>
+            <div class="hour-label">15:00</div>
+            <div class="hour-label">16:00</div>
+            <div class="hour-label">17:00</div>
+            <div class="hour-label">18:00</div>
+            <div class="hour-label">19:00</div>
+          </div>
+
+          <!-- seg 14 -->
+          <div class="day-col" aria-label="seg 14">
+            <div class="session-block" style="top: 106px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">10:00</span>
+                <span class="session-name">Rafael Moura</span>
+              </div>
+            </div>
+            <div class="blocked-block" style="top: 210px; height: 48px;">
+              <span class="blocked-label">Almoço</span>
+            </div>
+            <div class="session-block" style="top: 418px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">16:00</span>
+                <span class="session-name">Joana Prates</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ter 15 -->
+          <div class="day-col is-today" aria-label="ter 15">
+            <div class="session-block is-past" style="top: 54px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">09:00</span>
+                <span class="session-name">Caio Ramos</span>
+              </div>
+            </div>
+            <div class="session-block is-past" style="top: 106px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">10:00</span>
+                <span class="session-name">Beatriz Nunes</span>
+              </div>
+            </div>
+            <div class="blocked-block" style="top: 210px; height: 48px;">
+              <span class="blocked-label">Almoço</span>
+            </div>
+            <div class="session-block" style="top: 314px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">14:00</span>
+                <span class="session-name">Marina Lopes</span>
+              </div>
+            </div>
+            <div class="session-block" style="top: 392px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">15:30</span>
+                <span class="session-name">Otávio Reis</span>
+              </div>
+            </div>
+            <div class="session-block" style="top: 470px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">17:00</span>
+                <span class="session-name">Lívia Duarte</span>
+              </div>
+              <div class="session-pending">Não confirmou</div>
+            </div>
+          </div>
+
+          <!-- qua 16 -->
+          <div class="day-col" aria-label="qua 16">
+            <div class="request-block" style="top: 54px; min-height: 48px;">
+              <span class="request-text">09:00 Pedido de Sofia Andrade</span>
+            </div>
+            <div class="session-block" style="top: 158px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">11:00</span>
+                <span class="session-name">Tiago Senna</span>
+              </div>
+            </div>
+            <div class="blocked-block" style="top: 210px; height: 48px;">
+              <span class="blocked-label">Almoço</span>
+            </div>
+            <div class="session-block" style="top: 522px; height: 74px;">
+              <div class="session-main">
+                <span class="session-time">18:00</span>
+                <span class="session-name">Grupo de ansiedade</span>
+              </div>
+              <div class="session-sub">6 pessoas</div>
+            </div>
+          </div>
+
+          <!-- qui 17 -->
+          <div class="day-col" aria-label="qui 17">
+            <div class="session-block" style="top: 54px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">09:00</span>
+                <span class="session-name">Paula Meireles</span>
+              </div>
+            </div>
+            <div class="blocked-block" style="top: 210px; height: 48px;">
+              <span class="blocked-label">Almoço</span>
+            </div>
+            <div class="session-block" style="top: 314px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">14:00</span>
+                <span class="session-name">Davi Coelho</span>
+              </div>
+              <div class="session-pending">Não pagou</div>
+            </div>
+            <div class="session-block" style="top: 522px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">18:00</span>
+                <span class="session-name">Nina Arantes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- sex 18 -->
+          <div class="day-col" aria-label="sex 18">
+            <div class="session-block" style="top: 106px; height: 48px;">
+              <div class="session-main">
+                <span class="session-time">10:00</span>
+                <span class="session-name">Bruno Teles</span>
+              </div>
+            </div>
+            <div class="blocked-block" style="top: 210px; height: 48px;">
+              <span class="blocked-label">Almoço</span>
+            </div>
+            <div class="blocked-block" style="top: 314px; height: 100px; align-items: flex-start; padding-top: 10px;">
+              <span class="blocked-label">Supervisão</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+    <div class="panel-backdrop">
+      <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="panel-top">
+          <div class="panel-header-wrap">
+            <header class="panel-header">
+              <h2 id="panel-title" class="panel-title">Registrar falta</h2>
+              <a href="psicologo-agenda.html" class="panel-close">Fechar</a>
+            </header>
+            <p class="panel-subtitle">Lívia Duarte, hoje às 17:00</p>
+          </div>
+
+          <form class="panel-form">
+            <div class="field-group">
+              <span class="field-label">O que aconteceu</span>
+              <div class="choice-stack" role="radiogroup" aria-label="O que aconteceu">
+                <button type="button" class="choice-option is-selected" aria-checked="true">Faltou</button>
+                <button type="button" class="choice-option" aria-checked="false">Cancelou em cima da hora</button>
+                <button type="button" class="choice-option" aria-checked="false">Cancelou com aviso</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Cobrança</span>
+              <div class="choice-stack" role="radiogroup" aria-label="Cobrança">
+                <button type="button" class="choice-option is-selected" aria-checked="true">Cobrar R$ 180,00</button>
+                <button type="button" class="choice-option" aria-checked="false">Cobrar metade</button>
+                <button type="button" class="choice-option" aria-checked="false">Não cobrar</button>
+              </div>
+            </div>
+
+            <p class="contract-note">No contrato: falta sem aviso de 24 horas é cobrada.</p>
+
+            <div class="panel-rows">
+              <div class="panel-row">
+                <span class="panel-row-label">Avisar pelo WhatsApp</span>
+                <button type="button" class="switch-btn" role="switch" aria-checked="true" aria-label="Avisar pelo WhatsApp">
+                  <span class="switch-thumb"></span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="btn-primary btn-panel-primary">Registrar falta</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

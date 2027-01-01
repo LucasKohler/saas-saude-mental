@@ -6,7 +6,7 @@
   <title>Termos de uso</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,18 +15,18 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
-      --sleep: #4F6B3F;
-      --risk-fg: #A3262A;
-      --risk-bg: #FBECEC;
-      --pending: #855300;
+      --quiet-fill: #E4EFEA;
+      --sleep: #2B5C94;
+      --risk-fg: #B3261E;
+      --risk-bg: #FBECEA;
+      --pending: #7A4B00;
     }
 
     html, body {
@@ -34,7 +34,7 @@
       min-height: 884px;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -138,7 +138,7 @@
       line-height: 20px;
       font-weight: 400;
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: normal;
       margin-bottom: 16px;
     }
 
@@ -212,12 +212,30 @@
       color: var(--text-secondary);
       text-decoration: none;
     }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .site-shell { padding-top: 0; }
+    .site-header { width: 1280px; height: 72px; margin: 0 0 48px -100px; padding: 0 48px; border-bottom: 1px solid var(--line); }
+    .site-header .header-nav { align-items: center; }
+    .site-header .header-link.is-current { font-weight: 500; color: var(--verde); }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="site-shell">
     <header class="site-header">
       <nav class="header-nav" aria-label="Navegação principal">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#1D6650"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
         <a href="site-inicio.html" class="header-link">Início</a>
         <a href="site-precos.html" class="header-link">Preços</a>
         <a href="site-seguranca.html" class="header-link">Segurança</a>
@@ -233,50 +251,56 @@
 
       <nav class="tabs-bar" aria-label="Documentos legais">
         <a href="site-termos.html" class="tab-item is-selected" aria-current="page">Termos de uso</a>
-        <a href="#" class="tab-item">Política de privacidade</a>
+        <a href="site-privacidade.html" class="tab-item">Política de privacidade</a>
       </nav>
 
-      <p class="updated-line">Atualizado em 1 de setembro de 2026.</p>
+      <p class="updated-line">Rascunho, falta a revisão de um advogado.</p>
 
       <div class="legal-layout">
-        <nav class="section-nav" aria-label="Seções dos termos de uso">
+        <nav class="section-nav" aria-label="Seções de termos de uso">
           <a href="#quem-pode-usar" class="section-nav-link">Quem pode usar</a>
           <a href="#sua-conta" class="section-nav-link">Sua conta</a>
           <a href="#pagamento-e-creditos" class="section-nav-link">Pagamento e créditos</a>
           <a href="#dados-dos-pacientes" class="section-nav-link">Dados dos pacientes</a>
           <a href="#uso-da-ia" class="section-nav-link">Uso da IA</a>
+          <a href="#emergencias" class="section-nav-link">Emergências</a>
           <a href="#cancelamento" class="section-nav-link">Cancelamento</a>
         </nav>
 
         <div class="legal-content">
           <section id="quem-pode-usar" class="legal-section">
             <h2 class="section-title">Quem pode usar</h2>
-            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+            <p class="section-body">Psicólogos com registro ativo no CRP e clínicas com responsável técnico. O paciente entra por convite do profissional. Menor de idade precisa da autorização de um responsável.</p>
           </section>
 
           <section id="sua-conta" class="legal-section">
             <h2 class="section-title">Sua conta</h2>
-            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+            <p class="section-body">A conta é individual. Conferimos o registro no conselho durante o cadastro, e a entrada pede um código além da senha. Você responde pelo que é feito com o seu acesso.</p>
           </section>
 
           <section id="pagamento-e-creditos" class="legal-section">
             <h2 class="section-title">Pagamento e créditos</h2>
-            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+            <p class="section-body">A assinatura é mensal e se renova até você cancelar. Um crédito transcreve uma sessão e vale por 12 meses. Se a transcrição falhar, o crédito volta. Você pode desistir de uma compra em até 7 dias e receber o valor de volta.</p>
           </section>
 
           <section id="dados-dos-pacientes" class="legal-section">
             <h2 class="section-title">Dados dos pacientes</h2>
-            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+            <p class="section-body">O profissional decide como os dados são usados no atendimento e guarda o prontuário. Nós armazenamos e processamos esses dados só a pedido dele.</p>
           </section>
 
           <section id="uso-da-ia" class="legal-section">
             <h2 class="section-title">Uso da IA</h2>
-            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+            <p class="section-body">A IA transcreve a sessão e escreve rascunhos, sempre com autorização do paciente. O profissional revisa, corrige e assina. Nenhum dado é usado para treinar modelos.</p>
+          </section>
+
+          <section id="emergencias" class="legal-section">
+            <h2 class="section-title">Emergências</h2>
+            <p class="section-body">O sistema não é um serviço de emergência. O aviso de risco chega ao profissional no horário que ele escolheu e pode não ser visto na hora. Em risco, ligue para o CVV, 188, ou para o SAMU, 192.</p>
           </section>
 
           <section id="cancelamento" class="legal-section">
             <h2 class="section-title">Cancelamento</h2>
-            <p class="section-body">Texto jurídico a ser escrito por advogado.</p>
+            <p class="section-body">Você cancela pela conta, sem falar com ninguém, e pode baixar tudo antes. Depois, o prontuário continua disponível para leitura pelo prazo legal de guarda.</p>
           </section>
         </div>
       </div>
@@ -284,10 +308,11 @@
 
     <footer class="site-footer">
       <a href="site-termos.html" class="footer-link">Termos</a>
-      <a href="site-seguranca.html" class="footer-link">Privacidade</a>
+      <a href="site-privacidade.html" class="footer-link">Privacidade</a>
       <a href="#" class="footer-link">Contato</a>
     </footer>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

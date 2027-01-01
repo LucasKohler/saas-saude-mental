@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novo documento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      min-width: 0;
+      padding: 32px 36px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .header-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+      flex-wrap: nowrap;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .doc-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .section-note {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .rows-list {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .rows-list--border-top {
+      border-top: 1px solid var(--line);
+    }
+
+    .rows-list thead th {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 0 16px 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rows-list thead th.col-action {
+      text-align: right;
+      padding-right: 0;
+    }
+
+    .rows-list tbody tr {
+      height: 52px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rows-list tbody td {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+      padding: 12px 16px 12px 0;
+    }
+
+    .rows-list tbody td.col-secondary {
+      color: var(--text-secondary);
+    }
+
+    .rows-list tbody td.col-action {
+      text-align: right;
+      padding-right: 0;
+      width: 120px;
+    }
+
+    .text-pending {
+      color: var(--pending);
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Dimmed overlay & 480px side panel */
+    .panel-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(23, 33, 29, 0.36);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .side-panel {
+      width: 480px;
+      min-height: 884px;
+      height: 100%;
+      background-color: var(--bg-open);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-close {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .panel-close:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .option-card.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+      padding: 11px 15px;
+    }
+
+    .option-name {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .option-desc {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .panel-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-group-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-footer {
+      padding-top: 24px;
+    }
+
+    .btn-panel-primary {
+      width: 100%;
+    }
+  
+    @scope (.app-shell) {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      min-width: 0;
+      padding: 32px 36px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .header-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+      flex-wrap: nowrap;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .doc-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .section-note {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .rows-list {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .rows-list--border-top {
+      border-top: 1px solid var(--line);
+    }
+
+    .rows-list thead th {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 0 16px 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rows-list thead th.col-action {
+      text-align: right;
+      padding-right: 0;
+    }
+
+    .rows-list tbody tr {
+      height: 52px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rows-list tbody td {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+      padding: 12px 16px 12px 0;
+    }
+
+    .rows-list tbody td.col-secondary {
+      color: var(--text-secondary);
+    }
+
+    .rows-list tbody td.col-action {
+      text-align: right;
+      padding-right: 0;
+      width: 120px;
+    }
+
+    .text-pending {
+      color: var(--pending);
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+    .screen-wrap { height: 884px; overflow: hidden; }
+    .side-panel { height: 884px; min-height: 0; }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    .tabs-bar { gap: 19px; }
+    @scope (.app-shell) {
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    .tabs-bar { gap: 19px; }
+    }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="screen-wrap">
+    <div class="app-shell" aria-hidden="true" inert>
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link is-current" aria-current="page">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div class="header-title-group">
+          <h1 class="page-title">Marina Lopes</h1>
+          <p class="page-subtitle">34 anos, toda terça às 14:00, online, desde março de 2026</p>
+        </div>
+        <div class="header-actions">
+          <a href="#" class="btn-outline">Enviar arquivo</a>
+          <a href="painel-novo-documento.html" class="btn-primary">Novo documento</a>
+        </div>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do paciente">
+        <a href="psicologo-paciente-resumo.html" class="tab-item">Resumo</a>
+        <a href="psicologo-paciente-linha-do-tempo.html" class="tab-item">Linha do tempo</a>
+        <a href="psicologo-paciente-prontuario.html" class="tab-item">Prontuário</a>
+        <a href="psicologo-paciente-tarefas.html" class="tab-item">Tarefas e escalas</a>
+        <a href="psicologo-paciente-plano-seguranca.html" class="tab-item">Plano de segurança</a>
+        <a href="psicologo-paciente-sessoes.html" class="tab-item">Sessões e pagamentos</a>
+        <a href="psicologo-paciente-documentos.html" class="tab-item is-selected" aria-current="page">Documentos</a>
+        <a href="psicologo-paciente-cadastro.html" class="tab-item">Cadastro</a>
+      </nav>
+
+      <div class="sections-stack">
+        <section class="doc-section" aria-labelledby="sec-assinar">
+          <h2 id="sec-assinar" class="section-title">Para assinar</h2>
+          <table class="rows-list rows-list--border-top">
+            <tbody>
+              <tr>
+                <td>Contrato terapêutico</td>
+                <td><span class="text-pending">Aguardando Marina</span></td>
+                <td class="col-action"><a href="#" class="text-action">Lembrar</a></td>
+              </tr>
+              <tr>
+                <td>Uso da IA na sessão</td>
+                <td class="col-secondary">Assinado em 2 de março</td>
+                <td class="col-action"><a href="#" class="text-action">Abrir</a></td>
+              </tr>
+              <tr>
+                <td>Atendimento online</td>
+                <td class="col-secondary">Assinado em 2 de março</td>
+                <td class="col-action"><a href="#" class="text-action">Abrir</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" aria-labelledby="sec-emitidos">
+          <h2 id="sec-emitidos" class="section-title">Documentos emitidos</h2>
+          <table class="rows-list">
+            <thead>
+              <tr>
+                <th>Documento</th>
+                <th>Finalidade</th>
+                <th>Entregue a</th>
+                <th>Data</th>
+                <th>Guardar até</th>
+                <th class="col-action"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Relatório psicológico</td>
+                <td>Consulta com o psiquiatra</td>
+                <td>André Pires</td>
+                <td><span class="text-pending">Rascunho</span></td>
+                <td></td>
+                <td class="col-action"><a href="psicologo-documento.html" class="text-action">Continuar</a></td>
+              </tr>
+              <tr>
+                <td>Declaração</td>
+                <td>Justificar horário no trabalho</td>
+                <td>Marina Lopes</td>
+                <td>8 de setembro</td>
+                <td>Setembro de 2031</td>
+                <td class="col-action"><a href="#" class="text-action">Abrir</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" aria-labelledby="sec-arquivos">
+          <h2 id="sec-arquivos" class="section-title">Arquivos</h2>
+          <table class="rows-list rows-list--border-top">
+            <tbody>
+              <tr>
+                <td>Exame de sangue.pdf</td>
+                <td class="col-secondary">Marina enviou em 2 de setembro</td>
+                <td class="col-action"><a href="#" class="text-action">Abrir</a></td>
+              </tr>
+              <tr>
+                <td>Laudo do psiquiatra.pdf</td>
+                <td class="col-secondary">Você enviou em 5 de março</td>
+                <td class="col-action"><a href="#" class="text-action">Abrir</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" aria-labelledby="sec-testes">
+          <h2 id="sec-testes" class="section-title">Testes aplicados</h2>
+          <p class="section-note">Só você acessa.</p>
+          <table class="rows-list rows-list--border-top">
+            <tbody>
+              <tr>
+                <td>Inventário de 10 de março.pdf</td>
+                <td class="col-action"><a href="#" class="text-action">Abrir</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </div>
+
+    <div class="panel-backdrop">
+      <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="panel-top">
+          <header class="panel-header">
+            <h2 id="panel-title" class="panel-title">Novo documento</h2>
+            <a href="psicologo-paciente-documentos.html" class="panel-close">Fechar</a>
+          </header>
+
+          <div class="options-list" role="radiogroup" aria-label="Tipo de documento">
+            <button type="button" class="option-card" aria-checked="false">
+              <span class="option-name">Declaração</span>
+              <span class="option-desc">Comparecimento, dias e horários</span>
+            </button>
+            <button type="button" class="option-card" aria-checked="false">
+              <span class="option-name">Atestado psicológico</span>
+              <span class="option-desc">Condição psicológica, a partir de avaliação</span>
+            </button>
+            <button type="button" class="option-card is-selected" aria-checked="true">
+              <span class="option-name">Relatório psicológico</span>
+              <span class="option-desc">Descreve o acompanhamento</span>
+            </button>
+            <button type="button" class="option-card" aria-checked="false">
+              <span class="option-name">Relatório multiprofissional</span>
+              <span class="option-desc">Feito com outros profissionais</span>
+            </button>
+            <button type="button" class="option-card" aria-checked="false">
+              <span class="option-name">Laudo psicológico</span>
+              <span class="option-desc">Resultado de uma avaliação psicológica</span>
+            </button>
+            <button type="button" class="option-card" aria-checked="false">
+              <span class="option-name">Parecer psicológico</span>
+              <span class="option-desc">Responde a uma questão técnica</span>
+            </button>
+          </div>
+
+          <div class="panel-group">
+            <h3 class="panel-group-title">Para o paciente assinar</h3>
+            <div class="options-list">
+              <button type="button" class="option-card" aria-checked="false">
+                <span class="option-name">Contrato terapêutico</span>
+              </button>
+              <button type="button" class="option-card" aria-checked="false">
+                <span class="option-name">Termo de consentimento</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <a href="psicologo-documento.html" class="btn-primary btn-panel-primary">Criar documento</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

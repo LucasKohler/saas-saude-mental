@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conta — Modelos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-user {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+      text-decoration: none;
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Two columns of groups */
+    .columns-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      width: 100%;
+    }
+
+    .column-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      min-width: 0;
+    }
+
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 24px;
+    }
+
+    .settings-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .settings-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .settings-value {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user" aria-current="page">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Conta</h1>
+        <a href="#" class="btn-primary">Novo modelo</a>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções da conta">
+        <a href="psicologo-assinatura.html" class="tab-item">Assinatura e créditos</a>
+        <a href="psicologo-configuracoes.html" class="tab-item">Configurações</a>
+        <a href="psicologo-cobranca.html" class="tab-item">Cobrança</a>
+        <a href="psicologo-modelos.html" class="tab-item is-selected" aria-current="page">Modelos</a>
+        <a href="psicologo-acessos.html" class="tab-item">Histórico de acessos</a>
+        <a href="psicologo-exportar.html" class="tab-item">Exportar e cancelar</a>
+      </nav>
+
+      <div class="columns-grid">
+        <div class="column-stack">
+          <section class="settings-group" aria-labelledby="sec-evolucao">
+            <h2 id="sec-evolucao" class="section-title">Evolução</h2>
+            <div class="settings-list">
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Livre</span>
+                  <span class="settings-value">Usado por você</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">SOAP</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">DAP</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">BIRP</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-group" aria-labelledby="sec-anamnese">
+            <h2 id="sec-anamnese" class="section-title">Anamnese</h2>
+            <div class="settings-list">
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Adulto</span>
+                  <span class="settings-value">Usado por você</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Criança e adolescente</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Casal</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="column-stack">
+          <section class="settings-group" aria-labelledby="sec-contratos">
+            <h2 id="sec-contratos" class="section-title">Contratos e termos</h2>
+            <div class="settings-list">
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Contrato terapêutico</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Atendimento online</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Uso da IA na sessão</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Autorização para falar com outro profissional</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-group" aria-labelledby="sec-whatsapp">
+            <h2 id="sec-whatsapp" class="section-title">Mensagens do WhatsApp</h2>
+            <div class="settings-list">
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Lembrete da sessão</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Cobrança</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Convite</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-info">
+                  <span class="settings-label">Horário livre para a fila</span>
+                </div>
+                <a href="#" class="text-action">Editar</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

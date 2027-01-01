@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --page: #FFFFFF;
+      --ink: #1A2FB5;
+      --on-ink: #FFFFFF;
+      --ruled-line: #C5D0F2;
+      --pencil: #62666F;
+      --selected: #E9EDFB;
+      --risk: #B3261E;
+      --margin-x: 140px;
+      --line-step: 40px;
+    }
+
+    html, body {
+      width: 1280px;
+      min-height: 884px;
+      background-color: var(--page);
+      color: var(--ink);
+      font-family: 'Atkinson Hyperlegible Next', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Full-width ruled notebook page */
+    .notebook-shell {
+      position: relative;
+      width: 1280px;
+      min-height: 884px;
+      background-color: var(--page);
+      background-image: linear-gradient(
+        to bottom,
+        transparent 39px,
+        var(--ruled-line) 39px,
+        var(--ruled-line) 40px
+      );
+      background-size: 100% 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Vertical ink margin line at 140px from left */
+    .notebook-shell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--margin-x);
+      width: 1.5px;
+      background-color: var(--ink);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top navigation bar: 80px (two ruled lines) */
+    .site-header {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: var(--margin-x) 1fr;
+      align-items: center;
+      height: 80px;
+    }
+
+    .header-symbol {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 24px;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px 0 32px;
+      height: 80px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header-link {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 8px;
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .header-link.is-current {
+      background-color: var(--selected);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 4px;
+      border: 1.5px solid var(--ink);
+      background-color: var(--page);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 24px;
+      border-radius: 4px;
+      border: none;
+      background-color: var(--ink);
+      color: var(--on-ink);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .site-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hero section: sits to the right of the 140px margin */
+    .hero {
+      padding: 0 48px 0 calc(var(--margin-x) + 32px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-title {
+      max-width: 1020px;
+      font-size: 56px;
+      line-height: 80px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      max-width: 820px;
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      height: 40px;
+      margin: 0;
+    }
+
+    .text-action {
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Full-width chart drawn directly on the 40px ruled lines */
+    .chart-band {
+      width: 1280px;
+      height: 440px;
+      display: block;
+    }
+
+    .timeline-svg {
+      width: 1280px;
+      height: 440px;
+      display: block;
+    }
+
+    .rule-spacer {
+      height: 40px;
+    }
+
+    /* Three plain text blocks to the right of the margin */
+    .pillars-grid {
+      padding: 0 48px 0 calc(var(--margin-x) + 32px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .pillar {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-title {
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pillar-body {
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* Closing CTA */
+    .closing-cta {
+      padding: 0 48px 0 calc(var(--margin-x) + 32px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .closing-title {
+      font-size: 30px;
+      line-height: 40px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 40px;
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      padding: 0 48px 0 calc(var(--margin-x) + 32px);
+      height: 80px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .footer-link {
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+      .header-bar, .header-symbol { background: #FFFFFF; border-bottom: 1px solid var(--ruled-line); }
+    .header-bar { margin-left: 2px; padding-left: 30px; }
+    .hero-title { max-width: none; margin: 0 -48px 0 -30px; padding: 0 48px 0 30px; background: linear-gradient(to bottom, #FFFFFF 79px, var(--ruled-line) 79px) 0 0 / 100% 80px; }
+    .hero-actions { margin-top: 0; }
+    .site-footer { align-items: flex-start; }
+  </style>
+</head>
+<body>
+  <div class="notebook-shell">
+    <header class="site-header">
+      <div class="header-symbol">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><g fill="none" stroke-width="7"><path d="M8.5 6v12A15.5 15.5 0 0 0 24 33.5" stroke="#A3A8B3"/><path d="M39.5 6v12A15.5 15.5 0 0 1 24 33.5" stroke="#1A2FB5"/><path d="M24 6v38" stroke="#1A2FB5"/></g></svg>
+      </div>
+      <div class="header-bar">
+        <nav class="header-nav" aria-label="Navegação principal">
+          <a href="site-inicio.html" class="header-link is-current" aria-current="page">Início</a>
+          <a href="site-precos.html" class="header-link">Preços</a>
+          <a href="site-seguranca.html" class="header-link">Segurança</a>
+        </nav>
+        <div class="header-actions">
+          <a href="psicologo-entrar.html" class="header-link">Entrar</a>
+          <a href="psicologo-criar-conta.html" class="btn-outline">Criar conta</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero-title">O que aconteceu entre uma sessão e outra, antes do paciente entrar na sala</h1>
+        <p class="hero-subtitle">Diário no celular do paciente, resumo pronto para você e prontuário no mesmo lugar.</p>
+        <div class="hero-actions">
+          <a href="psicologo-criar-conta.html" class="btn-primary">Criar conta grátis</a>
+          <a href="site-precos.html" class="text-action">Ver preços</a>
+        </div>
+      </section>
+
+      <!-- Month chart drawn on the 40px ruled lines, crossing the whole page (y=0..440 aligns with 40px grid) -->
+      <section class="chart-band" aria-label="Gráfico de humor, sono e remédio">
+        <svg class="timeline-svg" viewBox="0 0 1280 440" role="img" aria-label="Gráfico de humor, sono e medicação">
+          <g font-family="Atkinson Hyperlegible Next, sans-serif">
+            <!-- Vertical dashed session marks -->
+            <line x1="422" y1="40" x2="422" y2="400" stroke="#C5D0F2" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="664" y1="40" x2="664" y2="400" stroke="#C5D0F2" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="906" y1="40" x2="906" y2="400" stroke="#C5D0F2" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- Session & PHQ-9 labels sitting on ruled line y=40 -->
+            <text x="422" y="32" font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="middle">Sessão</text>
+            <text x="664" y="32" font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="middle" style="font-variant-numeric: tabular-nums;">PHQ-9: 8</text>
+
+            <!-- Patient sentence in ink at 24px with real quotation marks, occupying two ruled lines (y=0..80) -->
+            <line x1="1047" y1="80" x2="1028" y2="62" stroke="#1A2FB5" stroke-width="1.5" />
+            <line x1="1028" y1="62" x2="1010" y2="62" stroke="#1A2FB5" stroke-width="1.5" />
+            <text x="1002" y="68" font-size="24" font-weight="400" fill="#1A2FB5" text-anchor="end">“No sábado eu não parava.”</text>
+
+            <!-- BAND: Humor (y=80..160, +4=80, estável=120, −4=160, step=10px) -->
+            <text x="56" y="72" font-size="15" font-weight="700" fill="#1A2FB5" text-anchor="end">Humor</text>
+            <text x="124" y="72" font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="end" style="font-variant-numeric: tabular-nums;">+4</text>
+            <text x="124" y="112" font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="end">estável</text>
+            <text x="124" y="152" font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="end" style="font-variant-numeric: tabular-nums;">−4</text>
+
+            <!-- Elevation solid ink line 2.5px -->
+            <polyline
+              fill="none"
+              stroke="#1A2FB5"
+              stroke-width="2.5"
+              points="172,120 205.4,120 238.9,110 272.3,120 305.8,120 339.2,120 372.7,110 406.1,120 422,120 473.0,120 506.4,110 539.9,110 573.3,120 606.8,120 640.2,120 664,120 707.1,110 740.6,120 774.0,120 807.4,120 840.9,110 874.3,120 906,120 941.2,120 974.7,110 1008.1,100 1047,80 1075.0,90 1108.4,100 1142,110"
+            />
+
+            <!-- Depression dashed ink line 2.5px -->
+            <polyline
+              fill="none"
+              stroke="#1A2FB5"
+              stroke-width="2.5"
+              stroke-dasharray="6 4"
+              points="172,120 205.4,130 238.9,120 272.3,120 305.8,130 339.2,120 372.7,120 406.1,120 422,130 473.0,120 506.4,120 539.9,120 573.3,130 606.8,120 640.2,120 664,130 707.1,120 740.6,120 774.0,130 807.4,120 840.9,120 874.3,120 906,130 941.2,120 974.7,120 1008.1,120 1047,140 1075.0,150 1108.4,130 1142,120"
+            />
+
+            <!-- Elevation square markers 8px -->
+            <g fill="#1A2FB5">
+              <rect x="168" y="116" width="8" height="8" />
+              <rect x="201.4" y="116" width="8" height="8" />
+              <rect x="234.9" y="106" width="8" height="8" />
+              <rect x="268.3" y="116" width="8" height="8" />
+              <rect x="301.8" y="116" width="8" height="8" />
+              <rect x="335.2" y="116" width="8" height="8" />
+              <rect x="368.7" y="106" width="8" height="8" />
+              <rect x="402.1" y="116" width="8" height="8" />
+              <rect x="418" y="116" width="8" height="8" />
+              <rect x="469.0" y="116" width="8" height="8" />
+              <rect x="502.4" y="106" width="8" height="8" />
+              <rect x="535.9" y="106" width="8" height="8" />
+              <rect x="569.3" y="116" width="8" height="8" />
+              <rect x="602.8" y="116" width="8" height="8" />
+              <rect x="636.2" y="116" width="8" height="8" />
+              <rect x="660" y="116" width="8" height="8" />
+              <rect x="703.1" y="106" width="8" height="8" />
+              <rect x="736.6" y="116" width="8" height="8" />
+              <rect x="770.0" y="116" width="8" height="8" />
+              <rect x="803.4" y="116" width="8" height="8" />
+              <rect x="836.9" y="106" width="8" height="8" />
+              <rect x="870.3" y="116" width="8" height="8" />
+              <rect x="902" y="116" width="8" height="8" />
+              <rect x="937.2" y="116" width="8" height="8" />
+              <rect x="970.7" y="106" width="8" height="8" />
+              <rect x="1004.1" y="96" width="8" height="8" />
+              <rect x="1043" y="76" width="8" height="8" />
+              <rect x="1071.0" y="86" width="8" height="8" />
+              <rect x="1104.4" y="96" width="8" height="8" />
+              <rect x="1138" y="106" width="8" height="8" />
+            </g>
+
+            <!-- Depression square markers 8px (outline) -->
+            <g fill="#FFFFFF" stroke="#1A2FB5" stroke-width="1.5">
+              <rect x="201.4" y="126" width="8" height="8" />
+              <rect x="301.8" y="126" width="8" height="8" />
+              <rect x="418" y="126" width="8" height="8" />
+              <rect x="569.3" y="126" width="8" height="8" />
+              <rect x="660" y="126" width="8" height="8" />
+              <rect x="770.0" y="126" width="8" height="8" />
+              <rect x="902" y="126" width="8" height="8" />
+              <rect x="1043" y="136" width="8" height="8" />
+              <rect x="1071.0" y="146" width="8" height="8" />
+              <rect x="1104.4" y="126" width="8" height="8" />
+              <rect x="1138" y="116" width="8" height="8" />
+            </g>
+
+            <!-- Direct labels -->
+            <text x="1158" y="112" font-size="15" font-weight="600" fill="#1A2FB5">elevação</text>
+            <text x="1158" y="132" font-size="15" font-weight="400" fill="#1A2FB5">depressão</text>
+
+            <!-- BAND: Sono (1 ruled line = 40px = 1 hour of sleep: 8h=200, 7h=240, 6h=280, 5h=320, 4h=360) -->
+            <text x="56" y="232" font-size="15" font-weight="700" fill="#1A2FB5" text-anchor="end">Sono</text>
+            <text x="124" y="192" font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="end" style="font-variant-numeric: tabular-nums;">8 h</text>
+            <text x="124" y="272" font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="end" style="font-variant-numeric: tabular-nums;">6 h</text>
+            <text x="124" y="352" font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="end" style="font-variant-numeric: tabular-nums;">4 h</text>
+
+            <!-- Sleep polyline: 2.5px ink line, 1 line = 1 hour (40px) -->
+            <polyline
+              fill="none"
+              stroke="#1A2FB5"
+              stroke-width="2.5"
+              points="172,240 205.4,240 238.9,240 272.3,260 305.8,240 339.2,220 372.7,240 406.1,240 422,260 473.0,240 506.4,240 539.9,220 573.3,240 606.8,240 640.2,240 664,260 707.1,240 740.6,240 774.0,240 807.4,220 840.9,240 874.3,240 906,240 941.2,240 974.7,280 1008.1,320 1047,360 1075.0,360 1108.4,320 1142,280"
+            />
+
+            <!-- Sleep square markers 8px -->
+            <g fill="#1A2FB5">
+              <rect x="168" y="236" width="8" height="8" />
+              <rect x="201.4" y="236" width="8" height="8" />
+              <rect x="234.9" y="236" width="8" height="8" />
+              <rect x="268.3" y="256" width="8" height="8" />
+              <rect x="301.8" y="236" width="8" height="8" />
+              <rect x="335.2" y="216" width="8" height="8" />
+              <rect x="368.7" y="236" width="8" height="8" />
+              <rect x="402.1" y="236" width="8" height="8" />
+              <rect x="418" y="256" width="8" height="8" />
+              <rect x="469.0" y="236" width="8" height="8" />
+              <rect x="502.4" y="236" width="8" height="8" />
+              <rect x="535.9" y="216" width="8" height="8" />
+              <rect x="569.3" y="236" width="8" height="8" />
+              <rect x="602.8" y="236" width="8" height="8" />
+              <rect x="636.2" y="236" width="8" height="8" />
+              <rect x="660" y="256" width="8" height="8" />
+              <rect x="703.1" y="236" width="8" height="8" />
+              <rect x="736.6" y="236" width="8" height="8" />
+              <rect x="770.0" y="236" width="8" height="8" />
+              <rect x="803.4" y="216" width="8" height="8" />
+              <rect x="836.9" y="236" width="8" height="8" />
+              <rect x="870.3" y="236" width="8" height="8" />
+              <rect x="902" y="236" width="8" height="8" />
+              <rect x="937.2" y="236" width="8" height="8" />
+              <rect x="970.7" y="276" width="8" height="8" />
+              <rect x="1004.1" y="316" width="8" height="8" />
+              <rect x="1043" y="356" width="8" height="8" />
+              <rect x="1071.0" y="356" width="8" height="8" />
+              <rect x="1104.4" y="316" width="8" height="8" />
+              <rect x="1138" y="276" width="8" height="8" />
+            </g>
+
+            <!-- BAND: Remédio (y=400) -->
+            <text x="124" y="392" font-size="15" font-weight="700" fill="#1A2FB5" text-anchor="end">Remédio</text>
+            <g fill="#1A2FB5">
+              <rect x="168" y="388" width="8" height="8" />
+              <rect x="201.4" y="388" width="8" height="8" />
+              <rect x="234.9" y="388" width="8" height="8" />
+              <rect x="268.3" y="388" width="8" height="8" />
+              <rect x="301.8" y="388" width="8" height="8" />
+              <rect x="335.2" y="388" width="8" height="8" />
+              <rect x="368.7" y="388" width="8" height="8" />
+              <rect x="402.1" y="388" width="8" height="8" />
+              <rect x="418" y="388" width="8" height="8" />
+              <rect x="469.0" y="388" width="8" height="8" />
+              <rect x="502.4" y="388" width="8" height="8" />
+              <rect x="535.9" y="388" width="8" height="8" />
+              <rect x="569.3" y="388" width="8" height="8" />
+              <rect x="602.8" y="388" width="8" height="8" />
+              <rect x="636.2" y="388" width="8" height="8" />
+              <rect x="660" y="388" width="8" height="8" />
+              <rect x="703.1" y="388" width="8" height="8" />
+              <rect x="736.6" y="388" width="8" height="8" />
+              <rect x="770.0" y="388" width="8" height="8" />
+              <rect x="803.4" y="388" width="8" height="8" />
+              <rect x="836.9" y="388" width="8" height="8" />
+              <rect x="870.3" y="388" width="8" height="8" />
+              <rect x="902" y="388" width="8" height="8" />
+              <rect x="937.2" y="388" width="8" height="8" />
+              <rect x="970.7" y="388" width="8" height="8" />
+              <rect x="1004.1" y="388" width="8" height="8" fill="#FFFFFF" stroke="#1A2FB5" stroke-width="1.5" />
+              <rect x="1043" y="388" width="8" height="8" fill="#FFFFFF" stroke="#1A2FB5" stroke-width="1.5" />
+              <rect x="1071.0" y="388" width="8" height="8" />
+              <rect x="1104.4" y="388" width="8" height="8" />
+              <rect x="1138" y="388" width="8" height="8" />
+            </g>
+
+            <!-- Date axis labels sitting on ruled line y=440 -->
+            <g font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="middle" style="font-variant-numeric: tabular-nums;">
+              <text x="172" y="432">17 ago</text>
+              <text x="305.8" y="432">21 ago</text>
+              <text x="422" y="432">25 ago</text>
+              <text x="573.3" y="432">29 ago</text>
+              <text x="707.1" y="432">2 set</text>
+              <text x="840.9" y="432">6 set</text>
+              <text x="974.7" y="432">10 set</text>
+              <text x="1142" y="432">15 set</text>
+            </g>
+          </g>
+        </svg>
+      </section>
+
+      <div class="rule-spacer" aria-hidden="true"></div>
+
+      <section class="pillars-grid" aria-label="Como funciona">
+        <div class="pillar">
+          <h2 class="pillar-title">O paciente registra em um minuto</h2>
+          <p class="pillar-body">Humor, sono, remédio e pensamentos, por toque ou por voz.</p>
+        </div>
+        <div class="pillar">
+          <h2 class="pillar-title">Você lê antes da sessão</h2>
+          <p class="pillar-body">O resumo da semana, com a origem de cada frase.</p>
+        </div>
+        <div class="pillar">
+          <h2 class="pillar-title">Você assina a evolução</h2>
+          <p class="pillar-body">A IA só prepara o rascunho. Usar ou não é escolha sua.</p>
+        </div>
+      </section>
+
+      <div class="rule-spacer" aria-hidden="true"></div>
+
+      <section class="closing-cta" aria-labelledby="closing-title">
+        <h2 id="closing-title" class="closing-title">Comece com 3 pacientes, sem pagar</h2>
+        <a href="psicologo-criar-conta.html" class="btn-outline">Criar conta</a>
+      </section>
+
+      <div class="rule-spacer" aria-hidden="true"></div>
+    </main>
+
+    <footer class="site-footer">
+      <a href="site-termos.html" class="footer-link">Termos</a>
+      <a href="site-privacidade.html" class="footer-link">Privacidade</a>
+      <a href="#" class="footer-link">Contato</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendamento online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      min-width: 0;
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+    }
+
+    .back-link-wrap {
+      margin-bottom: 8px;
+    }
+
+    .back-link {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--action);
+      background: transparent;
+      color: var(--action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Hairline rows */
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .row-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    /* Switch */
+    .switch-btn {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background-color: #6B7A72;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .switch-btn[aria-checked="true"] {
+      background-color: var(--action);
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background-color: var(--on-action);
+    }
+
+    .switch-btn[aria-checked="true"] .switch-knob {
+      transform: translateX(20px);
+    }
+
+    /* Two columns */
+    .columns-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 32px;
+      align-items: start;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .hours-row {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      align-items: center;
+      min-height: 56px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .hours-day {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .hours-value {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    /* Right column form controls */
+    .right-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .choice-option.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .inputs-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      font-variant-numeric: normal;
+    }
+
+    /* Pedidos section */
+    .requests-section {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .request-row {
+      display: grid;
+      grid-template-columns: 240px 1fr auto;
+      align-items: center;
+      min-height: 56px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .request-detail {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .request-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link is-current" aria-current="page">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <div class="back-link-wrap">
+        <a href="psicologo-agenda.html" class="back-link">Voltar para a agenda</a>
+      </div>
+
+      <header class="page-header">
+        <h1 class="page-title">Agendamento online</h1>
+        <div class="header-actions">
+          <a href="#" class="btn-outline">Ver a página</a>
+          <button type="button" class="btn-primary">Salvar</button>
+        </div>
+      </header>
+
+      <div class="rows-list">
+        <div class="setting-row">
+          <span class="row-label">Receber pedidos pela página</span>
+          <button type="button" class="switch-btn" role="switch" aria-checked="true" aria-label="Receber pedidos pela página">
+            <span class="switch-knob"></span>
+          </button>
+        </div>
+        <div class="setting-row">
+          <span class="row-label">agenda.exemplo.com/helena-prado</span>
+          <a href="#" class="text-action">Copiar</a>
+        </div>
+      </div>
+
+      <div class="columns-grid">
+        <section aria-labelledby="sec-horarios">
+          <h2 id="sec-horarios" class="section-title">Horários abertos</h2>
+          <div class="rows-list">
+            <div class="hours-row">
+              <span class="hours-day">Segunda</span>
+              <span class="hours-value">09:00 às 12:00, 14:00 às 18:00</span>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Terça</span>
+              <span class="hours-value">Fechado</span>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Quarta</span>
+              <span class="hours-value">09:00 às 12:00</span>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Quinta</span>
+              <span class="hours-value">10:00 às 16:00</span>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Sexta</span>
+              <span class="hours-value">15:00 às 18:00</span>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="right-form" aria-label="Configurações do agendamento">
+          <div class="field-group">
+            <span class="field-label">Quem pode pedir</span>
+            <div class="choice-row" role="radiogroup" aria-label="Quem pode pedir">
+              <button type="button" class="choice-option" aria-checked="false">Só meus pacientes</button>
+              <button type="button" class="choice-option is-selected" aria-checked="true">Qualquer pessoa</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Confirmação</span>
+            <div class="choice-row" role="radiogroup" aria-label="Confirmação">
+              <button type="button" class="choice-option is-selected" aria-checked="true">Eu confirmo cada pedido</button>
+              <button type="button" class="choice-option" aria-checked="false">Confirmar na hora</button>
+            </div>
+          </div>
+
+          <div class="inputs-row-3">
+            <div class="field-group">
+              <label for="duracao-input" class="field-label">Duração</label>
+              <input id="duracao-input" type="text" class="text-input" value="50 minutos">
+            </div>
+            <div class="field-group">
+              <label for="intervalo-input" class="field-label">Intervalo</label>
+              <input id="intervalo-input" type="text" class="text-input" value="10 minutos">
+            </div>
+            <div class="field-group">
+              <label for="antecedencia-input" class="field-label">Antecedência</label>
+              <input id="antecedencia-input" type="text" class="text-input" value="24 horas">
+            </div>
+          </div>
+
+          <div class="rows-list">
+            <div class="setting-row">
+              <span class="row-label">Mostrar o valor da sessão</span>
+              <button type="button" class="switch-btn" role="switch" aria-checked="true" aria-label="Mostrar o valor da sessão">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="requests-section" aria-labelledby="sec-pedidos">
+        <h2 id="sec-pedidos" class="section-title">Pedidos</h2>
+        <div class="rows-list">
+          <div class="request-row">
+            <span class="row-label">Sofia Andrade</span>
+            <span class="request-detail">Quarta, 16 de setembro, 09:00, online</span>
+            <div class="request-actions">
+              <a href="#" class="text-action">Aceitar</a>
+              <a href="#" class="text-action">Sugerir outro</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

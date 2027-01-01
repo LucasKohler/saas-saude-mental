@@ -1,0 +1,13 @@
+<!-- @dsCard group="Avisos" height=212 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="lado" style="gap:24px;align-items:stretch">
+  <div class="bloco-paciente" style="flex:1 1 260px"><div class="feito"><svg class="selo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span>Registrado às 8:40<span class="apoio-2 bloco">Acelerado 1 de 4, dormiu 6 h</span></span></div><button class="ligacao" style="margin-top:12px">Mudar registro</button></div>
+  <div class="bloco-psicologo" style="flex:1 1 260px"><span><span class="forte">Sessão com Helena</span><span class="apoio-2 bloco">Terça que vem, 14:00</span></span><span class="feito forte" style="color:var(--verde)"><svg class="selo verde" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><polyline points="7 12.5 10.5 16 17 9"/></svg>Confirmada</span></div>
+</div>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+toca(raiz,null,()=>{$$('.selo',raiz).forEach((s,i)=>window.SaudeMental.selo(s,i*260))});
+})();
+</script>
+</div>

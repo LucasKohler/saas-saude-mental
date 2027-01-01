@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financeiro — Notas fiscais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, identical to psicologo-recebimentos.html */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Sub tabs */
+    .subtabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .subtab-item {
+      padding: 6px 0;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .subtab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Setting row with switch */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .setting-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .switch-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 44px;
+      height: 24px;
+      padding: 2px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--action);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--bg-open);
+    }
+
+    /* Month select */
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 220px;
+      margin-bottom: 32px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .select-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-secondary);
+    }
+
+    /* Sections */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .list-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .data-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 140px 104px;
+      align-items: center;
+      min-height: 52px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+
+    .row-name {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .row-pending {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--pending);
+    }
+
+    .row-amount {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      text-align: right;
+      font-variant-numeric: normal;
+    }
+
+    .row-action-cell {
+      text-align: right;
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    /* Data table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 0 16px 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .data-table th.col-check,
+    .data-table td.col-check {
+      width: 36px;
+      padding-right: 12px;
+    }
+
+    .data-table th.col-right,
+    .data-table td.col-right {
+      text-align: right;
+      font-variant-numeric: normal;
+    }
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+      padding-right: 0;
+    }
+
+    .data-table td {
+      height: 52px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      padding: 0 16px 0 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .data-table td.col-secondary {
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .checkbox-input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--action);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .action-after {
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  
+    .switch-btn[aria-checked="false"] { background-color: #6B7A72; justify-content: flex-start; }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link is-current" aria-current="page">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Financeiro</h1>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do financeiro">
+        <a href="#" class="tab-item">Visão geral</a>
+        <a href="#" class="tab-item">Cobranças</a>
+        <a href="#" class="tab-item">Despesas</a>
+        <a href="psicologo-extrato.html" class="tab-item">Extrato</a>
+        <a href="psicologo-receita-saude.html" class="tab-item is-selected" aria-current="page">Recibos e notas</a>
+        <a href="psicologo-relatorios.html" class="tab-item">Relatórios</a>
+      </nav>
+
+      <nav class="subtabs-bar" aria-label="Recibos e notas">
+        <a href="psicologo-receita-saude.html" class="subtab-item">Receita Saúde</a>
+        <a href="psicologo-notas-fiscais.html" class="subtab-item is-selected" aria-current="page">Notas fiscais</a>
+      </nav>
+
+      <div class="setting-row">
+        <span class="setting-label">Emitir a nota quando o pagamento entrar</span>
+        <button type="button" class="switch-btn" role="switch" aria-checked="false" aria-label="Emitir a nota quando o pagamento entrar">
+          <span class="switch-thumb"></span>
+        </button>
+      </div>
+
+      <div class="filter-field">
+        <label for="mes-nf" class="field-label">Mês</label>
+        <div class="select-wrap">
+          <select id="mes-nf" class="select-input">
+            <option value="2026-09" selected>Setembro de 2026</option>
+          </select>
+          <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="sections-stack">
+        <section class="list-section" aria-labelledby="sec-recusou">
+          <h2 id="sec-recusou" class="section-title">A prefeitura recusou</h2>
+          <div class="rows-list">
+            <div class="data-row">
+              <span class="row-name">Davi Coelho</span>
+              <span class="row-pending">Endereço incompleto</span>
+              <span class="row-amount">R$ 160,00</span>
+              <div class="row-action-cell">
+                <a href="#" class="text-action">Corrigir</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="list-section" aria-labelledby="sec-para-emitir">
+          <h2 id="sec-para-emitir" class="section-title">Para emitir</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-check">
+                  <input type="checkbox" class="checkbox-input" checked aria-label="Selecionar todos">
+                </th>
+                <th>Paciente</th>
+                <th>Pago em</th>
+                <th class="col-right">Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check">
+                  <input type="checkbox" class="checkbox-input" checked aria-label="Marina Lopes">
+                </td>
+                <td>Marina Lopes</td>
+                <td class="col-secondary">8 de setembro</td>
+                <td class="col-right">R$ 180,00</td>
+              </tr>
+              <tr>
+                <td class="col-check">
+                  <input type="checkbox" class="checkbox-input" checked aria-label="Bruno Teles">
+                </td>
+                <td>Bruno Teles</td>
+                <td class="col-secondary">11 de setembro</td>
+                <td class="col-right">R$ 160,00</td>
+              </tr>
+              <tr>
+                <td class="col-check">
+                  <input type="checkbox" class="checkbox-input" checked aria-label="Rafael Moura">
+                </td>
+                <td>Rafael Moura</td>
+                <td class="col-secondary">14 de setembro</td>
+                <td class="col-right">R$ 180,00</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="action-after">
+            <button type="button" class="btn-primary">Emitir 3 notas</button>
+          </div>
+        </section>
+
+        <section class="list-section" aria-labelledby="sec-emitidas">
+          <h2 id="sec-emitidas" class="section-title">Emitidas</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nota</th>
+                <th>Paciente</th>
+                <th>Emitida em</th>
+                <th class="col-right">Valor</th>
+                <th class="col-right"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-secondary">148</td>
+                <td>Caio Ramos</td>
+                <td class="col-secondary">1 de setembro</td>
+                <td class="col-right">R$ 640,00</td>
+                <td class="col-right">
+                  <a href="#" class="text-action">Baixar</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-secondary">147</td>
+                <td>Beatriz Nunes</td>
+                <td class="col-secondary">1 de setembro</td>
+                <td class="col-right">R$ 640,00</td>
+                <td class="col-right">
+                  <a href="#" class="text-action">Baixar</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

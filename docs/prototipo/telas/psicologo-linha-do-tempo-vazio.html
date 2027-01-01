@@ -6,7 +6,7 @@
   <title>Paula Meireles — Linha do tempo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,14 +15,14 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
+      --quiet-fill: #E4EFEA;
     }
 
     html, body {
@@ -31,7 +31,7 @@
       min-height: 884px;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -181,18 +181,50 @@
       text-decoration: none;
       cursor: pointer;
     }
+  
+    .tabs-bar { gap: 24px; flex-wrap: nowrap; }
+    .page-header { height: auto; min-height: 44px; align-items: flex-start; }
+    .header-title-group { display: flex; flex-direction: column; gap: 4px; }
+    .page-subtitle { font-size: 14px; line-height: 20px; color: var(--text-secondary); font-variant-numeric: normal; }
+    .sub-tabs-bar { display: flex; align-items: center; gap: 20px; margin-bottom: 32px; }
+    .sub-tab-item { padding: 6px 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+    .sub-tab-item.is-selected { color: var(--text-primary); border-bottom-color: var(--action); }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    .tabs-bar { gap: 19px; }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <nav class="nav-rail" aria-label="Navegação principal">
       <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
         <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
         <a href="#" class="nav-link">Agenda</a>
         <a href="#" class="nav-link is-current" aria-current="page">Pacientes</a>
         <a href="#" class="nav-link">Financeiro</a>
       </div>
-      <div class="nav-user">Helena Prado</div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
     </nav>
 
     <main class="main-area">
@@ -201,12 +233,14 @@
       </header>
 
       <nav class="tabs-bar" aria-label="Seções do paciente">
-        <a href="#" class="tab-item">Resumo</a>
-        <a href="#" class="tab-item is-selected" aria-current="page">Linha do tempo</a>
-        <a href="#" class="tab-item">Prontuário</a>
-        <a href="#" class="tab-item">Tarefas e escalas</a>
-        <a href="#" class="tab-item">Plano de segurança</a>
-        <a href="#" class="tab-item">Acompanhamento</a>
+        <a href="psicologo-paciente-resumo.html" class="tab-item">Resumo</a>
+        <a href="psicologo-paciente-linha-do-tempo.html" class="tab-item is-selected" aria-current="page">Linha do tempo</a>
+        <a href="psicologo-paciente-prontuario.html" class="tab-item">Prontuário</a>
+        <a href="psicologo-paciente-tarefas.html" class="tab-item">Tarefas e escalas</a>
+        <a href="psicologo-paciente-plano-seguranca.html" class="tab-item">Plano de segurança</a>
+        <a href="psicologo-paciente-sessoes.html" class="tab-item">Sessões e pagamentos</a>
+        <a href="psicologo-paciente-documentos.html" class="tab-item">Documentos</a>
+        <a href="psicologo-paciente-cadastro.html" class="tab-item">Cadastro</a>
       </nav>
 
       <section class="empty-surface" aria-label="Linha do tempo vazia">
@@ -215,6 +249,7 @@
       </section>
     </main>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

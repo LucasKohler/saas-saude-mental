@@ -1,0 +1,14 @@
+<!-- @dsCard group="Movimento" height=188 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="abas" data-abas style="position:relative"><a href="#" aria-current="page">Resumo</a><a href="#">Linha do tempo</a><a href="#">Prontuário</a><a href="#">Sessões e pagamentos</a></div>
+<div class="opcoes" data-op style="position:relative;margin-top:28px"><button class="opcao" aria-pressed="false">2 semanas</button><button class="opcao" aria-pressed="true">1 mês</button><button class="opcao" aria-pressed="false">3 meses</button><button class="opcao" aria-pressed="false">1 ano</button></div>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const S=window.SaudeMental,cx=e=>{const r=e.getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:r.height}},fio=e=>{const r=cx(e);return{...r,y:r.y+r.h-2,h:2}};
+const A=$('[data-abas]',raiz),O=$('[data-op]',raiz),usa=(g,sel,at,v,n,med,o)=>g.addEventListener('click',e=>{const b=e.target.closest(sel);if(!b)return;e.preventDefault();const a=$('['+at+'="'+v+'"]',g);if(a===b)return;const de=med(a),ate=med(b);n?a.setAttribute(at,n):a.removeAttribute(at);b.setAttribute(at,v);const c=at==='aria-current'?{borderBottomColor:'transparent'}:{boxShadow:'inset 0 0 0 1px var(--controle)',backgroundColor:'transparent'};an(b,[c,c],{duration:330,easing:'steps(1)'});S.escorre(de,ate,{pai:g,...o})});
+usa(A,'a','aria-current','page','',fio,{cor:S.VERDE,raio:2,z:2});usa(O,'button','aria-pressed','true','false',cx,{cor:'rgba(29,102,80,.14)',raio:10,borda:'2px solid '+S.VERDE,z:2});
+toca(raiz,null,async()=>{A.children[2].click();await espera(500);O.children[3].click();await espera(700)});
+})();
+</script>
+</div>

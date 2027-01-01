@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoje — Terça, 15 de setembro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --green: #123B2E;
+      --on-green: #FFFFFF;
+      --pink: #FFC4D3;
+      --on-pink: #123B2E;
+      --text-primary: #14241D;
+      --text-secondary: #51635A;
+      --hairline: #D3DCD6;
+      --pending: #7A4B00;
+      --risk-bg: #B3261E;
+      --risk-fg: #FFFFFF;
+      --font-sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Literata', Georgia, serif;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 100vh;
+      margin: 0 auto;
+    }
+
+    /* Full-height green left menu */
+    .nav-rail {
+      background-color: var(--green);
+      color: var(--on-green);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100vh;
+    }
+
+    .nav-top {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .nav-symbol {
+      display: block;
+      width: 32px;
+      height: 32px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--on-green);
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .nav-link:focus-visible {
+      outline: 2px solid var(--on-green);
+      outline-offset: 2px;
+    }
+
+    .nav-link.is-current {
+      background-color: var(--bg-page);
+      color: var(--green);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--on-green);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+    }
+
+    .page-title {
+      font-size: 36px;
+      line-height: 42px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--green);
+      background: transparent;
+      color: var(--green);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Solid risk bar */
+    .risk-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--risk-bg);
+      color: var(--risk-fg);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+    }
+
+    .risk-link {
+      color: var(--risk-fg);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .risk-link:focus-visible {
+      outline: 2px solid var(--risk-fg);
+      outline-offset: 2px;
+    }
+
+    /* Vertical timeline */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 72px;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background-color: var(--hairline);
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      align-items: center;
+      min-height: 40px;
+    }
+
+    .timeline-row--open {
+      align-items: start;
+      margin: 4px 0;
+    }
+
+    .hour-cell {
+      padding-right: 16px;
+      text-align: right;
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 400;
+      font-variant-numeric: normal;
+      color: var(--text-secondary);
+    }
+
+    .timeline-row--open .hour-cell {
+      padding-top: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .row-content {
+      padding-left: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 40px;
+      min-width: 0;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .row-name {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .row-name--past {
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .row-right {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .pending-text {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--pending);
+    }
+
+    .pending-action {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--pending);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-action {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Open patient: left half white, right half large pink voice block */
+    .open-card-wrap {
+      padding-left: 24px;
+      min-width: 0;
+    }
+
+    .open-card {
+      background-color: var(--bg-open);
+      border: 1px solid var(--hairline);
+      border-radius: 20px 0 20px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .open-left {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .open-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .open-name {
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .open-mode {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .open-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .open-note {
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .open-note--muted {
+      color: var(--text-secondary);
+    }
+
+    .open-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--green);
+      color: var(--on-green);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .open-link {
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Patient pink voice block: square corner at top right */
+    .sleep-block {
+      background-color: var(--pink);
+      color: var(--on-pink);
+      border-radius: 20px 0 20px 20px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .sleep-title {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--on-pink);
+    }
+
+    .sleep-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .sleep-quote {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 34px;
+      font-weight: 400;
+      font-style: normal;
+      color: var(--on-pink);
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-rail {
+        min-height: auto;
+        padding: 16px;
+        gap: 16px;
+      }
+
+      .nav-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .nav-link {
+        margin: 0;
+        min-height: 48px;
+        padding: 0 12px;
+        font-size: 15px;
+      }
+
+      .main-area {
+        padding: 24px 16px;
+      }
+
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .page-title {
+        font-size: 28px;
+        line-height: 34px;
+      }
+
+      .btn-outline,
+      .btn-primary {
+        height: 52px;
+      }
+
+      .risk-line {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .risk-link {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .timeline::before {
+        display: none;
+      }
+
+      .timeline-row {
+        grid-template-columns: 56px 1fr;
+        min-height: 48px;
+      }
+
+      .timeline-row--open {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .timeline-row--open .hour-cell {
+        text-align: left;
+        padding: 0;
+      }
+
+      .hour-cell {
+        padding-right: 12px;
+        text-align: left;
+      }
+
+      .row-content {
+        padding-left: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pending-action,
+      .text-action,
+      .open-link {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .open-card-wrap {
+        padding-left: 0;
+      }
+
+      .open-card {
+        grid-template-columns: 1fr;
+      }
+
+      .open-left,
+      .sleep-block {
+        padding: 24px 20px;
+      }
+
+      .sleep-quote {
+        font-size: 22px;
+        line-height: 32px;
+      }
+    }
+      .open-actions { gap: 14px 16px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-top">
+        <svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#1E6B50"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#FFC4D3"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <div class="nav-links">
+          <a href="#" class="nav-link is-current" aria-current="page">Hoje</a>
+          <a href="#" class="nav-link">Agenda</a>
+          <a href="#" class="nav-link">Pacientes</a>
+          <a href="#" class="nav-link">Financeiro</a>
+        </div>
+      </div>
+      <div class="nav-user">Helena Prado</div>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Terça, 15 de setembro</h1>
+        <a href="#" class="btn-outline">Marcar sessão</a>
+      </header>
+
+      <div class="risk-line" role="status">
+        <span>Rafael Moura marcou pensamentos de se machucar na escala de ontem à noite.</span>
+        <a href="#" class="risk-link">Ver resposta</a>
+      </div>
+
+      <section class="timeline" aria-label="Linha do tempo do dia">
+        <!-- 09:00 -->
+        <div class="timeline-row">
+          <div class="hour-cell">09:00</div>
+          <div class="row-content">
+            <div class="row-left">
+              <span class="row-name row-name--past">Caio Ramos</span>
+            </div>
+            <div class="row-right">
+              <a href="#" class="pending-action">Assinar evolução</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10:00 -->
+        <div class="timeline-row">
+          <div class="hour-cell">10:00</div>
+          <div class="row-content">
+            <div class="row-left">
+              <span class="row-name row-name--past">Beatriz Nunes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14:00 (Open item) -->
+        <div class="timeline-row timeline-row--open">
+          <div class="hour-cell">14:00</div>
+          <div class="open-card-wrap">
+            <article class="open-card">
+              <div class="open-left">
+                <div>
+                  <div class="open-header">
+                    <h2 class="open-name">Marina Lopes</h2>
+                    <span class="open-mode">Online</span>
+                  </div>
+
+                  <div class="open-notes">
+                    <p class="open-note">Vocês combinaram dormir antes da meia-noite e voltar a caminhar de manhã.</p>
+                    <p class="open-note">Ela quer conversar sobre o trabalho.</p>
+                    <p class="open-note open-note--muted">Não fez o registro de pensamentos.</p>
+                  </div>
+                </div>
+
+                <div class="open-actions">
+                  <a href="#" class="btn-primary">Iniciar sessão</a>
+                  <a href="#" class="open-link">Abrir resumo completo</a>
+                  <a href="#" class="open-link">Perguntar ao histórico</a>
+                </div>
+              </div>
+
+              <div class="sleep-block">
+                <h3 class="sleep-title">Horas de sono</h3>
+                <svg class="sleep-chart" viewBox="0 0 380 124" role="img" aria-label="Horas de sono nos últimos 7 dias: quarta 7, quinta 6, sexta 5, sábado 4, domingo 4, segunda 5, terça 6">
+                  <line x1="20" y1="92" x2="360" y2="92" stroke="#123B2E" stroke-opacity="0.25" stroke-width="1" />
+                  <polyline
+                    fill="none"
+                    stroke="#123B2E"
+                    stroke-width="2"
+                    points="28,30 82,46 136,62 190,78 244,78 298,62 352,46"
+                  />
+                  <rect x="25" y="27" width="6" height="6" fill="#123B2E" />
+                  <rect x="79" y="43" width="6" height="6" fill="#123B2E" />
+                  <rect x="133" y="59" width="6" height="6" fill="#123B2E" />
+                  <rect x="187" y="75" width="6" height="6" fill="#123B2E" />
+                  <rect x="241" y="75" width="6" height="6" fill="#123B2E" />
+                  <rect x="295" y="59" width="6" height="6" fill="#123B2E" />
+                  <rect x="349" y="43" width="6" height="6" fill="#123B2E" />
+                  <g font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="700" fill="#123B2E" text-anchor="middle" style="font-variant-numeric: normal;">
+                    <text x="28" y="18">7</text>
+                    <text x="82" y="34">6</text>
+                    <text x="136" y="50">5</text>
+                    <text x="190" y="66">4</text>
+                    <text x="244" y="66">4</text>
+                    <text x="298" y="50">5</text>
+                    <text x="352" y="34">6</text>
+                  </g>
+                  <g font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="400" fill="#123B2E" text-anchor="middle">
+                    <text x="28" y="114">qua</text>
+                    <text x="82" y="114">qui</text>
+                    <text x="136" y="114">sex</text>
+                    <text x="190" y="114">sáb</text>
+                    <text x="244" y="114">dom</text>
+                    <text x="298" y="114">seg</text>
+                    <text x="352" y="114">ter</text>
+                  </g>
+                </svg>
+                <p class="sleep-quote">“No sábado eu não parava. Arrumei a casa inteira de madrugada.”</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 15:30 -->
+        <div class="timeline-row">
+          <div class="hour-cell">15:30</div>
+          <div class="row-content">
+            <div class="row-left">
+              <span class="row-name">Otávio Reis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 17:00 -->
+        <div class="timeline-row">
+          <div class="hour-cell">17:00</div>
+          <div class="row-content">
+            <div class="row-left">
+              <span class="row-name">Lívia Duarte</span>
+            </div>
+            <div class="row-right">
+              <span class="pending-text">Não confirmou</span>
+              <a href="#" class="text-action">Lembrar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

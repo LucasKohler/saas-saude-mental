@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova despesa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    .period-bar {
+      display: flex;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+    }
+
+    .month-label {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 148px;
+      text-align: center;
+      font-variant-numeric: normal;
+    }
+
+    .columns-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 700px) 260px;
+      justify-content: space-between;
+      align-items: start;
+      gap: 32px;
+    }
+
+    .expenses-table {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: 96px 148px 76px 68px 86px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .th-right { text-align: right; }
+
+    .group-title-row {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-top: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .expense-row {
+      display: grid;
+      grid-template-columns: 96px 148px 76px 68px 86px 1fr;
+      align-items: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .cell-due { color: var(--text-secondary); font-variant-numeric: normal; }
+    .cell-due.is-pending { color: var(--pending); font-size: 14px; line-height: 20px; }
+    .expense-name-cell { display: flex; flex-direction: column; }
+    .expense-name { color: var(--text-primary); }
+    .expense-sub { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+    .cell-secondary { color: var(--text-secondary); }
+    .cell-amount { color: var(--text-primary); text-align: right; font-variant-numeric: normal; }
+    .cell-action { text-align: right; }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .category-section {
+      display: flex;
+      flex-direction: column;
+      width: 260px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .category-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .category-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .category-name, .category-amount {
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+
+    .category-bar-track { width: 100%; height: 4px; }
+    .category-bar-fill { height: 4px; background-color: var(--action); }
+
+    .total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+
+    /* Dimmed overlay & 480px side panel */
+    .panel-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(23, 33, 29, 0.36);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .side-panel {
+      width: 480px;
+      min-height: 884px;
+      height: 100%;
+      background-color: var(--bg-open);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-close {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: none;
+    }
+
+    .panel-close:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .panel-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .two-col-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .text-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      font-variant-numeric: normal;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .field-select {
+      width: 100%;
+      height: 48px;
+      padding: 0 40px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-secondary);
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .choice-option.is-selected {
+      background-color: var(--quiet-fill);
+      border: 2px solid var(--action);
+    }
+
+    .panel-rows {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .panel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-row-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .switch-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 44px;
+      height: 24px;
+      padding: 2px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--action);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--bg-open);
+    }
+
+    .panel-footer {
+      padding-top: 24px;
+    }
+
+    .btn-panel-primary {
+      width: 100%;
+    }
+  
+    @scope (.app-shell) {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+      --pending: #7A4B00;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px, identical to psicologo-recebimentos.html */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-link.is-current {
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+    }
+
+    .nav-user {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--action);
+      color: var(--on-action);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Month selector line */
+    .period-bar {
+      display: flex;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--controle);
+      background-color: var(--bg-open);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .month-label {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 148px;
+      text-align: center;
+      font-variant-numeric: normal;
+    }
+
+    /* Two columns: 700px left, 260px right */
+    .columns-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 720px) 240px;
+      justify-content: space-between;
+      align-items: start;
+      gap: 32px;
+    }
+
+    /* Expenses table */
+    .expenses-table {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: 112px 164px 80px 76px 88px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .th-right {
+      text-align: right;
+    }
+
+    .group-title-row {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-top: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .expense-row {
+      display: grid;
+      grid-template-columns: 112px 164px 80px 76px 88px 1fr;
+      align-items: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .cell-due {
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .cell-due.is-pending {
+      color: var(--pending);
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .expense-name-cell {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .expense-name {
+      color: var(--text-primary);
+    }
+
+    .expense-sub {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .cell-secondary {
+      color: var(--text-secondary);
+    }
+
+    .cell-amount {
+      color: var(--text-primary);
+      text-align: right;
+      font-variant-numeric: normal;
+    }
+
+    .cell-action {
+      text-align: right;
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    /* Right column: Por categoria */
+    .category-section {
+      display: flex;
+      flex-direction: column;
+      width: 260px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .category-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .category-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .category-name {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .category-amount {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+
+    .category-bar-track {
+      width: 100%;
+      height: 4px;
+    }
+
+    .category-bar-fill {
+      height: 4px;
+      background-color: var(--action);
+    }
+
+    .total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: normal;
+    }
+  
+    .category-section { width: 240px; }
+    .expense-row > span, .expense-name, .table-head span { white-space: nowrap; }
+  }
+    .screen-wrap { height: 884px; overflow: hidden; }
+    .side-panel { height: 884px; min-height: 0; }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    @scope (.app-shell) {
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="screen-wrap">
+    <div class="app-shell" aria-hidden="true" inert>
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-financeiro.html" class="nav-link is-current" aria-current="page">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Financeiro</h1>
+        <a href="#" class="btn-primary">Nova despesa</a>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções do financeiro">
+        <a href="psicologo-financeiro.html" class="tab-item">Visão geral</a>
+        <a href="psicologo-recebimentos.html" class="tab-item">Cobranças</a>
+        <a href="psicologo-despesas.html" class="tab-item is-selected" aria-current="page">Despesas</a>
+        <a href="#" class="tab-item">Extrato</a>
+        <a href="psicologo-receita-saude.html" class="tab-item">Recibos e notas</a>
+        <a href="#" class="tab-item">Relatórios</a>
+      </nav>
+
+      <div class="period-bar">
+        <div class="month-nav">
+          <button type="button" class="arrow-btn" aria-label="Mês anterior">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 12.5L5.5 8L10 3.5"/>
+            </svg>
+          </button>
+          <span class="month-label">Setembro de 2026</span>
+          <button type="button" class="arrow-btn" aria-label="Próximo mês">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="columns-layout">
+        <section class="expenses-table" aria-label="Despesas">
+          <div class="table-head">
+            <span>Vencimento</span>
+            <span>Despesa</span>
+            <span>Categoria</span>
+            <span>Livro-caixa</span>
+            <span class="th-right">Valor</span>
+            <span></span>
+          </div>
+
+          <div class="group-title-row">A pagar</div>
+
+          <div class="expense-row">
+            <span class="cell-due is-pending">Amanhã</span>
+            <div class="expense-name-cell">
+              <span class="expense-name">Aluguel da sala</span>
+              <span class="expense-sub">Todo mês</span>
+            </div>
+            <span class="cell-secondary">Sala</span>
+            <span class="cell-secondary">Sim</span>
+            <span class="cell-amount">R$ 900,00</span>
+            <div class="cell-action">
+              <a href="#" class="text-action">Marcar como paga</a>
+            </div>
+          </div>
+
+          <div class="group-title-row">Pagas</div>
+
+          <div class="expense-row">
+            <span class="cell-due">10 de setembro</span>
+            <div class="expense-name-cell">
+              <span class="expense-name">Contador</span>
+              <span class="expense-sub">Todo mês</span>
+            </div>
+            <span class="cell-secondary">Contador</span>
+            <span class="cell-secondary">Sim</span>
+            <span class="cell-amount">R$ 180,00</span>
+            <div class="cell-action">
+              <a href="#" class="text-action">Comprovante</a>
+            </div>
+          </div>
+
+          <div class="expense-row">
+            <span class="cell-due">5 de setembro</span>
+            <div class="expense-name-cell">
+              <span class="expense-name">Supervisão</span>
+              <span class="expense-sub">Todo mês</span>
+            </div>
+            <span class="cell-secondary">Formação</span>
+            <span class="cell-secondary">Não</span>
+            <span class="cell-amount">R$ 400,00</span>
+            <div class="cell-action">
+              <a href="#" class="text-action">Comprovante</a>
+            </div>
+          </div>
+
+          <div class="expense-row">
+            <span class="cell-due">3 de setembro</span>
+            <div class="expense-name-cell">
+              <span class="expense-name">Internet</span>
+              <span class="expense-sub">Todo mês</span>
+            </div>
+            <span class="cell-secondary">Contas</span>
+            <span class="cell-secondary">Não</span>
+            <span class="cell-amount">R$ 92,10</span>
+            <div class="cell-action">
+              <a href="#" class="text-action">Comprovante</a>
+            </div>
+          </div>
+
+          <div class="expense-row">
+            <span class="cell-due">1 de setembro</span>
+            <div class="expense-name-cell">
+              <span class="expense-name">Assinatura do sistema</span>
+              <span class="expense-sub">Todo mês</span>
+            </div>
+            <span class="cell-secondary">Sistemas</span>
+            <span class="cell-secondary">Sim</span>
+            <span class="cell-amount">R$ 69,90</span>
+            <div class="cell-action">
+              <a href="#" class="text-action">Comprovante</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="category-section" aria-labelledby="sec-categoria">
+          <h2 id="sec-categoria" class="section-title">Por categoria</h2>
+          <div class="category-list">
+            <div class="category-row">
+              <div class="category-top">
+                <span class="category-name">Sala</span>
+                <span class="category-amount">R$ 900,00</span>
+              </div>
+              <div class="category-bar-track">
+                <div class="category-bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="category-row">
+              <div class="category-top">
+                <span class="category-name">Formação</span>
+                <span class="category-amount">R$ 400,00</span>
+              </div>
+              <div class="category-bar-track">
+                <div class="category-bar-fill" style="width: 44.4%;"></div>
+              </div>
+            </div>
+
+            <div class="category-row">
+              <div class="category-top">
+                <span class="category-name">Contador</span>
+                <span class="category-amount">R$ 180,00</span>
+              </div>
+              <div class="category-bar-track">
+                <div class="category-bar-fill" style="width: 20%;"></div>
+              </div>
+            </div>
+
+            <div class="category-row">
+              <div class="category-top">
+                <span class="category-name">Contas</span>
+                <span class="category-amount">R$ 92,10</span>
+              </div>
+              <div class="category-bar-track">
+                <div class="category-bar-fill" style="width: 10.2%;"></div>
+              </div>
+            </div>
+
+            <div class="category-row">
+              <div class="category-top">
+                <span class="category-name">Sistemas</span>
+                <span class="category-amount">R$ 69,90</span>
+              </div>
+              <div class="category-bar-track">
+                <div class="category-bar-fill" style="width: 7.8%;"></div>
+              </div>
+            </div>
+
+            <div class="total-row">
+              <span>Total</span>
+              <span>R$ 1.642,00</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+    <div class="panel-backdrop">
+      <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="panel-top">
+          <header class="panel-header">
+            <h2 id="panel-title" class="panel-title">Nova despesa</h2>
+            <a href="psicologo-despesas.html" class="panel-close">Fechar</a>
+          </header>
+
+          <form class="panel-form">
+            <div class="field-group">
+              <label for="despesa-input" class="field-label">Despesa</label>
+              <input id="despesa-input" type="text" class="text-input" value="Aluguel da sala">
+            </div>
+
+            <div class="two-col-fields">
+              <div class="field-group">
+                <label for="valor-despesa-input" class="field-label">Valor</label>
+                <input id="valor-despesa-input" type="text" class="text-input" value="R$ 900,00">
+              </div>
+
+              <div class="field-group">
+                <label for="vencimento-despesa-input" class="field-label">Vencimento</label>
+                <input id="vencimento-despesa-input" type="text" class="text-input" value="16 de setembro">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="categoria-select" class="field-label">Categoria</label>
+              <div class="select-wrap">
+                <select id="categoria-select" class="field-select">
+                  <option selected>Sala</option>
+                </select>
+                <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Repetir</span>
+              <div class="choice-row" role="radiogroup" aria-label="Repetir">
+                <button type="button" class="choice-option" aria-checked="false">Não</button>
+                <button type="button" class="choice-option is-selected" aria-checked="true">Todo mês</button>
+              </div>
+            </div>
+
+            <div class="panel-rows">
+              <div class="panel-row">
+                <span class="panel-row-label">Comprovante</span>
+                <a href="#" class="text-action">Anexar</a>
+              </div>
+
+              <div class="panel-row">
+                <span class="panel-row-label">Usar no livro-caixa</span>
+                <button type="button" class="switch-btn" role="switch" aria-checked="true" aria-label="Usar no livro-caixa">
+                  <span class="switch-thumb"></span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="btn-primary btn-panel-primary">Salvar despesa</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

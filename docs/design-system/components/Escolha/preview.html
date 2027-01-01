@@ -1,0 +1,21 @@
+<!-- @dsCard group="Entrada" height=228 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<p class="apoio-2" style="margin-bottom:8px">Na web, o psicólogo decide</p>
+<div class="opcoes" style="margin-bottom:20px" data-uma>
+  <button class="opcao" aria-pressed="true">Individual</button>
+  <button class="opcao" aria-pressed="false">Casal</button>
+  <button class="opcao" aria-pressed="false">Grupo</button>
+</div>
+<div class="ds-app" style="margin:0 -20px -20px;padding:16px 20px 20px">
+<p class="apoio-2" style="margin-bottom:8px">No app, o paciente registra</p>
+<div class="opcoes" data-uma>
+  <button class="opcao" aria-pressed="false">baixa</button>
+  <button class="opcao" aria-pressed="true">normal</button>
+  <button class="opcao" aria-pressed="false">alta</button>
+</div>
+</div>
+<script>
+document.querySelectorAll('[data-uma]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opcao');if(b)g.querySelectorAll('.opcao').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+</script>
+</div>

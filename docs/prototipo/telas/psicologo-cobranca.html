@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conta — Cobrança</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-open: #FFFFFF;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
+      --on-action: #FFFFFF;
+      --quiet-fill: #E4EFEA;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 884px;
+    }
+
+    /* Left navigation rail: 200px */
+    .nav-rail {
+      width: 200px;
+      min-height: 884px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-user {
+      display: block;
+      padding: 8px 12px;
+      margin: 0 -12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--quiet-fill);
+      text-decoration: none;
+    }
+
+    /* Main area */
+    .main-area {
+      padding: 32px 48px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 884px;
+      min-width: 0;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .tab-item {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-item.is-selected {
+      color: var(--text-primary);
+      border-bottom-color: var(--action);
+    }
+
+    /* Groups & settings rows directly on page */
+    .sections-stack {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 24px;
+    }
+
+    .settings-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .settings-label {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .settings-value {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-variant-numeric: normal;
+    }
+
+    .text-action {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--action);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      flex-shrink: 0;
+    }
+
+    .switch-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      padding: 2px;
+      border-radius: 999px;
+      border: none;
+      background-color: #6B7A72;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .switch-btn.is-on {
+      background-color: var(--action);
+      justify-content: flex-end;
+    }
+
+    .switch-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--bg-open);
+    }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+  </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
+        <a href="psicologo-agenda.html" class="nav-link">Agenda</a>
+        <a href="psicologo-pacientes.html" class="nav-link">Pacientes</a>
+        <a href="psicologo-recebimentos.html" class="nav-link">Financeiro</a>
+      </div>
+      <a href="psicologo-assinatura.html" class="nav-user" aria-current="page">Helena Prado</a>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Conta</h1>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Seções da conta">
+        <a href="psicologo-assinatura.html" class="tab-item">Assinatura e créditos</a>
+        <a href="psicologo-configuracoes.html" class="tab-item">Configurações</a>
+        <a href="psicologo-cobranca.html" class="tab-item is-selected" aria-current="page">Cobrança</a>
+        <a href="psicologo-modelos.html" class="tab-item">Modelos</a>
+        <a href="psicologo-acessos.html" class="tab-item">Histórico de acessos</a>
+        <a href="psicologo-exportar.html" class="tab-item">Exportar e cancelar</a>
+      </nav>
+
+      <div class="sections-stack">
+        <section class="settings-group" aria-labelledby="sec-receber">
+          <h2 id="sec-receber" class="section-title">Receber</h2>
+          <div class="settings-list">
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Conta para receber</span>
+                <span class="settings-value">Banco terminado em 4410</span>
+              </div>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Formas aceitas</span>
+                <span class="settings-value">Pix, cartão e boleto</span>
+              </div>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Quando cobrar</span>
+                <span class="settings-value">No dia da sessão</span>
+              </div>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Pix automático para mensalidades</span>
+              </div>
+              <button type="button" class="switch-btn is-on" role="switch" aria-checked="true" aria-label="Pix automático para mensalidades">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-group" aria-labelledby="sec-faltas">
+          <h2 id="sec-faltas" class="section-title">Faltas e atrasos</h2>
+          <div class="settings-list">
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Falta sem aviso</span>
+                <span class="settings-value">Cobrar o valor todo com menos de 24 horas</span>
+              </div>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Lembrar quem atrasou</span>
+                <span class="settings-value">Depois de 3 dias e de 7 dias</span>
+              </div>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Multa e juros</span>
+                <span class="settings-value">Não cobrar</span>
+              </div>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-group" aria-labelledby="sec-impostos">
+          <h2 id="sec-impostos" class="section-title">Impostos</h2>
+          <div class="settings-list">
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Como você declara</span>
+                <span class="settings-value">Pessoa física, com Receita Saúde</span>
+              </div>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Contador</span>
+                <span class="settings-value">contador@exemplo.com recebe o extrato todo mês</span>
+              </div>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Reajuste dos pacientes</span>
+                <span class="settings-value">Lembrar em março</span>
+              </div>
+              <a href="#" class="text-action">Mudar</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+<script src="estado.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

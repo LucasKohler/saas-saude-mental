@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jornada do usuário</title>
+<meta name="claude:search" content="Mapa da jornada de uma paciente e de uma psicóloga num produto de saúde mental. Duas linhas, uma verde e uma azul, se encontram na sessão; cada ponto abre a tela real e toca sozinho os passos, com o número de toques antes e depois. Também conhecido como mapa de experiência ou user journey map.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paginas.css">
+<link rel="stylesheet" href="sistema.css">
+<script src="movimento.js"></script>
+<style>
+.mapa{position:relative;height:300px;margin:0 0 36px}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mapa ol{list-style:none;margin:0;padding:0}
+.ponto{position:absolute;transform:translate(-50%,-50%);width:0;height:0}
+.ponto button{position:absolute;left:-60px;width:120px;min-height:44px;padding:0;background:none;color:var(--ink);font-size:15px;line-height:19px;font-weight:500;display:grid;justify-items:center;gap:8px;border-radius:8px}
+.ponto button::before{content:"";width:18px;height:18px;border-radius:50% 50% 50% 0;background:var(--c);transition:transform var(--t-toque) var(--mola-toque)}
+.ponto.p button::before{border-radius:50% 0 50% 50%}
+.ponto button[aria-pressed=true]{font-weight:700}
+.ponto button[aria-pressed=true]::before{transform:scale(1.5)}
+.ponto button:hover{background:none}.ponto button[aria-pressed=false]:hover::before{transform:scale(1.15)}
+.ponto.h{--c:light-dark(#1D6650,#8fd0b6)}.ponto.p{--c:light-dark(#2B5C94,#A9C8EC)}
+.ponto.h button{bottom:-9px;grid-template-rows:auto auto}.ponto.h button::before{order:2}
+.ponto.p button{top:-9px}
+.ponto.cruza button{gap:62px}
+.nome{position:absolute;left:0;font-weight:700;font-size:16px}
+.nome.h{top:0;color:light-dark(#1D6650,#8fd0b6)}.nome.p{bottom:0;color:light-dark(#2B5C94,#A9C8EC)}
+#conta{display:flex;align-items:baseline;gap:14px;margin:12px 0 20px}
+#conta strong{font-size:64px;line-height:1;font-weight:700;letter-spacing:-.04em}
+#conta span{font-size:18px}
+#conta small{font-size:16px;color:var(--sec)}
+.passos{list-style:none;display:grid;margin:24px 0;padding:0}
+.passos li{padding:11px 14px;border-radius:10px;transition:background-color 200ms}
+.passos li.vai{background:var(--lado);font-weight:600}
+.lado h3{font-size:16px;margin:20px 0 4px;font-weight:600}
+.lado p{color:var(--sec)}
+.acoes{display:flex;gap:8px;margin-top:24px}
+@media(max-width:900px){.mapa{height:auto;display:grid;gap:24px;grid-template-columns:1fr 1fr}.mapa svg{display:none}.nome{position:static}.nome.p{grid-column:2;grid-row:1}.ponto{position:static;transform:none;width:auto;height:auto}.ponto button{position:static;width:100%;grid-template:auto/auto 1fr!important;justify-items:start;text-align:left;align-items:center;gap:12px}.ponto.h button::before{order:0}.ponto button[aria-pressed=true]::before{transform:scale(1.3)}.ponto.cruza button{gap:12px}.mapa ol{display:grid;align-content:start}}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <div class="topo"><h1>Jornada do usuário</h1><a href="movimento.html">Movimento</a><a href="ui-kit.html">UI kit</a><a href="index.html">Todas as telas</a></div>
+  <section class="mapa" aria-label="Mapa da jornada">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <p class="nome h">Helena, psicóloga</p><p class="nome p">Marina, paciente</p>
+    <ol id="ph"></ol><ol id="pp"></ol>
+  </section>
+  <section class="cena" aria-live="polite">
+    <div class="lado"><h2 id="t"></h2><div id="conta"><strong></strong><span></span><small></small></div><button class="cheio" id="assistir">Assistir</button><ol class="passos" id="passos"></ol><h3 id="ha">O que atrapalhava</h3><p id="atrito"></p><h3>O que mudou</h3><p id="mudou"></p><h3 id="hc">O que chega do outro lado</h3><p id="chega"></p><div class="acoes"><button id="volta">Anterior</button><button id="vai">Próximo</button></div></div>
+    <div class="lugar" id="lugar"></div>
+  </section>
+  <section class="parte"><h2>O que a revisão mediu</h2><div class="rola"><table class="quadro"><thead><tr><th>Nas 124 telas</th><th class="n">Antes</th><th class="n">Agora</th></tr></thead><tbody id="medidas"></tbody></table></div></section>
+  <section class="parte"><h2>O que testar com pessoas</h2><p style="margin-top:8px;color:var(--sec)">Ninguém de fora usou o protótipo ainda. Helena e Marina são inventadas, e estas são as dúvidas que só um teste responde. Cinco pessoas de cada lado bastam para começar.</p><div class="rola"><table class="quadro"><thead><tr><th>Quem</th><th>Peça para</th><th>Deu certo se</th></tr></thead><tbody id="testes"></tbody></table></div></section>
+</main>
+<script src="palco.js"></script>
+<script>
+{
+// x em % da largura. passos: '@tela' abre, 'Texto' toca, número espera. toques conta só os necessários.
+const J=globalThis.ROTEIROS=[
+{q:'h',x:6,t:'Convida o paciente',toques:3,antes:3,passos:['@psicologo-pacientes#limpa','Novo paciente','Continuar','Enviar convite'],fim:'psicologo-pacientes',atrito:'O convite saía e a lista não dizia nada.',mudou:'A lista confirma o envio. O botão de enviar fica sempre à vista; antes estava abaixo da dobra.',chega:'Marina recebe o convite no WhatsApp.'},
+{q:'p',x:13,t:'Entra e registra',toques:3,antes:8,passos:['@paciente-convite#limpa','Entrar','Continuar','Salvar registro'],fim:'paciente-lembretes',atrito:'Lembretes, ficha, perguntas e contrato vinham antes do primeiro registro.',mudou:'O primeiro registro é a terceira tela. Ficha e contrato esperam em Hoje, para antes da sessão.',chega:'O primeiro dia já aparece na linha do tempo.'},
+{q:'p',x:27,t:'Registra o dia',toques:2,antes:2,passos:['@paciente-hoje#limpa','Fazer registro','Acelerado hoje','Acelerado hoje','Salvar registro'],fim:'paciente-hoje',atrito:'Depois de salvar, Hoje continuava pedindo o registro.',mudou:'O registro aparece em Hoje e no Histórico, com o que foi marcado, e dá para mudar.',chega:'Humor e sono entram no resumo de Helena.'},
+{q:'h',x:33,t:'Responde a um risco',toques:2,antes:2,passos:['@psicologo-hoje#limpa','Ver resposta','Registrar o que foi feito'],fim:'psicologo-hoje',atrito:'A faixa vermelha continuava igual depois do contato.',mudou:'A faixa vira o registro do contato, com a hora. Nenhuma animação entra nesse caminho.',chega:'O plano de segurança do paciente continua a um toque.'},
+{q:'p',x:41,t:'Conta por voz',toques:3,antes:3,passos:['@paciente-hoje#limpa','Gravar um pensamento',2200,'Terminar',2000,'Enviar para Helena'],fim:'paciente-hoje',atrito:'A tarefa seguia pendente depois do envio.',mudou:'A tarefa fica como feita dos dois lados. A pessoa confere o texto antes de enviar.',chega:'Helena vê “Fez o registro de pensamentos hoje”.'},
+{q:'h',x:48,t:'Abre o dia',toques:2,antes:2,passos:['@psicologo-entrar#limpa','Entrar','Confirmar',1500],fim:'psicologo-hoje',atrito:'',mudou:'O caminho já era curto e continua igual. Hoje abre com a próxima sessão, o sono da semana e a frase da paciente.',chega:''},
+{q:'p',x:56,t:'Prepara a sessão',toques:4,antes:5,passos:['@paciente-hoje#limpa','Confirmar',900,'Sessão com Helena','O que quero conversar','Mostrar para Helena'],fim:'paciente-sessao',atrito:'Confirmar levava para outra tela, e lá era preciso confirmar de novo.',mudou:'A presença é confirmada no próprio botão.',chega:'O assunto aparece em “Ela quer conversar”.'},
+{q:'h',x:65,t:'Atende e assina',toques:3,antes:4,passos:['@psicologo-hoje#limpa','Iniciar sessão','Encerrar sessão',6500,'Assinar evolução'],fim:'psicologo-paciente-prontuario',atrito:'O rascunho não avançava sozinho, e a evolução assinada não entrava no prontuário.',mudou:'O rascunho abre quando fica pronto, liga cada frase à origem, e a evolução assinada já está no prontuário.',chega:''},
+{q:'h',x:79,t:'Envia uma tarefa',toques:2,antes:2,passos:['@psicologo-paciente-tarefas#limpa','Enviar tarefa ou escala','Enviar para Marina'],fim:'psicologo-paciente-tarefas',atrito:'O botão de enviar ficava abaixo da dobra.',mudou:'O botão acompanha o painel, e a tela confirma o envio.',chega:'A tarefa entra em Hoje e em Tarefas.'},
+{q:'p',x:80,t:'Faz a tarefa',toques:2,antes:2,passos:['@paciente-hoje#limpa','Caminhar 20 minutos','Enviar'],fim:'paciente-tarefas',atrito:'A tarefa enviada continuava na lista.',mudou:'A lista mostra o que foi enviado hoje.',chega:'A resposta aparece em Tarefas e escalas.'},
+{q:'p',x:93,t:'Paga a sessão',toques:3,antes:3,passos:['@paciente-hoje#limpa','Sessão com Helena','Pagar a sessão','Copiar código Pix'],fim:'paciente-pix-pago',atrito:'Depois de pagar, Sessão e Pagamentos ainda cobravam.',mudou:'O pagamento some das pendências e vira recibo.',chega:'O resumo de Marina mostra o pagamento.'},
+{q:'h',x:93,t:'Cobra quem atrasou',toques:3,antes:3,passos:['@psicologo-hoje#limpa','Financeiro','Cobrar','Enviar para 2 pessoas'],fim:'psicologo-financeiro',atrito:'A cobrança era enviada sem aviso nenhum.',mudou:'A tela confirma para quantas pessoas foi.',chega:'O Pix chega no WhatsApp e no app.'}];
+const $=i=>document.getElementById(i),YH=96,YP=204,N='http://www.w3.org/2000/svg',svg=document.querySelector('.mapa svg');
+// As duas linhas correm separadas e se encontram na sessão, como as folhas do símbolo.
+const y=(q,x)=>{const b=Math.exp(-(((x-65)/5.5)**2));return q==='h'?YH+b*(150-YH):YP-b*(YP-150)};
+const linha=q=>{let d='';for(let x=0;x<=100;x+=1)d+=(x?'L':'M')+x*12+' '+y(q,x).toFixed(1);return d};
+const traco=(d,c,w,o=1)=>{const p=document.createElementNS(N,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('style',`stroke:${c};stroke-width:${w};opacity:${o}`);p.setAttribute('vector-effect','non-scaling-stroke');p.setAttribute('stroke-linecap','round');svg.append(p);return p};
+const VH='light-dark(#1D6650,#8fd0b6)',VP='light-dark(#2B5C94,#A9C8EC)';
+const passa=[[13,20,'p'],[27,46,'p'],[41,48,'p'],[56,64,'p'],[79,80,'h'],[6,12,'h'],[93,94,'p']].map(([a,b,q])=>{const o=q==='p'?'h':'p',y1=y(q,a),y2=y(o,b),x1=a*12,x2=b*12;return traco(`M${x1} ${y1}C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2}`,q==='p'?VP:VH,1.5,.55)});
+const L=[traco(linha('h'),VH,7),traco(linha('p'),VP,7)];
+const desenha=(p,o)=>{if(MOV.parado())return;const l=p.getTotalLength()*2;p.animate([{strokeDasharray:l,strokeDashoffset:l},{strokeDasharray:l,strokeDashoffset:0}],{fill:'backwards',easing:'cubic-bezier(.6,0,.2,1)',...o})};
+J.forEach((j,i)=>{const li=document.createElement('li');li.className='ponto '+j.q+(j.x===65?' cruza':'');li.style.cssText=`left:${j.x}%;top:${y(j.q,j.x)/3}%`;li.innerHTML=`<button aria-pressed="false">${j.t}</button>`;li.firstChild.onclick=()=>mostra(i,true);$(j.q==='h'?'ph':'pp').append(li);j.b=li.firstChild});
+let n=1;const p=Palco($('lugar'));
+const mostra=(i,toca)=>{n=(i+J.length)%J.length;const j=J[n];J.forEach(x=>x.b.setAttribute('aria-pressed',x===j));$('t').textContent=j.t;if(toca)MOV.titulo($('t'));
+ const [a,b,c]=$('conta').children;a.textContent=j.toques;b.textContent=j.toques===1?'toque':'toques';c.textContent=j.antes>j.toques?'antes eram '+j.antes:'';a.style.color=j.q==='h'?VH:VP;if(toca)MOV.an(a,[{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});
+ $('passos').innerHTML=j.passos.filter(x=>typeof x==='string'&&x[0]!=='@').map(x=>`<li>${x}</li>`).join('');$('atrito').textContent=j.atrito;$('mudou').textContent=j.mudou;$('chega').textContent=j.chega;$('hc').hidden=$('chega').hidden=!j.chega;$('ha').hidden=$('atrito').hidden=!j.atrito;
+ if(toca)[...$('passos').children,$('atrito'),$('mudou'),$('chega')].forEach(e=>MOV.an(e,[{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'}));
+ p.parar();const [t,l]=j.passos[0].slice(1).split('#');p.abrir(t,!!l);$('assistir').textContent='Assistir'};
+const assiste=async()=>{const j=J[n],ls=[...$('passos').children];ls.forEach(l=>l.classList.remove('vai'));$('assistir').textContent='Assistindo';if(innerWidth<=900)$('lugar').scrollIntoView({block:'center',behavior:MOV.parado()?'auto':'smooth'});const ok=await p.tocar(j.passos,{passo:k=>ls.forEach((l,i)=>l.classList.toggle('vai',i===k-1))});if(ok){ls.forEach(l=>l.classList.remove('vai'));$('assistir').textContent='Assistir de novo'}return ok&&p.atual};
+globalThis.JOGO={mostra,assiste,get atual(){return p.atual}};
+$('assistir').onclick=assiste;$('volta').onclick=()=>mostra(n-1,true);$('vai').onclick=()=>mostra(n+1,true);
+$('medidas').innerHTML=[['Ação principal fora da vista ao abrir',29,0],['Botão ou link pequeno demais para o dedo',36,0],['Caminho que só o mouse alcança',35,0],['Tela do app que não se ajusta à largura do celular',19,0],['Tela do psicólogo cortada em 1024 px',47,0],['Botão que não faz nada',9,0],['Toques até o primeiro registro',8,3]].map(([a,b,c])=>`<tr><td>${a}</td><td class="n">${b}</td><td class="n"><strong>${c}</strong></td></tr>`).join('');
+$('testes').innerHTML=[['Paciente','Entrar pelo convite e contar como está','Salva o primeiro registro sem ajuda em até 2 minutos'],['Paciente','Dizer o que significa marcar para cima e para baixo','Explica que são duas coisas e que podem acontecer juntas'],['Paciente','Achar quem chamar numa noite ruim','Chega ao contato em até 10 segundos, de qualquer tela'],['Paciente','Impedir que a psicóloga veja uma parte','Encontra a escolha e confia que ela vale'],['Psicólogo','Contar como foi a semana de Marina antes da sessão','Responde só com a tela Hoje'],['Psicólogo','Assinar a evolução com o rascunho','Confere a origem de pelo menos uma frase antes de assinar'],['Psicólogo','Cobrar quem está atrasado','Termina em até 3 toques'],['Os dois','Usar por uma semana','Não pede para desligar as animações']].map(l=>'<tr>'+l.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+mostra(1);
+addEventListener('load',()=>{L.forEach((l,i)=>desenha(l,{duration:1400,delay:100+i*100}));passa.forEach((l,i)=>desenha(l,{duration:500,delay:700+i*80}));J.forEach(j=>MOV.an(j.b,[{opacity:0},{opacity:1}],{duration:300,easing:'ease-out',delay:100+j.x*11}))});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Movimento" height=352 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds">
+<div class="molas"></div>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const m=$('.molas',raiz),S=window.SaudeMental,n={toque:'Toque',troca:'Troca',entra:'Entrada',cena:'Cena'};
+Object.entries(S.MOLAS).forEach(([k,[r,a]])=>{const b=document.createElement('button');b.innerHTML=`<span class="forte">${n[k]}</span><span class="apoio-2">rigidez ${r}, atrito ${a}, ${S.curva(k).duration} ms</span><span class="pista"><i></i></span>`;m.append(b);let d=0;b.onclick=()=>{const i=$('i',b),p=$('.pista',b),w=p.clientWidth-130,x=d;d=d?0:w;i.style.transform=`translateX(${d}px)`;an(i,[{transform:`translateX(${x}px)`},{transform:`translateX(${d}px)`}],{m:k})}});
+toca(raiz,null,async()=>{for(const b of m.children){b.click();await espera(160)}});
+})();
+</script>
+</div>

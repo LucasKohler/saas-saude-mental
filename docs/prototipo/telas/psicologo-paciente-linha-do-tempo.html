@@ -6,7 +6,7 @@
   <title>Marina Lopes — Linha do tempo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,15 +15,15 @@
     }
 
     :root {
-      --bg-page: #F7F9FB;
+      --bg-page: #FFFFFF;
       --bg-open: #FFFFFF;
-      --line: #CBD5DF;
-      --text-primary: #1A2433;
-      --text-secondary: #556277;
-      --action: #2D4F7C;
+      --line: #DBE2DE;
+      --text-primary: #17211D;
+      --text-secondary: #55625C;
+      --action: #1D6650;
       --on-action: #FFFFFF;
-      --quiet-fill: #E6EDF5;
-      --sleep: #4F6B3F;
+      --quiet-fill: #E4EFEA;
+      --sleep: #2B5C94;
     }
 
     html, body {
@@ -32,7 +32,7 @@
       overflow: hidden;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -229,33 +229,70 @@
       text-underline-offset: 3px;
       margin-left: 6px;
     }
+  
+    .tabs-bar { gap: 24px; flex-wrap: nowrap; }
+    .page-header { height: auto; min-height: 44px; align-items: flex-start; }
+    .header-title-group { display: flex; flex-direction: column; gap: 4px; }
+    .page-subtitle { font-size: 14px; line-height: 20px; color: var(--text-secondary); font-variant-numeric: normal; }
+    .sub-tabs-bar { display: flex; align-items: center; gap: 20px; margin-bottom: 32px; }
+    .sub-tab-item { padding: 6px 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+    .sub-tab-item.is-selected { color: var(--text-primary); border-bottom-color: var(--action); }
+
+    /* Design system: verde age, a cor do paciente marca o que ele registrou, Literata sao as palavras dele */
+    :root { --verde: #1D6650; --verde-claro: #E4EFEA; --paciente: #2B5C94; --paciente-claro: #EAF1F9; --raio: 16px; --controle: #7C8982; }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .page-title { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+    .open-surface, .chart-surface, .agenda-surface, .open-note-surface, .pricing-surface, .mood-surface, .empty-surface { border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel-title { font-weight: 700; letter-spacing: -0.01em; }
+    .risk-line { background-color: #B3261E; color: #FFFFFF; font-weight: 500; }
+    .risk-link { color: #FFFFFF; }
+    .request-block { background-color: var(--paciente-claro); border: 1px solid var(--paciente); border-radius: 10px; }
+    .request-block * { color: var(--paciente); }
+    .nav-rail { background-color: #17473A; height: auto; min-height: 100vh; }
+    .nav-rail .nav-links { padding-top: 0; }
+    .nav-rail .nav-symbol { display: block; margin-bottom: 28px; }
+    .nav-rail .nav-link, .nav-rail .nav-link.is-current { padding: 10px 12px; font-weight: 500; color: #FFFFFF; }
+    .nav-rail .nav-link.is-current { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail .nav-user { color: #FFFFFF; }
+    .nav-rail .nav-user[aria-current] { background-color: #FFFFFF; color: #17473A; }
+    .nav-rail :focus-visible { outline-color: #FFFFFF; }
+    .main-area { padding-left: 40px; }
+    .tabs-bar { gap: 19px; }
   </style>
+  <link rel="stylesheet" href="sistema.css">
+  <script src="movimento.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <nav class="nav-rail" aria-label="Navegação principal">
       <div class="nav-links">
+        <svg class="nav-symbol" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#5FA68C"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#A9C8EC"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
         <a href="psicologo-hoje.html" class="nav-link">Hoje</a>
         <a href="#" class="nav-link">Agenda</a>
         <a href="#" class="nav-link is-current" aria-current="page">Pacientes</a>
         <a href="#" class="nav-link">Financeiro</a>
       </div>
-      <div class="nav-user">Helena Prado</div>
+      <a href="psicologo-assinatura.html" class="nav-user">Helena Prado</a>
     </nav>
 
     <main class="main-area">
       <header class="page-header">
-        <h1 class="page-title">Marina Lopes</h1>
+        <div class="header-title-group">
+          <h1 class="page-title">Marina Lopes</h1>
+          <p class="page-subtitle">34 anos, toda terça às 14:00, online, desde março de 2026</p>
+        </div>
         <a href="#" class="header-link">Perguntar ao histórico</a>
       </header>
 
       <nav class="tabs-bar" aria-label="Seções do paciente">
-        <a href="#" class="tab-item">Resumo</a>
-        <a href="#" class="tab-item is-selected" aria-current="page">Linha do tempo</a>
-        <a href="#" class="tab-item">Prontuário</a>
-        <a href="#" class="tab-item">Tarefas e escalas</a>
-        <a href="#" class="tab-item">Plano de segurança</a>
-        <a href="#" class="tab-item">Acompanhamento</a>
+        <a href="psicologo-paciente-resumo.html" class="tab-item">Resumo</a>
+        <a href="psicologo-paciente-linha-do-tempo.html" class="tab-item is-selected" aria-current="page">Linha do tempo</a>
+        <a href="psicologo-paciente-prontuario.html" class="tab-item">Prontuário</a>
+        <a href="psicologo-paciente-tarefas.html" class="tab-item">Tarefas e escalas</a>
+        <a href="psicologo-paciente-plano-seguranca.html" class="tab-item">Plano de segurança</a>
+        <a href="psicologo-paciente-sessoes.html" class="tab-item">Sessões e pagamentos</a>
+        <a href="psicologo-paciente-documentos.html" class="tab-item">Documentos</a>
+        <a href="psicologo-paciente-cadastro.html" class="tab-item">Cadastro</a>
       </nav>
 
       <div class="control-row">
@@ -281,51 +318,51 @@
             - Date axis: y=496
         -->
         <svg class="timeline-svg" viewBox="0 0 952 516" role="img" aria-label="Gráfico de humor, sono e medicação de 17 ago a 15 set">
-          <g font-family="Hanken Grotesk, sans-serif">
+          <g font-family="Schibsted Grotesk, sans-serif">
             <!-- Vertical dashed session marks: 25 ago (idx 8 -> x=307.2), 1 set (idx 15 -> x=495.4), 8 set (idx 22 -> x=683.7) -->
-            <line x1="307.2" y1="30" x2="307.2" y2="472" stroke="#CBD5DF" stroke-width="1" stroke-dasharray="4 4" />
-            <line x1="495.4" y1="30" x2="495.4" y2="472" stroke="#CBD5DF" stroke-width="1" stroke-dasharray="4 4" />
-            <line x1="683.7" y1="30" x2="683.7" y2="472" stroke="#CBD5DF" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="307.2" y1="30" x2="307.2" y2="472" stroke="#DBE2DE" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="495.4" y1="30" x2="495.4" y2="472" stroke="#DBE2DE" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="683.7" y1="30" x2="683.7" y2="472" stroke="#DBE2DE" stroke-width="1" stroke-dasharray="4 4" />
 
             <!-- Session & PHQ-9 labels -->
-            <text x="307.2" y="20" font-size="14" font-weight="400" fill="#556277" text-anchor="middle">Sessão</text>
-            <text x="495.4" y="20" font-size="14" font-weight="400" fill="#556277" text-anchor="middle" style="font-variant-numeric: tabular-nums;">PHQ-9: 8</text>
+            <text x="307.2" y="20" font-size="14" font-weight="400" fill="#55625C" text-anchor="middle">Sessão</text>
+            <text x="495.4" y="20" font-size="14" font-weight="400" fill="#55625C" text-anchor="middle" style="font-variant-numeric: normal;">PHQ-9: 8</text>
 
             <!-- Annotation at 12 set (idx 26 -> x=791.3, y=60) -->
-            <line x1="791.3" y1="54" x2="774" y2="34" stroke="#556277" stroke-width="1" />
-            <line x1="774" y1="34" x2="758" y2="34" stroke="#556277" stroke-width="1" />
-            <text x="752" y="38" font-size="14" font-weight="400" fill="#1A2433" text-anchor="end">“No sábado eu não parava.”</text>
+            <line x1="791.3" y1="54" x2="774" y2="34" stroke="#55625C" stroke-width="1" />
+            <line x1="774" y1="34" x2="758" y2="34" stroke="#55625C" stroke-width="1" />
+            <text x="752" y="38" font-size="15" font-family="Literata, Georgia, serif" font-weight="400" fill="#17211D" text-anchor="end">“No sábado eu não parava.”</text>
 
             <!-- BAND: Humor -->
-            <text x="0" y="64" font-size="14" font-weight="600" fill="#1A2433">Humor</text>
-            <text x="76" y="64" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">+4</text>
-            <text x="76" y="157" font-size="14" font-weight="400" fill="#556277" text-anchor="end">estável</text>
-            <text x="76" y="248" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">−4</text>
+            <text x="0" y="64" font-size="14" font-weight="600" fill="#17211D">Humor</text>
+            <text x="76" y="64" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">+4</text>
+            <text x="76" y="157" font-size="14" font-weight="400" fill="#55625C" text-anchor="end">estável</text>
+            <text x="76" y="248" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">−4</text>
 
             <!-- Humor centre line (estável = 0) -->
-            <line x1="92" y1="152" x2="872" y2="152" stroke="#CBD5DF" stroke-width="1" />
+            <line x1="92" y1="152" x2="872" y2="152" stroke="#DBE2DE" stroke-width="1" />
 
-            <!-- Elevation solid line (#2D4F7C):
+            <!-- Elevation solid line (#2B5C94):
                  idx 0..23 mostly 0 with small 1s; idx 24..29: 1, 2, 4, 3, 2, 1 -->
             <polyline
               fill="none"
-              stroke="#2D4F7C"
+              stroke="#2B5C94"
               stroke-width="2"
               points="92,152 118.9,152 145.8,129 172.7,152 199.6,152 226.5,152 253.4,129 280.3,152 307.2,152 334.1,152 361.0,129 387.9,129 414.8,152 441.7,152 468.6,152 495.4,152 522.3,129 549.2,152 576.1,152 603.0,152 629.9,129 656.8,152 683.7,152 710.6,152 737.5,129 764.4,106 791.3,60 818.2,83 845.1,106 872,129"
             />
 
-            <!-- Depression dashed line (#2D4F7C):
+            <!-- Depression dashed line (#2B5C94):
                  idx 0..23 mostly 0 with small 1s; idx 24..29: 0, 0, 2, 3, 1, 0 -->
             <polyline
               fill="none"
-              stroke="#2D4F7C"
+              stroke="#2B5C94"
               stroke-width="2"
               stroke-dasharray="5 4"
               points="92,152 118.9,175 145.8,152 172.7,152 199.6,175 226.5,152 253.4,152 280.3,152 307.2,175 334.1,152 361.0,152 387.9,152 414.8,175 441.7,152 468.6,152 495.4,175 522.3,152 549.2,152 576.1,175 603.0,152 629.9,152 656.8,152 683.7,175 710.6,152 737.5,152 764.4,152 791.3,198 818.2,221 845.1,175 872,152"
             />
 
             <!-- Elevation square markers -->
-            <g fill="#2D4F7C">
+            <g fill="#2B5C94">
               <rect x="89" y="149" width="6" height="6" />
               <rect x="115.9" y="149" width="6" height="6" />
               <rect x="142.8" y="126" width="6" height="6" />
@@ -359,7 +396,7 @@
             </g>
 
             <!-- Depression square markers (outlined white fill so dashed series stays distinct) -->
-            <g fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5">
+            <g fill="#FFFFFF" stroke="#2B5C94" stroke-width="1.5">
               <rect x="115.9" y="172" width="6" height="6" />
               <rect x="196.6" y="172" width="6" height="6" />
               <rect x="304.2" y="172" width="6" height="6" />
@@ -374,29 +411,29 @@
             </g>
 
             <!-- Direct series labels at right end -->
-            <text x="882" y="133" font-size="14" font-weight="500" fill="#2D4F7C">elevação</text>
-            <text x="882" y="157" font-size="14" font-weight="400" fill="#2D4F7C">depressão</text>
+            <text x="882" y="133" font-size="14" font-weight="500" fill="#2B5C94">elevação</text>
+            <text x="882" y="157" font-size="14" font-weight="400" fill="#2B5C94">depressão</text>
 
             <!-- BAND: Sono -->
-            <text x="0" y="296" font-size="14" font-weight="600" fill="#1A2433">Sono</text>
-            <text x="76" y="296" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">8 h</text>
-            <text x="76" y="352" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">6 h</text>
-            <text x="76" y="408" font-size="14" font-weight="400" fill="#556277" text-anchor="end" style="font-variant-numeric: tabular-nums;">4 h</text>
+            <text x="0" y="296" font-size="14" font-weight="600" fill="#17211D">Sono</text>
+            <text x="76" y="296" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">8 h</text>
+            <text x="76" y="352" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">6 h</text>
+            <text x="76" y="408" font-size="14" font-weight="400" fill="#55625C" text-anchor="end" style="font-variant-numeric: normal;">4 h</text>
 
             <!-- Baseline for Sono (4 h) -->
-            <line x1="92" y1="404" x2="872" y2="404" stroke="#CBD5DF" stroke-width="1" />
+            <line x1="92" y1="404" x2="872" y2="404" stroke="#DBE2DE" stroke-width="1" />
 
-            <!-- Sono moss line (#4F6B3F):
+            <!-- Sono moss line (#2B5C94):
                  Around 7 until 9 set (y=320 for 7h, 334 for 6.5h, 306 for 7.5h), then 10..15 set: 6, 5, 4, 4, 5, 6 (348, 376, 404, 404, 376, 348) -->
             <polyline
               fill="none"
-              stroke="#4F6B3F"
+              stroke="#2B5C94"
               stroke-width="2"
               points="92,320 118.9,320 145.8,320 172.7,334 199.6,320 226.5,306 253.4,320 280.3,320 307.2,334 334.1,320 361.0,320 387.9,306 414.8,320 441.7,320 468.6,320 495.4,334 522.3,320 549.2,320 576.1,320 603.0,306 629.9,320 656.8,320 683.7,320 710.6,320 737.5,348 764.4,376 791.3,404 818.2,404 845.1,376 872,348"
             />
 
             <!-- Sono square markers -->
-            <g fill="#4F6B3F">
+            <g fill="#2B5C94">
               <rect x="89" y="317" width="6" height="6" />
               <rect x="115.9" y="317" width="6" height="6" />
               <rect x="142.8" y="317" width="6" height="6" />
@@ -430,8 +467,8 @@
             </g>
 
             <!-- BAND: Remédio -->
-            <text x="0" y="460" font-size="14" font-weight="600" fill="#1A2433">Remédio</text>
-            <g fill="#2D4F7C">
+            <text x="0" y="460" font-size="14" font-weight="600" fill="#17211D">Remédio</text>
+            <g fill="#2B5C94">
               <rect x="88" y="452" width="8" height="8" />
               <rect x="114.9" y="452" width="8" height="8" />
               <rect x="141.8" y="452" width="8" height="8" />
@@ -458,15 +495,15 @@
               <rect x="706.6" y="452" width="8" height="8" />
               <rect x="733.5" y="452" width="8" height="8" />
               <!-- 11 set (idx 25) and 12 set (idx 26): empty outlined squares -->
-              <rect x="760.4" y="452" width="8" height="8" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
-              <rect x="787.3" y="452" width="8" height="8" fill="#FFFFFF" stroke="#2D4F7C" stroke-width="1.5" />
+              <rect x="760.4" y="452" width="8" height="8" fill="#FFFFFF" stroke="#2B5C94" stroke-width="1.5" />
+              <rect x="787.3" y="452" width="8" height="8" fill="#FFFFFF" stroke="#2B5C94" stroke-width="1.5" />
               <rect x="814.2" y="452" width="8" height="8" />
               <rect x="841.1" y="452" width="8" height="8" />
               <rect x="868" y="452" width="8" height="8" />
             </g>
 
             <!-- Date axis labels every 4 days from 17 ago to 15 set -->
-            <g font-size="14" font-weight="400" fill="#556277" text-anchor="middle" style="font-variant-numeric: tabular-nums;">
+            <g font-size="14" font-weight="400" fill="#55625C" text-anchor="middle" style="font-variant-numeric: normal;">
               <text x="92" y="502">17 ago</text>
               <text x="199.6" y="502">21 ago</text>
               <text x="307.2" y="502">25 ago</text>
@@ -486,6 +523,7 @@
       </p>
     </main>
   </div>
+<script src="estado.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

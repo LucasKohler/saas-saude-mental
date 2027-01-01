@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoje — Terça, 15 de setembro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --page: #FFFFFF;
+      --ink: #1A2FB5;
+      --on-ink: #FFFFFF;
+      --ruled-line: #C5D0F2;
+      --pencil: #62666F;
+      --selected: #E9EDFB;
+      --risk: #B3261E;
+      --line-step: 40px;
+      --margin-x: 76px;
+    }
+
+    html, body {
+      width: 390px;
+      min-height: 844px;
+      height: 844px;
+      overflow: hidden;
+      background-color: var(--page);
+      color: var(--ink);
+      font-family: 'Atkinson Hyperlegible Next', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .mobile-shell {
+      width: 390px;
+      height: 844px;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--page);
+    }
+
+    /* Title band above the ruled area */
+    .page-header {
+      padding: 24px 20px 16px 20px;
+      border-bottom: 1px solid var(--ruled-line);
+      background-color: var(--page);
+    }
+
+    .page-title {
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ruled notebook area with 76px vertical ink margin */
+    .notebook-page {
+      position: relative;
+      flex: 1;
+      background-color: var(--page);
+      background-image: linear-gradient(
+        to bottom,
+        transparent 39px,
+        var(--ruled-line) 39px,
+        var(--ruled-line) 40px
+      );
+      background-size: 100% 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Vertical ink margin line at 76px */
+    .notebook-page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--margin-x);
+      width: 1.5px;
+      background-color: var(--ink);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .notebook-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .path {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .moment-row {
+      display: grid;
+      grid-template-columns: var(--margin-x) 1fr;
+      align-items: start;
+    }
+
+    .moment-label {
+      padding: 0 12px 0 8px;
+      text-align: right;
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .moment-row--open .moment-label {
+      font-weight: 700;
+    }
+
+    .moment-row--future .moment-label {
+      color: var(--pencil);
+    }
+
+    .moment-body {
+      padding: 0 20px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 40px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .moment-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Open item on the ruled lines (no card, no filled surface) */
+    .open-area {
+      padding: 0 20px 0 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .open-title {
+      font-size: 24px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 52px;
+      border-radius: 4px;
+      border: none;
+      background-color: var(--ink);
+      color: var(--on-ink);
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .link-mic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 8px;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Spacer of exactly one ruled line */
+    .rule-spacer {
+      height: 40px;
+    }
+
+    /* Future task row */
+    .moment-task-link {
+      padding: 0 20px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80px;
+      text-decoration: none;
+      color: var(--pencil);
+    }
+
+    .moment-task-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .moment-task {
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--pencil);
+    }
+
+    .moment-sub {
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--pencil);
+    }
+
+    /* Session row aligned to margin */
+    .session-row {
+      display: grid;
+      grid-template-columns: var(--margin-x) 1fr;
+      align-items: center;
+      min-height: 80px;
+    }
+
+    .session-content {
+      padding: 0 20px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .session-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .session-title {
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .session-time {
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--pencil);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      padding: 0 16px;
+      border-radius: 4px;
+      border: 1.5px solid var(--ink);
+      background-color: var(--page);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Bottom dock sits cleanly over the bottom of the page */
+    .bottom-dock {
+      position: relative;
+      z-index: 2;
+      background-color: var(--page);
+      border-top: 1px solid var(--ruled-line);
+      padding: 12px 20px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-help {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      height: 52px;
+      border-radius: 4px;
+      border: 1.5px solid var(--ink);
+      background-color: var(--page);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--ruled-line);
+      margin: 0 -20px;
+      padding: 4px 8px 8px 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 52px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 400;
+    }
+
+    .nav-item.is-current {
+      background-color: var(--selected);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="page-header">
+      <h1 class="page-title">Terça, 15 de setembro</h1>
+    </header>
+
+    <div class="notebook-page">
+      <main class="notebook-content">
+        <section class="path" aria-label="Percurso do dia">
+          <!-- Manhã -->
+          <div class="moment-row">
+            <span class="moment-label">Manhã</span>
+            <div class="moment-body">
+              <span class="moment-done">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Remédio tomado às 08:10</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="rule-spacer" aria-hidden="true"></div>
+
+          <!-- Agora -->
+          <div class="moment-row moment-row--open">
+            <span class="moment-label">Agora</span>
+            <div class="open-area">
+              <h2 class="open-title">Como você está?</h2>
+              <a href="#" class="btn-primary">Fazer registro</a>
+              <a href="#" class="link-mic">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="12" rx="0" />
+                  <path d="M5 10a7 7 0 0 0 14 0" />
+                  <line x1="12" y1="17" x2="12" y2="22" />
+                  <line x1="8" y1="22" x2="16" y2="22" />
+                </svg>
+                <span>Gravar um pensamento</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="rule-spacer" aria-hidden="true"></div>
+
+          <!-- Depois -->
+          <div class="moment-row moment-row--future">
+            <span class="moment-label">Depois</span>
+            <a href="#" class="moment-task-link">
+              <span class="moment-task-group">
+                <span class="moment-task">Caminhar 20 minutos</span>
+                <span class="moment-sub">Até domingo</span>
+              </span>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A2FB5" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+        </section>
+
+        <div class="rule-spacer" aria-hidden="true"></div>
+
+        <!-- Próxima sessão -->
+        <section class="session-row" aria-label="Próxima sessão">
+          <span aria-hidden="true"></span>
+          <div class="session-content">
+            <div class="session-info">
+              <span class="session-title">Sessão com Helena</span>
+              <span class="session-time">Terça que vem, 14:00</span>
+            </div>
+            <a href="#" class="btn-outline">Confirmar</a>
+          </div>
+        </section>
+      </main>
+
+      <div class="bottom-dock">
+        <a href="#" class="btn-help">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Preciso de ajuda agora</span>
+        </a>
+
+        <nav class="bottom-nav" aria-label="Navegação principal">
+          <a href="#" class="nav-item is-current" aria-current="page">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" />
+              <rect x="10" y="10" width="4" height="4" fill="currentColor" />
+            </svg>
+            <span>Hoje</span>
+          </a>
+          <a href="#" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" />
+              <polyline points="8 12 11 15 16 9" />
+            </svg>
+            <span>Tarefas</span>
+          </a>
+          <a href="#" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+            <span>Histórico</span>
+          </a>
+          <a href="#" class="nav-item">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <rect x="8" y="4" width="8" height="8" />
+              <path d="M5 20v-4h14v4" />
+            </svg>
+            <span>Perfil</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

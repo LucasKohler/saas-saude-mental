@@ -1,0 +1,12 @@
+<!-- @dsCard group="Movimento" height=436 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds ds-app">
+<div class="palco app-mini"><div class="tela-mini" data-a><h2>Como você está?</h2><div class="linha-campo"><span>Sono</span><span class="contador"><button type="button" tabindex="-1" aria-hidden="true">−</button><output>6 h</output><button type="button" tabindex="-1" aria-hidden="true">+</button></span></div><button class="botao cheio app" data-ir>Salvar registro</button></div>
+<div class="tela-mini" data-b hidden><h2>Terça, 15 de setembro</h2><div class="bloco-paciente" data-pousa><div class="feito"><svg class="selo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><polyline points="7 12.5 10.5 16 17 9"/></svg><span>Registrado às 8:40<span class="apoio-2 bloco">Dormiu 6 h</span></span></div></div></div></div><p class="repetir"><button class="ligacao" data-r>Repetir</button></p>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const p=$('.palco',raiz),a=$('[data-a]',raiz),b=$('[data-b]',raiz),volta=()=>{a.hidden=false;b.hidden=true};
+const vai=toca(p,$('[data-r]',raiz),async()=>{volta();await espera(350);await window.SaudeMental.conclui($('[data-ir]',raiz),{cor:window.SaudeMental.AZUL,voz:'Registro salvo',troca:()=>{a.hidden=true;b.hidden=false},ate:()=>$('[data-pousa]',raiz)});window.SaudeMental.selo($('.selo',b))});$('[data-ir]',raiz).onclick=vai;
+})();
+</script>
+</div>

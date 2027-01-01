@@ -1,0 +1,10 @@
+<!-- @dsCard group="Entrada" height=88 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<div class="ds ds-app">
+<div class="linha-campo"><span>Sono</span><span class="contador"><button type="button" aria-label="Diminuir horas de sono">−</button><output>6 h</output><button type="button" aria-label="Aumentar horas de sono">+</button></span></div>
+<script>
+(()=>{const raiz=document.currentScript.closest(".ds"),{$,$$,an,toca,espera}=window.SaudeMental;
+const o=$('output',raiz);let v=6;$$('button',raiz).forEach((b,i)=>b.onclick=()=>{const n=v+(i?.5:-.5);if(n<0||n>14)return;v=n;o.textContent=String(v).replace('.',',')+' h';an(o,[{transform:`translateY(${i?6:-6}px)`,opacity:0},{transform:'none',opacity:1}],{m:'toque'})});
+})();
+</script>
+</div>

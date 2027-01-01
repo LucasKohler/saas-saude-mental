@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #FFFFFF;
+      --green: #123B2E;
+      --on-green: #FFFFFF;
+      --pink: #FFC4D3;
+      --on-pink: #123B2E;
+      --text-primary: #14241D;
+      --text-secondary: #51635A;
+      --line: #D3DCD6;
+    }
+
+    html, body {
+      width: 100%;
+      min-width: 1280px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .hero-left a:focus-visible {
+      outline: 2px solid var(--on-green);
+      outline-offset: 2px;
+    }
+
+    .site-shell {
+      width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top navigation — 72px */
+    .site-header {
+      height: 72px;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg-page);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header-link {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .header-link.is-current {
+      color: var(--green);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--green);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--green);
+      background: transparent;
+      color: var(--green);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* First 760px: 72px header + 688px two-voice split */
+    .split-hero {
+      display: grid;
+      grid-template-columns: 640px 640px;
+      min-height: 688px;
+      width: 1280px;
+    }
+
+    .hero-left {
+      background-color: var(--green);
+      color: var(--on-green);
+      padding: 64px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--on-green);
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-top: 8px;
+    }
+
+    /* Single filled primary button on the screen */
+    .btn-primary-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--on-green);
+      color: var(--green);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .text-action-white {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--on-green);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Right half: patient pink */
+    .hero-right {
+      background-color: var(--pink);
+      color: var(--on-pink);
+      padding: 56px 40px 40px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .patient-quote {
+      font-family: 'Literata', Georgia, serif;
+      font-size: 44px;
+      line-height: 52px;
+      font-weight: 400;
+      font-style: normal;
+      color: var(--on-pink);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .timeline-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Lower content on white surface */
+    .lower-content {
+      padding: 72px 48px 48px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      background-color: var(--bg-page);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .pillar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pillar-title {
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pillar-body {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .closing-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .closing-title {
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .site-footer {
+      padding: 24px 48px 48px 48px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .footer-link {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+      .hero-right { justify-content: center; gap: 56px; padding: 56px 64px; }
+    .patient-quote { font-size: 52px; line-height: 60px; text-wrap: balance; }
+    .chart-wrap { display: block; }
+    .chart-title { font-size: 16px; line-height: 24px; font-weight: 500; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-left">
+        <a href="site-inicio.html" class="brand-mark" aria-label="Início">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" role="img" aria-label="Símbolo"><path d="M17 3a14 14 0 0 1 14 14a14 14 0 0 1-14 14H3V17A14 14 0 0 1 17 3Z" fill="#1E6B50"/><path d="M31 17h14v14a14 14 0 0 1-28 0a14 14 0 0 1 14-14Z" fill="#FFC4D3"/><path d="M31 17a14 14 0 0 1-14 14a14 14 0 0 1 14-14Z" fill="#FFFFFF"/></svg>
+        </a>
+        <nav class="header-nav" aria-label="Navegação principal">
+          <a href="site-inicio.html" class="header-link is-current" aria-current="page">Início</a>
+          <a href="site-precos.html" class="header-link">Preços</a>
+          <a href="site-seguranca.html" class="header-link">Segurança</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a href="psicologo-entrar.html" class="header-link">Entrar</a>
+        <a href="psicologo-criar-conta.html" class="btn-outline">Criar conta</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="split-hero" aria-labelledby="hero-title">
+        <div class="hero-left">
+          <h1 id="hero-title" class="hero-title">O que aconteceu entre uma sessão e outra, antes do paciente entrar na sala</h1>
+          <p class="hero-subtitle">Diário no celular do paciente, resumo pronto para você e prontuário no mesmo lugar.</p>
+          <div class="hero-actions">
+            <a href="psicologo-criar-conta.html" class="btn-primary-white">Criar conta grátis</a>
+            <a href="site-precos.html" class="text-action-white">Ver preços</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <p class="patient-quote">“No sábado eu não parava.”</p>
+          <div class="chart-wrap">
+            <p class="chart-title">Horas de sono</p>
+            <svg class="timeline-svg" viewBox="0 0 380 124" role="img" aria-label="Horas de sono nos últimos 7 dias: quarta 7, quinta 6, sexta 5, sábado 4, domingo 4, segunda 5, terça 6">
+                  <line x1="20" y1="92" x2="360" y2="92" stroke="#123B2E" stroke-opacity="0.25" stroke-width="1" />
+                  <polyline
+                    fill="none"
+                    stroke="#123B2E"
+                    stroke-width="2"
+                    points="28,30 82,46 136,62 190,78 244,78 298,62 352,46"
+                  />
+                  <rect x="25" y="27" width="6" height="6" fill="#123B2E" />
+                  <rect x="79" y="43" width="6" height="6" fill="#123B2E" />
+                  <rect x="133" y="59" width="6" height="6" fill="#123B2E" />
+                  <rect x="187" y="75" width="6" height="6" fill="#123B2E" />
+                  <rect x="241" y="75" width="6" height="6" fill="#123B2E" />
+                  <rect x="295" y="59" width="6" height="6" fill="#123B2E" />
+                  <rect x="349" y="43" width="6" height="6" fill="#123B2E" />
+                  <g font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="700" fill="#123B2E" text-anchor="middle" style="font-variant-numeric: normal;">
+                    <text x="28" y="18">7</text>
+                    <text x="82" y="34">6</text>
+                    <text x="136" y="50">5</text>
+                    <text x="190" y="66">4</text>
+                    <text x="244" y="66">4</text>
+                    <text x="298" y="50">5</text>
+                    <text x="352" y="34">6</text>
+                  </g>
+                  <g font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="400" fill="#123B2E" text-anchor="middle">
+                    <text x="28" y="114">qua</text>
+                    <text x="82" y="114">qui</text>
+                    <text x="136" y="114">sex</text>
+                    <text x="190" y="114">sáb</text>
+                    <text x="244" y="114">dom</text>
+                    <text x="298" y="114">seg</text>
+                    <text x="352" y="114">ter</text>
+                  </g>
+                </svg>
+          </div>
+        </div>
+      </section>
+
+      <div class="lower-content">
+        <section class="pillars-grid" aria-label="Como funciona">
+          <div class="pillar">
+            <h2 class="pillar-title">O paciente registra em um minuto</h2>
+            <p class="pillar-body">Humor, sono, remédio e pensamentos, por toque ou por voz.</p>
+          </div>
+          <div class="pillar">
+            <h2 class="pillar-title">Você lê antes da sessão</h2>
+            <p class="pillar-body">O resumo da semana, com a origem de cada frase.</p>
+          </div>
+          <div class="pillar">
+            <h2 class="pillar-title">Você assina a evolução</h2>
+            <p class="pillar-body">A IA só prepara o rascunho. Usar ou não é escolha sua.</p>
+          </div>
+        </section>
+
+        <section class="closing-cta" aria-labelledby="closing-title">
+          <h2 id="closing-title" class="closing-title">Comece com 3 pacientes, sem pagar</h2>
+          <a href="psicologo-criar-conta.html" class="btn-outline">Criar conta</a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a href="site-termos.html" class="footer-link">Termos</a>
+      <a href="site-privacidade.html" class="footer-link">Privacidade</a>
+      <a href="#" class="footer-link">Contato</a>
+    </footer>
+  </div>
+</body>
+</html>

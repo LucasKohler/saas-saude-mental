@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoje — Terça, 15 de setembro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --page: #FFFFFF;
+      --ink: #1A2FB5;
+      --on-ink: #FFFFFF;
+      --rule: #C5D0F2;
+      --pencil: #62666F;
+      --selected: #E9EDFB;
+      --risk: #B3261E;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--page);
+      color: var(--ink);
+      font-family: 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--page);
+    }
+
+    /* Left navigation rail: 200px, ruled every 40px */
+    .nav-rail {
+      width: 200px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--rule);
+      background-color: var(--page);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 39px,
+        var(--rule) 39px,
+        var(--rule) 40px
+      );
+      background-position: 0 96px;
+      padding-bottom: 40px;
+    }
+
+    .nav-top {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-slot {
+      height: 96px;
+      padding: 32px 24px 0 24px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 24px;
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 0;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .nav-link.is-current {
+      background-color: var(--selected);
+      font-weight: 700;
+    }
+
+    .nav-user {
+      height: 40px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* Main notebook area */
+    .main-area {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--page);
+    }
+
+    /* Vertical ink margin line: 1.5px, full height of the page, 140px from left of content area */
+    .main-area::before {
+      content: "";
+      position: absolute;
+      left: 140px;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background-color: var(--ink);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .page-header {
+      height: 96px;
+      padding: 32px 48px 16px 164px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .page-title {
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 4px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--selected);
+    }
+
+    /* Ruled content area starting under the title */
+    .ruled-content {
+      flex: 1;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 39px,
+        var(--rule) 39px,
+        var(--rule) 40px
+      );
+      padding-bottom: 40px;
+    }
+
+    /* Notebook row: 140px left margin + right content */
+    .nb-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      align-items: start;
+      min-height: 40px;
+    }
+
+    .margin-cell {
+      padding: 0 20px 0 16px;
+      text-align: right;
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .margin-cell--open {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .margin-cell--future {
+      color: var(--pencil);
+    }
+
+    .body-cell {
+      padding: 0 48px 0 24px;
+      min-height: 40px;
+    }
+
+    /* Risk line */
+    .risk-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 40px;
+    }
+
+    .risk-text {
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--risk);
+    }
+
+    .risk-link {
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--risk);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Timeline rows */
+    .session-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 40px;
+    }
+
+    .row-name {
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .row-name--future {
+      color: var(--pencil);
+    }
+
+    .pending-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+    }
+
+    .pending-square {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 0;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .pending-label {
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .ink-link {
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+    }
+
+    /* Open patient in place */
+    .open-session {
+      padding-top: 0;
+    }
+
+    .open-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      min-height: 40px;
+    }
+
+    .open-name {
+      font-size: 30px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .open-mode {
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .open-body {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 40px;
+      align-items: start;
+      margin-top: 40px;
+    }
+
+    .open-notes {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .open-note {
+      font-size: 18px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .open-note--pencil {
+      color: var(--pencil);
+    }
+
+    .sleep-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sleep-title {
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sleep-chart {
+      width: 100%;
+      max-width: 380px;
+      height: 200px;
+      display: block;
+    }
+
+    .sleep-quote {
+      font-size: 24px;
+      line-height: 40px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-top: 0;
+    }
+
+    .open-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      min-height: 40px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 24px;
+      border-radius: 4px;
+      border: none;
+      background-color: var(--ink);
+      color: var(--on-ink);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .open-link {
+      font-size: 15px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+    }
+
+    /* Spacer row */
+    .spacer-line {
+      height: 40px;
+    }
+
+    /* Mobile 390px */
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-rail {
+        width: 100%;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        background-image: none;
+        padding: 16px 20px;
+        gap: 12px;
+      }
+
+      .nav-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .brand-slot {
+        height: auto;
+        padding: 0;
+      }
+
+      .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .nav-link {
+        min-height: 48px;
+        padding: 0 12px;
+        font-size: 15px;
+      }
+
+      .nav-user {
+        display: none;
+      }
+
+      .main-area::before {
+        left: 76px;
+      }
+
+      .page-header {
+        height: auto;
+        padding: 20px 20px 16px 92px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .page-title {
+        font-size: 28px;
+        line-height: 36px;
+      }
+
+      .btn-outline,
+      .btn-primary {
+        height: 52px;
+        width: 100%;
+      }
+
+      .nb-row {
+        grid-template-columns: 76px 1fr;
+      }
+
+      .margin-cell {
+        padding: 0 12px 0 8px;
+        font-size: 14px;
+      }
+
+      .body-cell {
+        padding: 0 16px 0 16px;
+      }
+
+      .risk-row {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .risk-link,
+      .ink-link,
+      .open-link {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .session-line {
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+
+      .open-body {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 20px;
+      }
+
+      .sleep-chart {
+        max-width: 100%;
+      }
+
+      .open-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="Navegação principal">
+      <div class="nav-top">
+        <div class="brand-slot">
+          <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Símbolo"><g fill="none" stroke-width="7"><path d="M8.5 6v12A15.5 15.5 0 0 0 24 33.5" stroke="#A3A8B3"/><path d="M39.5 6v12A15.5 15.5 0 0 1 24 33.5" stroke="#1A2FB5"/><path d="M24 6v38" stroke="#1A2FB5"/></g></svg>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="nav-link is-current" aria-current="page">Hoje</a>
+          <a href="#" class="nav-link">Agenda</a>
+          <a href="#" class="nav-link">Pacientes</a>
+          <a href="#" class="nav-link">Financeiro</a>
+        </div>
+      </div>
+      <div class="nav-user">Helena Prado</div>
+    </nav>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h1 class="page-title">Terça, 15 de setembro</h1>
+        <a href="#" class="btn-outline">Marcar sessão</a>
+      </header>
+
+      <div class="ruled-content">
+        <!-- Risk line -->
+        <div class="nb-row" role="status">
+          <div class="margin-cell"></div>
+          <div class="body-cell">
+            <div class="risk-row">
+              <span class="risk-text">Rafael Moura marcou pensamentos de se machucar na escala de ontem à noite.</span>
+              <a href="#" class="risk-link">Ver resposta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="spacer-line" aria-hidden="true"></div>
+
+        <!-- Timeline -->
+        <section aria-label="Linha do tempo do dia">
+          <!-- 09:00 -->
+          <div class="nb-row">
+            <div class="margin-cell">09:00</div>
+            <div class="body-cell">
+              <div class="session-line">
+                <span class="row-name">Caio Ramos</span>
+                <span class="pending-group">
+                  <span class="pending-square" aria-hidden="true"></span>
+                  <a href="#" class="ink-link">Assinar evolução</a>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10:00 -->
+          <div class="nb-row">
+            <div class="margin-cell">10:00</div>
+            <div class="body-cell">
+              <div class="session-line">
+                <span class="row-name">Beatriz Nunes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spacer-line" aria-hidden="true"></div>
+
+          <!-- 14:00 (Open in place) -->
+          <div class="nb-row open-session">
+            <div class="margin-cell margin-cell--open">14:00</div>
+            <div class="body-cell">
+              <article>
+                <div class="open-header">
+                  <h2 class="open-name">Marina Lopes</h2>
+                  <span class="open-mode">Online</span>
+                </div>
+
+                <div class="open-body">
+                  <div class="open-notes">
+                    <p class="open-note">Vocês combinaram dormir antes da meia-noite e voltar a caminhar de manhã.</p>
+                    <p class="open-note">Ela quer conversar sobre o trabalho.</p>
+                    <p class="open-note open-note--pencil">Não fez o registro de pensamentos.</p>
+                  </div>
+
+                  <div class="sleep-block">
+                    <h3 class="sleep-title">Horas de sono</h3>
+                    <!-- 1 ruled line (40px) = 1 hour of sleep; ink line 2.5px, square marks 8px -->
+                    <svg class="sleep-chart" viewBox="0 0 380 200" role="img" aria-label="Horas de sono nos últimos 7 dias: quarta 7, quinta 6, sexta 5, sábado 4, domingo 4, segunda 5, terça 6">
+                      <!-- Polyline: 7h->40, 6h->80, 5h->120, 4h->160 -->
+                      <polyline
+                        fill="none"
+                        stroke="#1A2FB5"
+                        stroke-width="2.5"
+                        points="28,40 82,80 136,120 190,160 244,160 298,120 352,80"
+                      />
+
+                      <!-- 8px square markers -->
+                      <rect x="24" y="36" width="8" height="8" fill="#1A2FB5" />
+                      <rect x="78" y="76" width="8" height="8" fill="#1A2FB5" />
+                      <rect x="132" y="116" width="8" height="8" fill="#1A2FB5" />
+                      <rect x="186" y="156" width="8" height="8" fill="#1A2FB5" />
+                      <rect x="240" y="156" width="8" height="8" fill="#1A2FB5" />
+                      <rect x="294" y="116" width="8" height="8" fill="#1A2FB5" />
+                      <rect x="348" y="76" width="8" height="8" fill="#1A2FB5" />
+
+                      <!-- Direct value labels -->
+                      <g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="15" font-weight="700" fill="#1A2FB5" text-anchor="middle" style="font-variant-numeric: tabular-nums;">
+                        <text x="28" y="28">7</text>
+                        <text x="82" y="68">6</text>
+                        <text x="136" y="108">5</text>
+                        <text x="190" y="148">4</text>
+                        <text x="244" y="148">4</text>
+                        <text x="298" y="108">5</text>
+                        <text x="352" y="68">6</text>
+                      </g>
+
+                      <!-- Day labels on the 5th ruled line -->
+                      <g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="15" font-weight="400" fill="#1A2FB5" text-anchor="middle">
+                        <text x="28" y="192">qua</text>
+                        <text x="82" y="192">qui</text>
+                        <text x="136" y="192">sex</text>
+                        <text x="190" y="192">sáb</text>
+                        <text x="244" y="192">dom</text>
+                        <text x="298" y="192">seg</text>
+                        <text x="352" y="192">ter</text>
+                      </g>
+                    </svg>
+                    <p class="sleep-quote">“No sábado eu não parava. Arrumei a casa inteira de madrugada.”</p>
+                  </div>
+                </div>
+
+                <div class="open-actions">
+                  <a href="#" class="btn-primary">Iniciar sessão</a>
+                  <a href="#" class="open-link">Abrir resumo completo</a>
+                  <a href="#" class="open-link">Perguntar ao histórico</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 15:30 -->
+          <div class="nb-row">
+            <div class="margin-cell margin-cell--future">15:30</div>
+            <div class="body-cell">
+              <div class="session-line">
+                <span class="row-name row-name--future">Otávio Reis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 17:00 -->
+          <div class="nb-row">
+            <div class="margin-cell margin-cell--future">17:00</div>
+            <div class="body-cell">
+              <div class="session-line">
+                <span class="row-name row-name--future">Lívia Duarte</span>
+                <span class="pending-group">
+                  <span class="pending-square" aria-hidden="true"></span>
+                  <span class="pending-label">Não confirmou</span>
+                  <a href="#" class="ink-link">Lembrar</a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
