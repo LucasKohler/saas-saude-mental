@@ -36,13 +36,12 @@ Os nomes abaixo são os do painel de funcionalidades e seguem a rastreabilidade 
 | Criar conta | `docs/prototipo/telas/psicologo-criar-conta.html` | Cadastro do psicólogo com nome, CRP e abordagem. |
 | Histórico de acessos | `docs/prototipo/telas/psicologo-acessos.html` | Casca de `contas-e-acesso`. No arquivo, a tela aparece como a aba "Histórico de acessos" dentro de "Conta" (título da página "Conta"), com filtro de paciente e período e a tabela de quem abriu, paciente, o que abriu e quando. As seções de compartilhamento e de quem viu o quê são plugues posteriores de [consentimento-e-lgpd](./consentimento-e-lgpd.md) e não existem no protótipo. |
 | Convite | `docs/prototipo/telas/paciente-convite.html` | Casca de `contas-e-acesso` no app do paciente: o título traz o nome do psicólogo que convidou, com o botão "Entrar" e o link "Não conheço essa pessoa". Os dados do convite são plugados por [pacientes-e-vinculo](./pacientes-e-vinculo.md); o protótipo mostra só o estado inicial. |
-| Convidar para a equipe | `docs/prototipo/telas/painel-convidar-equipe.html` | Painel lateral real (`role="dialog"`, `.side-panel`, título "Convidar para a equipe") compartilhado com [clinica](./clinica.md): `contas-e-acesso` cuida do convite de equipe e do vínculo de acesso; `clinica` é dona da tela Equipe e do fluxo de gestão da equipe. |
 
-Não há outro painel lateral ou arquivo de estado separado para este módulo no inventário. O estado de sessão expirada está em `docs/prototipo/telas/psicologo-entrar.html`; os avisos de ações pequenas do protótipo ficam em `docs/prototipo/telas/nav.js` e `docs/prototipo/telas/estado.js`, sem criar tela nova.
+Não há outro painel lateral ou arquivo de estado separado para este módulo no inventário. O painel lateral de convite de equipe pertence a [clinica](./clinica.md) (Onda 9); aqui fica apenas o contrato/API de convite de equipe e papéis, sem UI do painel de clínica na Onda 2. O estado de sessão expirada está em `docs/prototipo/telas/psicologo-entrar.html`; os avisos de ações pequenas do protótipo ficam em `docs/prototipo/telas/nav.js` e `docs/prototipo/telas/estado.js`, sem criar tela nova.
 
 ## 4. Cenários de aceite
 
-Cada cenário vira teste automatizado de unidade, integração ou componente; o teste de integração usa banco e HTTP reais. E2E fica local e só roda com autorização do Lucas, não nesta onda.
+Cada cenário vira teste automatizado de unidade, integração ou componente; o teste de integração usa banco e HTTP reais. A suíte E2E roda localmente de forma liberada e, no CI, só quando o Lucas autorizar aquele PR; não é executada nesta onda.
 
 **Cenário 1 — Criação de conta do psicólogo**
 - **WHEN** uma pessoa informa nome, CRP e abordagem válidos na tela "Criar conta".
@@ -69,16 +68,18 @@ Cada cenário vira teste automatizado de unidade, integração ou componente; o 
 - **THEN** o app não bloqueia a conta nem exibe erro técnico: oferece nova tentativa ou o link mágico como alternativa, e a credencial biométrica continua restrita ao aparelho, sem biometria bruta enviada ao servidor.
 
 **Cenário 7 — Entrega do link mágico falha (erro operacional/integração)**
-- **WHEN** o canal de mensagens está indisponível ou o número/e-mail do paciente é inválido ao gerar o convite.
-- **THEN** a tela informa que o link não foi entregue, o token não é marcado como usado, não há confirmação falsa de envio e o psicólogo pode tentar de novo; o token gerado para a tentativa falha é revogado e nenhuma mensagem carrega conteúdo clínico.
+- **WHEN** o provedor de autenticação/e-mail nativo do Supabase Auth, ou o evento desacoplado via [fundacao](./fundacao.md) que solicita a entrega, está indisponível, ou o endereço de contato/e-mail do paciente é inválido ao gerar o convite.
+- **THEN** a tela informa que o link não foi entregue, o token não é marcado como usado, não há confirmação falsa de envio e o psicólogo pode tentar de novo; o token gerado para a tentativa falha é revogado, nenhuma mensagem carrega conteúdo clínico e o fluxo não depende de módulo de Onda posterior.
 
 **Cenário 8 — Papel sem permissão tenta rota ou mudança de papel (permissão negada)**
 - **WHEN** um usuário com papel de recepção da clínica tenta abrir uma rota de conteúdo clínico, ou um usuário sem papel de administração interna tenta atribuir papel de administração interna a uma conta.
 - **THEN** a API responde 403, nenhum dado clínico ou de outra conta é devolvido, o papel atual permanece inalterado e a tentativa negada é registrada na trilha de autenticação e na trilha de auditoria.
 
 **Cenário 9 — Papel fora da lista canônica ou convite duplicado (limite/validação)**
-- **WHEN** uma requisição de convite de equipe ou de alteração de vínculo envia um papel fora da lista canônica (psicólogo, profissional da clínica, recepção da clínica, administração interna) ou um vínculo já revogado.
+- **WHEN** uma requisição de convite de equipe de clínica ou de alteração de vínculo envia um papel fora da lista canônica de convite de clínica (psicólogo, profissional da clínica, recepção da clínica, Responsável da clínica) ou tenta convidar alguém para o papel `administracao-interna`, que é exclusivo da equipe da plataforma e não é convidável por uma clínica.
 - **THEN** a operação é recusada com erro de validação, nenhum vínculo é criado ou alterado e o usuário alvo continua sem acesso.
+- **WHEN** uma requisição de convite de equipe de clínica envia um vínculo já revogado ou um convite duplicado para o mesmo papel e endereço.
+- **THEN** a operação é recusada sem criar vínculo ativo duplicado e o acesso anterior permanece revogado.
 
 **Cenário 10 — Histórico de acessos respeita o cofre e o slot (permissão negada)**
 - **WHEN** o psicólogo abre `Histórico de acessos` e filtra por paciente ou período.
@@ -117,7 +118,7 @@ Cada cenário vira teste automatizado de unidade, integração ou componente; o 
 | Integração | Uso | Quando cai ou falha |
 | :--- | :--- | :--- |
 | Serviço de identidade do Supabase em São Paulo | Senhas, emissão e validação de sessão, segundo fator e troca de tokens. | Login, criação de conta e renovação falham com erro tratado e nenhuma sessão é emitida; sessão já emitida que não pode ser validada é redirecionada para "Entrar". Não há fallback para região fora de São Paulo. |
-| Serviço de e-mail e canal de mensagens (via [mensagens](./mensagens.md)) | Entrega do link mágico do paciente e do convite de equipe. | O token não é marcado como entregue e é revogado; a tela mostra erro e permite nova tentativa. Nenhuma mensagem carrega conteúdo clínico; a falha de um canal não concede acesso. |
+| Serviço de e-mail nativo do Supabase Auth (ou evento desacoplado via [fundacao](./fundacao.md)) | Entrega do link mágico do paciente e do convite de equipe. | O token não é marcado como entregue e é revogado; a tela mostra erro e permite nova tentativa. Nenhuma mensagem carrega conteúdo clínico; a falha de entrega não concede acesso. |
 | Biometria do aparelho (API local do sistema) | Entrada do paciente no PWA ou app nativo. | Se o sensor falhar, for cancelado ou não existir, o app oferece o link mágico como alternativa; a conta não é bloqueada e nenhum dado biométrico bruto sai do aparelho. |
 | Aplicativo autenticador do psicólogo (TOTP) | Código de seis dígitos da segunda etapa. | Se o relógio estiver dessincronizado ou o aparelho for perdido, o psicólogo usa um código de reserva; sem código válido, não há sessão. Cada código de reserva é de uso único. |
 | Consulta pública de CRP (link aberto pela administração interna) | Conferência do registro profissional na tela Conta. | A indisponibilidade do site externo não derruba o login nem apaga o CRP cadastrado; a administração registra a pendência de conferência e repete a consulta quando o site voltar. |
@@ -148,8 +149,8 @@ Legenda de trilha: **Mínima** é ajuste pequeno e reversível sem contrato novo
 | C4 — Sessão curta e revogação | Sessão que expira após 15 minutos sem uso, renovação quando aplicável, logout, aviso na tela `Entrar` e revogação por suspensão ou mudança de papel. | C3 | Completa | Teste com relógio controlado prova expiração em 15 minutos sem uso, redirecionamento com aviso e revogação imediata de sessões ao suspender a conta. |
 | C5 — Entrada do paciente por link mágico e biometria | Geração de token de link mágico de uso único, entrada sem senha, credencial biométrica local com alternativa de link e recusa de link expirado, usado ou revogado. | C1, C3 | Completa | Paciente entra por link válido e não reutiliza o mesmo link; biometria falha sem bloquear; link inválido é negado sem dado clínico. |
 | C6 — Casca `Convite` e slot | Tela `Convite` do paciente como casca de `contas-e-acesso`, com o estado inicial e o slot para os dados do convite de `pacientes-e-vinculo`. | C5, F5 de `fundacao` | Direta | Casca renderiza estado padrão sem plugue, aceita o plugue de dados sem dependência reversa e teste de componente cobre "Entrar" e "Não conheço essa pessoa". |
-| C7 — Casca `Histórico de acessos` e trilha de autenticação | Tela do psicólogo como casca de `contas-e-acesso`, filtros por paciente e período, leitura da trilha de autenticação e slot para as seções de `consentimento-e-lgpd`. | C1, C3, C4 | Curta | Psicólogo vê só acessos do próprio cofre, filtros funcionam, seções de consentimento entram por slot e a trilha não expõe segredos. |
-| C8 — Convite de equipe e vínculo de acesso | Painel lateral `Convidar para a equipe` compartilhado com `clinica`, envio de convite, aceite, vínculo por papel, remoção e revogação de acesso. | C1, C3, C7 | Curta | Convite de equipe emitido e aceito cria vínculo com papel canônico; remoção revoga o acesso e sessões na hora; papel inválido é recusado. |
+| C7 — Casca `Histórico de acessos` e trilha de autenticação | Tela do psicólogo como casca de `contas-e-acesso`, filtros por paciente e período, leitura da trilha de autenticação e slot para as seções de `consentimento-e-lgpd`. | C1, C3, C4, F5 de `fundacao` | Curta | Psicólogo vê só acessos do próprio cofre, filtros funcionam, seções de consentimento entram por slot e a trilha não expõe segredos. |
+| C8 — Contrato e API de convite de equipe e vínculo de acesso | Contrato/API de convite de equipe e papéis (sem UI do painel de clínica, que pertence a `clinica` na Onda 9), com envio de convite, aceite, vínculo por papel, remoção e revogação de acesso. | C1, C3, C7 | Curta | Convite de equipe emitido e aceito cria vínculo com papel canônico; remoção revoga o acesso e sessões na hora; papel inválido é recusado; nenhuma UI de painel de clínica é construída aqui. |
 | C9 — Bloqueio por suspensão e contrato com outros módulos | Estado de conta suspensa recebido da operação e do filtro de inadimplência, revogação de sessões e contrato de consulta de sessão/papel para os demais módulos. | C1, C4 | Curta | Conta suspensa não inicia nem renova sessão; contrato de sessão e papel é consumido pelos módulos sem importar tabela interna. |
 
 Os cenários desta página viram testes unitários, de integração ou de componente em cada fatia; a suíte E2E local segue a política de [fundacao](./fundacao.md) e não é executada nesta onda.
