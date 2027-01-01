@@ -1,20 +1,21 @@
 # Notas de orquestração: plano-modulos
-Sessão 3 | agy (gemini-4-neon, medium) | 2027-01-01 | ADE: Orca (run_497c22442095 | orquestrador 45b07d9a-afe0-4cfc-a0a0-503b42cf7cd6) | branch: LucasKohler/plano-modulos
-Próxima tarefa: Onda 3: criar tasks e lancar 2 workers Pi em paralelo (3.1 COBERTURA.md e 3.2 DECISOES-PENDENTES.md) a partir de origin/dev (456c693d).
+Sessão 4 | agy (gemini-4-neon, medium) | 2027-01-01 | ADE: Orca (run_497c22442095 | orquestrador 47685730-a0c2-4bbf-ac3a-c0308d8b1046) | branch: LucasKohler/plano-modulos
+Próxima tarefa: PAUSADO — ao retomar: lancar revisao R1 do PR #11 (3.2 DECISOES-PENDENTES.md, commit afa7d50) em plano-modulos-3-2, mergear na dev verde, arquivar plano-modulos e abrir PR final.
 
 ## Decisões (com o porquê)
+- PAUSA: Lucas mandou pausar implementacoes e salvar estados (fila pausada; revisor ctx_4c474b02e3b8 do PR #11 parado). Nao disparar nada ate o Lucas retomar.
 - Proposta aprovada pelo Lucas com E2E implementado fora do CI automatico e liberado localmente.
-- Onda 1 (1.1 MODULOS.md, PR #1) e Onda 2 inteira concluidas e mergeadas na dev verde em 456c693d: 2.1 PR #2, 2.2 PR #5, 2.3 PR #3, 2.4 PR #4, 2.6 PR #6 (5fc2b5fe), 2.8 PR #7 (1cf164f8), 2.5 PR #8 (05193226) e 2.7 PR #9 (456c693d, R4 autorizada pelo Lucas e zerada).
-- Todos os worktrees filhos da Onda 1 e Onda 2 foram removidos com branches deletadas.
+- Ja na dev (HEAD 0198f35b): PR #1 (1.1 e245f4ad), PR #2 (2.1 a1935fd2), PR #3 (2.3 dadc98d4), PR #4 (2.4 74ae439a), PR #5 (2.2 0877eabe), PR #6 (2.6 5fc2b5fe), PR #7 (2.8 1cf164f8), PR #8 (2.5 05193226), PR #9 (2.7 456c693d), PR #10 (3.1 COBERTURA.md 0198f35b). Worktrees filhos de 1.1 a 3.1 removidos.
+- PR aberto: PR #11 (3.2 DECISOES-PENDENTES.md, branch LucasKohler/plano-modulos-3-2, worktree plano-modulos-3-2, commit afa7d50) aceito no gate 3 com CI verde; revisao R1 (ctx_4c474b02e3b8) foi interrompida pela pausa.
 
 ## Preferências e correções do Lucas
 - Orquestrador agy, worker pi (deepseek-v4.1-flash max), revisor agy high em sessao nova. Passar plantao entre lotes ate concluir o change.
 
 ## Tentativas rejeitadas (tarefa: motivo)
-- Onda 2 lote 2: 2.6 PR #6 R1->R2 ok; 2.8 PR #7 R1->R2 ok; 2.5 PR #8 R1/R2->R3 ok; 2.7 PR #9 R1/R2/R3->R4 ok.
+- 3.1 PR #10: R1 (2 medias, 2 baixas) -> R2 zerada ok.
 
 ## Pendências e dúvidas abertas
-- Onda 3: lancar 3.1 COBERTURA.md e 3.2 DECISOES-PENDENTES.md em paralelo a partir de origin/dev (456c693d), revisar, mergear na dev verde, arquivar change plano-modulos e abrir PR final.
+- Ao retomar: relancar revisao R1 do PR #11 (3.2, commit afa7d50, worktree plano-modulos-3-2) em sessao nova de revisor agy high, corrigir achados se houver, mergear na dev verde, marcar [x] 3.2, remover worktree plano-modulos-3-2, arquivar plano-modulos e abrir PR final.
 - Follow-ups baixos opcionais nos PRs #3 (pacientes-e-vinculo.md:157) e #5 (administracao-interna.md:47).
 
 ## Workers em andamento (dispatch: tarefa)

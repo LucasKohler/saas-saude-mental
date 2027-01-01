@@ -62,7 +62,7 @@
 
 ## Onda 3
 
-- [ ] 3.1 [worker] Produzir a matriz de cobertura completa em `docs/plano/COBERTURA.md`, mapeando todas as 67 funcionalidades de `docs/funcionalidades/painel.html` e todos os 125 artefatos de `docs/prototipo/INVENTARIO.md` (91 telas, 19 painéis laterais e 15 estados) para o módulo em `docs/plano/modulos/<modulo>.md` ou para `fora` com motivo explícito, verificando 100% de cobertura sem órfãos nem links quebrados.
+- [x] 3.1 [worker] Produzir a matriz de cobertura completa em `docs/plano/COBERTURA.md`, mapeando todas as 67 funcionalidades de `docs/funcionalidades/painel.html` e todos os 125 artefatos de `docs/prototipo/INVENTARIO.md` (91 telas, 19 painéis laterais e 15 estados) para o módulo em `docs/plano/modulos/<modulo>.md` ou para `fora` com motivo explícito, verificando 100% de cobertura sem órfãos nem links quebrados.
   - ALVOS: `docs/plano/COBERTURA.md`
   - DEPENDE DE: 1.1, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8
   - REF: `docs/plano/MODULOS.md`, `docs/plano/modulos/`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/prototipo/telas/`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`
