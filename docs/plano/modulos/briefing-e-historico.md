@@ -189,7 +189,7 @@ Sequência: 1 é base; 2, 3 e 4 podem andar em paralelo depois dela; 5 e 7 destr
 - Definir quais fontes entram no briefing e na linha do tempo por padrão e se o psicólogo pode ligar e desligar cada fonte por paciente.
 - Definir o número de trechos literais no briefing (dois ou três) e o critério de escolha entre o que o paciente registrou.
 - Definir os limiares dos padrões descritivos (por exemplo, quantos dias de sono abaixo de 5 horas antes de irritabilidade alta) e se o psicólogo pode ajustar o limiar.
-- Definir se o registro documental privado entra nas perguntas por padrão desligado e se a permissão do psicólogo é por pergunta, por paciente ou geral do consultório.
+- Definir como o psicólogo dá o opt-in explícito para o registro documental privado nas perguntas (por pergunta, por paciente ou geral do consultório), mantendo fechado que ele entra desligado por padrão e nunca é lido sem opt-in explícito.
 - Definir o que `Meu histórico` mostra: apenas os registros do paciente ou também as evoluções assinadas do prontuário formal, já que o paciente tem acesso integral ao prontuário formal em [`prontuario`](./prontuario.md).
 - Definir se o resumo do briefing, a pergunta ao histórico e a sugestão de tópicos da pauta consomem créditos em [`ia-e-creditos`](./ia-e-creditos.md) e quanto, mantendo que sem créditos o briefing e a linha do tempo continuam disponíveis.
 - Definir o prazo de retenção das perguntas, respostas, briefings descartados e padrões descritivos, e se entram no `Baixar meus dados` do paciente (funcionalidade 2) além do que já está previsto na seção 5.
