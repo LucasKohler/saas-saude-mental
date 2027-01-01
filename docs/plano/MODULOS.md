@@ -36,7 +36,7 @@ A ordem recomendada é a concatenação das ondas na ordem em que aparecem. Dent
 | 2 | 2 | `contas-e-acesso` | Contas e acesso | `fundacao` |
 | 3 | 3 | `mensagens` | Mensagens | `fundacao`, `contas-e-acesso` |
 | 4 | 3 | `assinatura-da-plataforma` | Assinatura da plataforma | `fundacao`, `contas-e-acesso` |
-| 5 | 4 | `pacientes-e-vinculo` | Pacientes e vínculo | `fundacao`, `contas-e-acesso`, `mensagens` |
+| 5 | 4 | `pacientes-e-vinculo` | Pacientes e vínculo | `fundacao`, `contas-e-acesso`, `mensagens`, `assinatura-da-plataforma` |
 | 6 | 5 | `consentimento-e-lgpd` | Consentimento e LGPD | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo` |
 | 7 | 6 | `ficha-contrato-e-documentos` | Ficha, contrato e documentos | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens` |
 | 8 | 6 | `crise-e-seguranca` | Crise e segurança | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens` |
@@ -44,14 +44,14 @@ A ordem recomendada é a concatenação das ondas na ordem em que aparecem. Dent
 | 10 | 6 | `site-publico` | Site público | `fundacao`, `contas-e-acesso`, `consentimento-e-lgpd`, `assinatura-da-plataforma` |
 | 11 | 7 | `registros-do-paciente` | Registros do paciente | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `crise-e-seguranca`, `ia-e-creditos` |
 | 12 | 7 | `tarefas-e-escalas` | Tarefas e escalas | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `crise-e-seguranca` |
-| 13 | 7 | `agenda-e-sessao` | Agenda e sessão | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `ficha-contrato-e-documentos` |
+| 13 | 7 | `agenda-e-sessao` | Agenda e sessão | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `ficha-contrato-e-documentos`, `crise-e-seguranca`, `ia-e-creditos` |
 | 14 | 7 | `prontuario` | Prontuário | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `ficha-contrato-e-documentos`, `ia-e-creditos` |
-| 15 | 8 | `financeiro-do-consultorio` | Financeiro do consultório | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `assinatura-da-plataforma`, `agenda-e-sessao` |
-| 16 | 8 | `relogio-e-sono` | Relógio e sono | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `registros-do-paciente` |
+| 15 | 8 | `financeiro-do-consultorio` | Financeiro do consultório | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `assinatura-da-plataforma`, `ficha-contrato-e-documentos`, `agenda-e-sessao` |
+| 16 | 8 | `relogio-e-sono` | Relógio e sono | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `assinatura-da-plataforma`, `registros-do-paciente` |
 | 17 | 8 | `assistente-do-paciente` | Assistente do paciente | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `crise-e-seguranca`, `tarefas-e-escalas`, `agenda-e-sessao` |
-| 18 | 9 | `briefing-e-historico` | Briefing e histórico | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario`, `relogio-e-sono`, `ia-e-creditos` |
+| 18 | 9 | `briefing-e-historico` | Briefing e histórico | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario`, `relogio-e-sono`, `ia-e-creditos`, `crise-e-seguranca` |
 | 19 | 9 | `relatorio-para-psiquiatra` | Relatório para o psiquiatra | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `registros-do-paciente`, `tarefas-e-escalas`, `relogio-e-sono` |
-| 20 | 9 | `clinica` | Clínica | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `agenda-e-sessao`, `financeiro-do-consultorio` |
+| 20 | 9 | `clinica` | Clínica | `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `assinatura-da-plataforma`, `agenda-e-sessao`, `financeiro-do-consultorio` |
 | 21 | 10 | `administracao-interna` | Administração interna | `fundacao`, `contas-e-acesso`, `consentimento-e-lgpd`, `mensagens`, `assinatura-da-plataforma`, `ia-e-creditos`, `clinica` |
 
 ### 2.1 Ondas de execução paralela, motivos e metas de saída
@@ -60,11 +60,11 @@ A ordem recomendada é a concatenação das ondas na ordem em que aparecem. Dent
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | `fundacao` | nada | Todo módulo depende de repositório, banco em São Paulo, RLS, design system em código, CI, captura de tela e trilha de auditoria. | Base técnica de pé, com RLS testada, design system verde/azul em código e CI rodando os testes que não são E2E. |
 | 2 | `contas-e-acesso` | Onda 1 | Não há paciente, psicólogo nem painel interno sem identidade, segundo fator, sessão curta e papéis. | Psicólogo cria conta com CRP e segundo fator; sessão expira por inatividade; paciente entra por link mágico; papéis e trilha de acesso funcionando. |
-| 3 | `mensagens`, `assinatura-da-plataforma` | Onda 2 | O canal oficial de mensagens e o gateway Asaas são infraestrutura compartilhada por vários módulos; não têm dependência entre si. | WhatsApp oficial só com mensagem de utilidade, notificação do app e e-mail entregando com status e reenvio; plano grátis e assinatura com Pix Automático e cartão ativos. |
-| 4 | `pacientes-e-vinculo` | Ondas 2 e 3 | O paciente é o centro de quase todos os módulos clínicos, financeiros e de consentimento; o convite usa o canal de mensagens. | Cadastro completo, convite sem senha, importação com conferência, fila de espera, quem parou de vir e encerramento com registro. |
+| 3 | `mensagens`, `assinatura-da-plataforma` | Onda 2 | O canal oficial de mensagens e o gateway Asaas são infraestrutura compartilhada por vários módulos; não têm dependência entre si. | WhatsApp oficial só com mensagem de utilidade, notificação do app e e-mail entregando com status e reenvio; plano grátis e assinatura base com Pix Automático e cartão ativos; exportação e saldo de créditos entram por extensão nas Ondas 5 e 6. |
+| 4 | `pacientes-e-vinculo` | Ondas 2 e 3 | O paciente é o centro de quase todos os módulos clínicos, financeiros e de consentimento; o convite usa o canal de mensagens e o limite do plano grátis vem da assinatura. | Cadastro completo, convite sem senha, importação com conferência, fila de espera base e status/encerramento base; "Sem sessão marcada"/"Quem parou de vir", oferta de horário, configuração de protocolos, guarda, avisos e ativação do assistente entram por extensão nas ondas seguintes. |
 | 5 | `consentimento-e-lgpd` | Ondas 2 e 4 | Só faz sentido pedir consentimento granular e controlar cofres depois que existe paciente e vínculo. | Consentimento por tipo registrado e revogável, camada compartilhada explícita, exportação do paciente, pedidos LGPD e terceiro cofre reservado no desenho. |
 | 6 | `ficha-contrato-e-documentos`, `crise-e-seguranca`, `ia-e-creditos`, `site-publico` | Ondas 1 a 5 | Quatro frentes independentes entre si: documentos e modelos; plano de segurança e avisos; transcrição, pseudonimização e créditos; páginas públicas e catálogo de preços. | Ficha e anamnese pelo link, contrato assinado, documentos psicológicos e modelos; plano de segurança de 6 passos com CVV 188 e SAMU 192 e alertas no horário do psicólogo; transcrição opcional com pseudonimização e ledger de créditos; site, preços, segurança, termos e privacidade publicados. |
-| 7 | `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario` | Ondas 2 a 6 | É o núcleo clínico e a ponte com o paciente. As quatro frentes são independentes entre si: diários e DBT; tarefas e escalas; agenda, sessão e faltas; prontuário em duas camadas. | Paciente registra entre sessões; psicólogo envia tarefas e escalas; agenda, confirmação, remarcação, Google Agenda e Google Meet funcionam; evolução só entra no prontuário depois de revisada e assinada, com adendo e camada privada. |
+| 7 | `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario` | Ondas 2 a 6 | É o núcleo clínico e a ponte com o paciente. As quatro frentes são independentes entre si: diários e DBT; tarefas e escalas; agenda, sessão e faltas; prontuário em duas camadas; cascas e slots seguem o contrato 2.4. | Paciente registra entre sessões; psicólogo envia tarefas e escalas; agenda, confirmação, remarcação, Google Agenda e Google Meet funcionam; evolução só entra no prontuário depois de revisada e assinada, com adendo e camada privada. |
 | 8 | `financeiro-do-consultorio`, `relogio-e-sono`, `assistente-do-paciente` | Ondas 2 a 7 (cada um com seu recorte) | Frentes independentes: dinheiro do psicólogo; sono e atividade de wearables; assistente restrito do paciente. O financeiro depende de sessões e faltas já registradas na agenda. | Cobranças, Pix, pacotes, despesas, extrato, relatórios, recibos, Receita Saúde e nota fiscal; resumo diário de sono e atividade via Open Wearables em São Paulo; assistente do paciente só com agenda, tarefas, orientações e plano de segurança. |
 | 9 | `briefing-e-historico`, `relatorio-para-psiquiatra`, `clinica` | Ondas 2 a 8 | Frentes independentes: resumo antes da sessão, linha do tempo e perguntas; ponte com o psiquiatra; operação multi-profissional da clínica. | Briefing curto com trechos literais e citações, linha do tempo com padrões descritivos, perguntas ao histórico com fonte; relatório somente leitura com senha e prazo; clínica com equipe, recepção sem dado clínico, agenda, salas, financeiro e repasses. |
 | 10 | `administracao-interna` | Ondas 1 a 9 | Só depois de existirem contas, planos, créditos, canais e clínicas há o que conferir, cobrar, reprocessar e atender em pedidos de dados. | Painel interno busca psicólogos e clínicas, confere CRP, muda plano, ajusta créditos, suspende, resolve cobranças e estornos, reprocessa falhas e atende pedidos LGPD, sem nunca exibir conteúdo clínico. |
@@ -74,8 +74,8 @@ A ordem recomendada é a concatenação das ondas na ordem em que aparecem. Dent
 1. **`fundacao`** — sem base de repositório, banco em São Paulo, RLS, design system, CI e captura de tela, nenhum outro módulo começa sem retrabalho.
 2. **`contas-e-acesso`** — identidade, segundo fator, sessão de 15 minutos e papéis são pré-requisito de qualquer área logada e dos controles NGS2.
 3. **`mensagens`** — o canal oficial de WhatsApp, a notificação do app e o e-mail são usados por convite, agenda, lembretes, fila de espera e crise; precisa nascer antes deles.
-4. **`assinatura-da-plataforma`** — o catálogo de planos, o gateway Asaas e o plano grátis são pré-requisito do livro de créditos e dos limites de recursos; pode andar em paralelo com `mensagens`.
-5. **`pacientes-e-vinculo`** — o cadastro, o convite sem senha, a importação e a fila de espera são a porta de entrada do cuidado; depende do canal de mensagens para convidar e ofertar horários.
+4. **`assinatura-da-plataforma`** — o catálogo de planos, o gateway Asaas e o plano grátis são pré-requisito do livro de créditos e dos limites de recursos; a base (planos, gateway e cancelamento) não depende das Ondas 5 e 6, que plugam exportação e saldo de créditos por extensão; pode andar em paralelo com `mensagens`.
+5. **`pacientes-e-vinculo`** — o cadastro, o convite sem senha, a importação e a fila de espera base são a porta de entrada do cuidado; depende do canal de mensagens para convidar e de `assinatura-da-plataforma` para o limite de 3 pacientes do plano grátis.
 6. **`consentimento-e-lgpd`** — consentimento granular, camada compartilhada, exportação e prazos de guarda precisam existir antes de qualquer registro clínico, de IA ou de compartilhamento com o psiquiatra.
 7. **`ficha-contrato-e-documentos`** — a anamnese pelo link, o contrato, os documentos psicológicos, os arquivos, os testes e os modelos são pré-requisito da agenda (regras de falta) e do prontuário (modelos de evolução).
 8. **`crise-e-seguranca`** — o plano de segurança, os números de emergência e os gatilhos precisam existir antes de diários, escalas e assistente do paciente, porque esses módulos acionam ou exibem o plano.
@@ -83,14 +83,14 @@ A ordem recomendada é a concatenação das ondas na ordem em que aparecem. Dent
 10. **`site-publico`** — só depende de base, contas, consentimento e catálogo de planos; pode ser feito em paralelo com os módulos clínicos da Onda 6 sem bloquear ninguém.
 11. **`registros-do-paciente`** — os diários, o cartão DBT, o registro de pensamentos, os lembretes e o uso sem internet são a fonte primária do núcleo clínico; dependem de crise e IA já existirem.
 12. **`tarefas-e-escalas`** — tarefas e escalas abertas alimentam o briefing e disparam o plano de segurança; dependem de crise para o item de autoagressão e de mensagens para o envio do link.
-13. **`agenda-e-sessao`** — agenda, página de agendamento, confirmação, remarcação, faltas, Google Agenda e Google Meet organizam o encontro e alimentam o financeiro.
-14. **`prontuario`** — as duas camadas, a evolução, o ditado, o adendo e a assinatura são o destino final do cuidado; dependem de modelos e de IA já existirem, mas não bloqueiam registros nem agenda.
-15. **`financeiro-do-consultorio`** — cobranças, Pix, pacotes, despesas, extrato, relatórios, recibos, Receita Saúde e nota fiscal cobram sessões e faltas da agenda e usam o gateway já integrado na assinatura.
-16. **`relogio-e-sono`** — o resumo diário de sono e atividade via Open Wearables entra na linha do tempo junto com o diário; depende de registros e consentimento.
+13. **`agenda-e-sessao`** — agenda, página de agendamento, confirmação, remarcação, faltas, Google Agenda e Google Meet organizam o encontro e alimentam o financeiro; depende de `ficha-contrato-e-documentos` (regras de falta), `mensagens` (lembretes), `crise-e-seguranca` (CVV 188 na página pública) e `ia-e-creditos` (gravação opcional e saldo). Não depende de `prontuario` nem de `financeiro-do-consultorio`: a casca de Sessão e o ponto de status de pagamento são extensões plugadas por eles.
+14. **`prontuario`** — as duas camadas, a evolução, o ditado, o adendo e a assinatura são o destino final do cuidado; dependem de modelos e de IA já existirem, e pluga o slot de evolução/rascunho na casca de `Sessão` sem criar dependência reversa com agenda.
+15. **`financeiro-do-consultorio`** — cobranças, Pix, pacotes, despesas, extrato, relatórios, recibos, Receita Saúde e nota fiscal cobram sessões e faltas da agenda, leem as regras de falta do contrato de `ficha-contrato-e-documentos` (também na funcionalidade #60) e usam o gateway já integrado na assinatura.
+16. **`relogio-e-sono`** — o resumo diário de sono e atividade via Open Wearables entra na linha do tempo junto com o diário; depende de registros, consentimento e do gate do Plano de topo de `assinatura-da-plataforma`.
 17. **`assistente-do-paciente`** — a conexão restrita do paciente com Claude ou ChatGPT expõe agenda, tarefas, orientações e plano de segurança; depende de agenda, tarefas e crise, não de prontuário nem de registros.
-18. **`briefing-e-historico`** — o briefing, a linha do tempo, as perguntas com citação e a pauta do paciente consolidam registros, tarefas, escalas, agenda, prontuário, relógio e IA; por isso vem depois de todos eles.
+18. **`briefing-e-historico`** — o briefing, a linha do tempo, as perguntas com citação e a pauta do paciente consolidam registros, tarefas, escalas, agenda, prontuário, relógio, IA e o quadro de avisos de risco de `crise-e-seguranca`; por isso vem depois de todos eles.
 19. **`relatorio-para-psiquiatra`** — o relatório somente leitura com senha e prazo consolida ciclagem, sono, medicação e escalas; depende de registros, tarefas e relógio, e pode ser feito em paralelo com briefing e clínica.
-20. **`clinica`** — equipe, recepção sem dado clínico, agenda multi-profissional, salas, financeiro consolidado e repasses dependem de agenda e do financeiro do consultório.
+20. **`clinica`** — equipe, recepção sem dado clínico, agenda multi-profissional, salas, financeiro consolidado e repasses dependem de agenda, do financeiro do consultório e do plano da clínica em `assinatura-da-plataforma` (tela Dados da clínica).
 21. **`administracao-interna`** — contas, CRP, planos, créditos, cobranças, falhas e pedidos de dados só fazem sentido quando todos os módulos anteriores existem; fecha a ordem por ser a operação da plataforma inteira.
 
 ### 2.3 Demonstração de aciclicidade
@@ -100,7 +100,23 @@ A tabela de resumo e a tabela de ondas demonstram a aciclicidade de duas formas:
 - Na tabela de resumo, para cada linha de número n, todo slug em "Depende de" tem número de ordem menor que n. Nenhuma linha cita a si mesma e nenhuma cita módulo de número igual ou maior.
 - Na tabela de ondas, todo slug em "Depende de" pertence a uma onda estritamente anterior à onda do módulo dependente. Não existe dependência dentro da mesma onda, e a Onda 10 é a única que aponta para a Onda 9.
 
-Consequência: qualquer caminho de dependências é estritamente decrescente em número de onda e em número de ordem. Não há ciclo direto nem transitivo, e nenhum módulo depende de algo construído depois dele.
+Consequência: qualquer caminho de dependências é estritamente decrescente em número de onda e em número de ordem. Não há ciclo direto nem transitivo, e nenhum módulo depende de algo construído depois dele. As extensões descritas em 2.4 não são dependências: são slots, ganchos ou eventos registrados pelo módulo posterior na casca do módulo anterior, portanto não alteram a direção das setas.
+
+### 2.4 Contrato de extensão incremental e telas compostas
+
+Regra arquitetural para evitar ciclos ocultos entre ondas:
+
+- Um módulo de onda anterior entrega sua tela ou entidade base com pontos de extensão (slots, ganchos ou eventos) e só consome dados de módulos de ondas anteriores.
+- Recursos, quadros ou fluxos que dependem de módulos de ondas posteriores são acoplados (plugados) quando o módulo posterior entra, sem criar dependência reversa nem bloquear a meta de saída da onda anterior.
+- O módulo dono da casca declara o ponto de extensão; o módulo posterior registra sua seção, aba, cartão ou ação nesse ponto. O módulo posterior pode depender do dono da casca, nunca o contrário.
+
+Aplicação nos casos apontados pela revisão:
+
+- **`pacientes-e-vinculo` (Onda 4):** depende também de `assinatura-da-plataforma` (Onda 3) para aplicar o limite de 3 pacientes do plano grátis. Nasce na Onda 4: cadastro completo, convite sem senha, importação, fila de espera base e status/encerramento base. Ficam por extensão, plugados quando o módulo posterior entra: `agenda-e-sessao` (Onda 7) para "Sem sessão marcada"/"Quem parou de vir" e oferta de horário livre da agenda; `registros-do-paciente`, `ia-e-creditos` e `prontuario` (entre as Ondas 6 e 7) para configuração de protocolos, parada de lembretes e guarda do prontuário; `financeiro-do-consultorio` (Onda 8) para aviso de pagamento em aberto; `assistente-do-paciente` (Onda 8) para ativação do assistente.
+- **`assinatura-da-plataforma` (Onda 3):** o fluxo base de planos, gateway Asaas e cancelamento nasce na Onda 3. O gancho "sair quando quiser levando tudo" aciona a exportação completa quando `consentimento-e-lgpd` (Onda 5) entra; a seção de saldo e pacotes da tela "Assinatura e créditos" é plugada quando `ia-e-creditos` (Onda 6) entra. Isso elimina qualquer dependência de `assinatura-da-plataforma` para as Ondas 5 e 6.
+- **Telas compostas:** `Configurações` é casca de `mensagens` (Onda 3), com ganchos para o horário de alertas de `crise-e-seguranca` (Onda 6) e para Google Meet e Google Agenda de `agenda-e-sessao` (Onda 7); `Convite` é casca de `contas-e-acesso` (Onda 2), estendida por `pacientes-e-vinculo` (Onda 4), que registra os dados do convite; `Histórico de acessos` é casca de `contas-e-acesso` (Onda 2), estendida por `consentimento-e-lgpd` (Onda 5), que registra as seções de compartilhamento e de quem viu o quê. O dono da casca é o módulo citado primeiro; os posteriores registram suas seções ou abas, sem serem dependência dele.
+- **Telas compartilhadas da Onda 7:** `Sessão` tem casca em `agenda-e-sessao`, com slot de evolução e rascunho plugado por `prontuario`; `Hoje (âncora)` do paciente tem casca em `registros-do-paciente`, com cartões de próxima sessão e de tarefa pendente plugados por `agenda-e-sessao` e `tarefas-e-escalas`. Assim os quatro módulos da Onda 7 rodam em paralelo sem disputa de contrato: cada um é dono da própria casca e dos próprios dados, e só registra slots nas cascas dos vizinhos.
+- **Status de pagamento na agenda:** `agenda-e-sessao` (Onda 7) entrega a confirmação de sessão e o ponto de extensão de status de pagamento; `financeiro-do-consultorio` (Onda 8) acopla o pagamento por Pix, o recibo e o indicador de quem pagou na agenda quando entra.
 
 ## 3. Módulos, escopo e fronteiras
 
@@ -120,9 +136,9 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 **Onda 2, ordem 2.** Depende de: `fundacao`.
 
-**Escopo:** criação de conta do psicólogo com nome, CRP e abordagem; entrada do paciente por link mágico e biometria, sem senha; segunda etapa (código de acesso) ativada na primeira entrada; sessão que expira após 15 minutos sem uso; papéis (psicólogo, profissional da clínica, recepção da clínica, administração interna); convite de equipe e vínculo de acesso; histórico de acessos do lado do psicólogo; trilha de autenticação e sessão; controles NGS2 de login, sessão, registros imutáveis e trilha de auditoria no que toca a identidade e acesso.
+**Escopo:** criação de conta do psicólogo com nome, CRP e abordagem; entrada do paciente por link mágico e biometria, sem senha; segunda etapa (código de acesso) ativada na primeira entrada; sessão que expira após 15 minutos sem uso; papéis (psicólogo, profissional da clínica, recepção da clínica, administração interna); convite de equipe e vínculo de acesso; casca das telas `Convite` do paciente e `Histórico de acessos` do psicólogo, com pontos de extensão registrados depois por `pacientes-e-vinculo` (Onda 4, dados do convite) e `consentimento-e-lgpd` (Onda 5, seções de compartilhamento e de quem viu o quê); trilha de autenticação e sessão; controles NGS2 de login, sessão, registros imutáveis e trilha de auditoria no que toca a identidade e acesso.
 
-**Fronteiras:** o cadastro clínico do paciente, o convite terapêutico e a fila de espera ficam em `pacientes-e-vinculo`; o histórico de "quem viu meus dados" e o consentimento granular ficam em `consentimento-e-lgpd`; a cobrança de plano e o bloqueio por inadimplência ficam em `assinatura-da-plataforma`.
+**Fronteiras:** o cadastro clínico do paciente, o convite terapêutico e a fila de espera ficam em `pacientes-e-vinculo`; o histórico de "quem viu meus dados" e o consentimento granular ficam em `consentimento-e-lgpd`; a cobrança de plano e o bloqueio por inadimplência ficam em `assinatura-da-plataforma`. `contas-e-acesso` é dono da casca de `Convite` e de `Histórico de acessos`; os módulos posteriores apenas registram suas seções nesses pontos de extensão, sem dependência reversa.
 
 **Por que nesta posição:** todo módulo logado depende de identidade, sessão curta e papéis; e os controles de acesso precisam existir antes de qualquer dado sensível.
 
@@ -132,9 +148,9 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 **Onda 3, ordem 3.** Depende de: `fundacao`, `contas-e-acesso`.
 
-**Escopo:** canais de saída (API oficial do WhatsApp só com mensagens de utilidade e link, notificação do app e do PWA publicada nas lojas, e-mail), caixa de saída, status de entrega, reenvio, fallback entre canais, cadastro de opt-in e preferências de contato, regra de que nenhuma mensagem carrega conteúdo clínico, configuração de WhatsApp e horário dos avisos na tela de configurações, e reprocessamento de mensagens que não saíram (exposto em `administracao-interna`).
+**Escopo:** canais de saída (API oficial do WhatsApp só com mensagens de utilidade e link, notificação do app e do PWA publicada nas lojas, e-mail), caixa de saída, status de entrega, reenvio, fallback entre canais, cadastro de opt-in e preferências de contato, regra de que nenhuma mensagem carrega conteúdo clínico, casca da tela `Configurações` com configuração de WhatsApp e preferências de canal, pontos de extensão para a seção de horário dos alertas de `crise-e-seguranca` (Onda 6) e para a seção de Google Meet e Google Agenda de `agenda-e-sessao` (Onda 7), e reprocessamento de mensagens que não saíram (exposto em `administracao-interna`).
 
-**Fronteiras:** o texto dos modelos editáveis de mensagem fica em `ficha-contrato-e-documentos`; a decisão do momento e do destinatário fica no módulo dono do fato: convite e oferta de fila em `pacientes-e-vinculo`, lembrete de registro em `registros-do-paciente`, confirmação e remarcação em `agenda-e-sessao`, envio de link de tarefa e escala em `tarefas-e-escalas`, aviso de risco em `crise-e-seguranca`, cobrança em `financeiro-do-consultorio`. `mensagens` não guarda dado clínico nem prontuário.
+**Fronteiras:** o texto dos modelos editáveis de mensagem fica em `ficha-contrato-e-documentos`; a decisão do momento e do destinatário fica no módulo dono do fato: convite e oferta de fila em `pacientes-e-vinculo`, lembrete de registro em `registros-do-paciente`, confirmação e remarcação em `agenda-e-sessao`, envio de link de tarefa e escala em `tarefas-e-escalas`, aviso de risco em `crise-e-seguranca`, cobrança em `financeiro-do-consultorio`. `mensagens` é dono da casca de `Configurações`; `crise-e-seguranca` e `agenda-e-sessao` registram suas seções nesse ponto de extensão quando entram. `mensagens` não guarda dado clínico nem prontuário.
 
 **Por que nesta posição:** é infraestrutura de canal usada por quase todos os módulos seguintes; pode ser feita em paralelo com `assinatura-da-plataforma`.
 
@@ -144,25 +160,29 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 **Onda 3, ordem 4.** Depende de: `fundacao`, `contas-e-acesso`.
 
-**Escopo:** catálogo de planos e limites (plano grátis com até 3 pacientes, sem IA e com 5 créditos de teste; plano base do psicólogo; plano de topo com os recursos em escopo, como wearables e suporte prioritário; plano Clínica com preço a definir), assinatura recorrente via Asaas com Pix Automático e cartão, integração Asaas e webhooks como porta de pagamento reutilizável por `ia-e-creditos` e `financeiro-do-consultorio`, cobrança e estorno, cancelamento em um clique, "sair quando quiser levando tudo" (dispara exportação completa em `consentimento-e-lgpd` e mantém os dados disponíveis para download por um prazo após o cancelamento), bloqueio e suspensão de conta por plano, e a tela de assinatura e créditos.
+**Escopo (base da Onda 3):** catálogo de planos e limites (plano grátis com até 3 pacientes, sem IA e com 5 créditos de teste; plano base do psicólogo; plano de topo com os recursos em escopo, como wearables e suporte prioritário; plano Clínica com preço a definir), assinatura recorrente via Asaas com Pix Automático e cartão, integração Asaas e webhooks como porta de pagamento reutilizável por `ia-e-creditos` e `financeiro-do-consultorio`, cobrança e estorno, cancelamento em um clique, bloqueio e suspensão de conta por plano e a casca da tela "Assinatura e créditos".
 
-**Fronteiras:** saldo, pacotes, compra, recarga automática e consumo de créditos de IA ficam em `ia-e-creditos`; a cobrança dos pacientes do psicólogo fica em `financeiro-do-consultorio`; a exportação efetiva dos dados fica em `consentimento-e-lgpd`; a página pública de preços fica em `site-publico`; os planos e a assinatura do psiquiatra ficam fora de escopo (seção 7).
+**Extensões plugadas nas ondas seguintes:** o gancho "sair quando quiser levando tudo" aciona a exportação completa e mantém os dados disponíveis para download por um prazo quando `consentimento-e-lgpd` (Onda 5) entra; a seção de saldo e pacotes da tela "Assinatura e créditos" é plugada quando `ia-e-creditos` (Onda 6) entra. Nenhuma das duas cria dependência de `assinatura-da-plataforma` para as Ondas 5 e 6.
 
-**Por que nesta posição:** fornece o plano grátis, os limites de recursos e a porta de pagamento que o livro de créditos e o financeiro vão reaproveitar; não depende de nenhum módulo clínico.
+**Fronteiras:** saldo, pacotes, compra, recarga automática e consumo de créditos de IA ficam em `ia-e-creditos`, que registra a seção de créditos na casca de `assinatura-da-plataforma`; a cobrança dos pacientes do psicólogo fica em `financeiro-do-consultorio`; a exportação efetiva dos dados é executada por `consentimento-e-lgpd`, que registra o destino do gancho de saída; o cancelamento e o disparo do gancho ficam aqui; a página pública de preços fica em `site-publico`; os planos e a assinatura do psiquiatra ficam fora de escopo (seção 7).
 
-**Artefatos do inventário que lidera ou compartilha:** Assinatura e créditos (com `ia-e-creditos`), Exportar e cancelar (com `consentimento-e-lgpd`); Preços no site e Cobranças/Conta na administração interna em parceria.
+**Por que nesta posição:** fornece o plano grátis, os limites de recursos e a porta de pagamento que o livro de créditos e o financeiro vão reaproveitar; a base não depende de nenhum módulo clínico e as extensões de exportação e créditos são registradas depois sem dependência reversa.
+
+**Artefatos do inventário que lidera ou compartilha:** Assinatura e créditos (dono da casca; saldo e pacotes plugados por `ia-e-creditos`), Exportar e cancelar (dono da casca e do cancelamento; exportação completa plugada por `consentimento-e-lgpd`); Preços no site e Cobranças/Conta na administração interna em parceria.
 
 ### 3.5 `pacientes-e-vinculo` — Pacientes e vínculo
 
-**Onda 4, ordem 5.** Depende de: `fundacao`, `contas-e-acesso`, `mensagens`.
+**Onda 4, ordem 5.** Depende de: `fundacao`, `contas-e-acesso`, `mensagens`, `assinatura-da-plataforma`.
 
-**Escopo:** cadastro completo do paciente (individual, casal, família e grupo; CPF de quem é atendido e de quem paga; responsável legal; contato de emergência; etiquetas; formato; dia fixo; valor combinado), convite sem senha, telas de novo paciente (cadastro e acompanhamento, com escolha do que o paciente vai registrar, frequência e sinais, e envio do convite), importação de pacientes por planilha ou CSV com conferência de colunas, correção de CPF e junção de repetidos, fila de espera com preferência de horário, motivo, oferta por mensagem com prazo e passagem para a próxima pessoa, tela de quem parou de vir (30, 60 ou 90 dias sem sessão marcada, mensagem em grupo, marcar volta ou encerrar), tela de encerrados (motivo e prazo de guarda, reabrir) e encerramento do atendimento (registro obrigatório, aviso de pagamento em aberto, parada dos lembretes, guarda do prontuário, reabertura).
+**Escopo (base da Onda 4):** cadastro completo do paciente (individual, casal, família e grupo; CPF de quem é atendido e de quem paga; responsável legal; contato de emergência; etiquetas; formato; dia fixo; valor combinado), convite sem senha na casca `Convite` de `contas-e-acesso`, telas de novo paciente (cadastro e acompanhamento base, com envio do convite), importação de pacientes por planilha ou CSV com conferência de colunas, correção de CPF e junção de repetidos, fila de espera base (preferência de horário, motivo e fila), status e encerramento base (tela de encerrados com motivo e reabrir, encerramento do atendimento com registro obrigatório), e aplicação do limite de 3 pacientes do plano grátis via `assinatura-da-plataforma`.
 
-**Fronteiras:** ficha de anamnese, contrato e termos ficam em `ficha-contrato-e-documentos`; diários, frequência e sinais configurados ficam em `registros-do-paciente`; horários, agenda e sessões ficam em `agenda-e-sessao`; cobrança e pagamento ficam em `financeiro-do-consultorio`; consentimento granular e compartilhamento ficam em `consentimento-e-lgpd`; a fila de espera da clínica com vários profissionais fica em `clinica`.
+**Extensões plugadas nas ondas seguintes:** `agenda-e-sessao` (Onda 7) acopla "Sem sessão marcada"/"Quem parou de vir" (30, 60 ou 90 dias sem sessão marcada, mensagem em grupo, marcar volta ou encerrar) e a oferta de horário livre da agenda; `registros-do-paciente` e `prontuario` (Onda 7) e `ia-e-creditos` (Onda 6) acoplam a configuração de protocolos, frequência, sinais e abordagem, a parada dos lembretes e a guarda do prontuário; `financeiro-do-consultorio` (Onda 8) acopla o aviso de pagamento em aberto; `assistente-do-paciente` (Onda 8) acopla a ativação do assistente. Todas registram suas seções ou ações nos pontos de extensão daqui sem criar dependência reversa.
 
-**Por que nesta posição:** é o cadastro central do cuidado; depende do canal de mensagens para convidar e de contas para o link mágico, e libera consentimento, documentos, registros e agenda.
+**Fronteiras:** ficha de anamnese, contrato e termos ficam em `ficha-contrato-e-documentos`; diários, frequência e sinais configurados ficam em `registros-do-paciente`; horários, agenda e sessões ficam em `agenda-e-sessao`; cobrança e pagamento ficam em `financeiro-do-consultorio`; consentimento granular e compartilhamento ficam em `consentimento-e-lgpd`; o limite do plano grátis e o plano da clínica ficam em `assinatura-da-plataforma`; a fila de espera da clínica com vários profissionais fica em `clinica`; a casca de `Convite` é de `contas-e-acesso`.
 
-**Artefatos do inventário que lidera ou compartilha:** Em atendimento, Fila de espera, Sem sessão marcada, Encerrados, Novo paciente (cadastro e acompanhamento), Importar pacientes, Cadastro, Acompanhamento, Encerrar atendimento, Oferecer horário, Ficha (dados cadastrais do paciente), Convite.
+**Por que nesta posição:** é o cadastro central do cuidado; depende do canal de mensagens para convidar, de contas para o link mágico e de `assinatura-da-plataforma` para o limite de 3 pacientes do plano grátis, e libera consentimento, documentos, registros e agenda. As extensões que dependem de módulos posteriores não bloqueiam a meta de saída da Onda 4.
+
+**Artefatos do inventário que lidera ou compartilha:** Em atendimento, Fila de espera, Encerrados, Novo paciente (cadastro e acompanhamento base), Importar pacientes, Cadastro, Acompanhamento base, Encerrar atendimento; Sem sessão marcada e Oferecer horário (casca base com detecção e oferta plugadas por `agenda-e-sessao`); Ficha (dados cadastrais do paciente); Convite (dados do convite plugados na casca de `contas-e-acesso`).
 
 ### 3.6 `consentimento-e-lgpd` — Consentimento e LGPD
 
@@ -194,11 +214,11 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 **Escopo:** plano de segurança em 6 passos (sinais de alerta, estratégias próprias, pessoas e lugares que distraem, pessoas a quem pedir ajuda, profissionais e serviços, ambiente seguro), com preenchimento junto do psicólogo; botão fixo em todas as telas do app do paciente, com acesso offline depois de aberto uma vez; ligação direta para CVV 188 e SAMU 192; gatilhos configuráveis (item de autoagressão da escala, depressão no extremo negativo por vários dias seguidos, sinais precoces somados); recepção de sinais de qualquer módulo; aviso ao psicólogo com resumo no horário configurado por ele, sem plantão 24 horas; painel de resposta de risco; registro de quem abriu e quando; texto dos termos deixando claro que o app não é serviço de emergência.
 
-**Fronteiras:** a coleta do diário e o cálculo dos sinais ficam em `registros-do-paciente`; a coleta da escala fica em `tarefas-e-escalas`; os dois módulos apenas enviam sinais para cá e exibem o plano quando o paciente pede; a entrega do aviso pelo canal fica em `mensagens`; o horário do aviso aparece nas configurações de conta; o assistente do paciente apenas lê o plano e os números de crise em `assistente-do-paciente`; a IA nunca responde crise nem é acionada por este módulo.
+**Fronteiras:** a coleta do diário e o cálculo dos sinais ficam em `registros-do-paciente`; a coleta da escala fica em `tarefas-e-escalas`; os dois módulos apenas enviam sinais para cá e exibem o plano quando o paciente pede; a entrega do aviso pelo canal fica em `mensagens`; a seção de horário dos avisos é registrada na casca `Configurações` de `mensagens` (Onda 3), sem dependência reversa; o assistente do paciente apenas lê o plano e os números de crise em `assistente-do-paciente`; a IA nunca responde crise nem é acionada por este módulo.
 
 **Por que nesta posição:** diários, escalas e assistente do paciente precisam do plano de segurança e dos gatilhos já existentes; por isso `crise-e-seguranca` vem antes deles na Onda 6.
 
-**Artefatos do inventário que lidera ou compartilha:** Plano de segurança (psicólogo e paciente), Resposta de risco, Plano de segurança a um toque; tela Configurações (horário dos avisos) em parceria.
+**Artefatos do inventário que lidera ou compartilha:** Plano de segurança (psicólogo e paciente), Resposta de risco, Plano de segurança a um toque; seção de horário dos avisos na casca `Configurações` de `mensagens`.
 
 ### 3.9 `ia-e-creditos` — IA e créditos
 
@@ -228,13 +248,13 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 **Onda 7, ordem 11.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `crise-e-seguranca`, `ia-e-creditos`.
 
-**Escopo:** configuração por paciente (quais diários e ferramentas ligados, frequência de check-in, 3 sinais precoces combinados em sessão, abordagem dos rascunhos de IA: TCC, psicanálise, DBT, Gestalt ou sistêmica); diário de ciclagem bipolar multi-eixo com elevação e depressão separadas, horas de sono, energia, irritabilidade, ansiedade, medicação, sinais precoces e nota ou áudio opcionais, em menos de 60 segundos; trilho de TDAH e medicação com dose, início e fim do efeito, janela de foco, rebote, apetite, sono, microtarefas e gráfico por horário; registro de pensamentos falado com áudio curto, transcrição e estrutura da TCC pela IA, revisão do paciente e original ao lado; cartão diário DBT com impulsos e emoções de 0 a 5, itens configurados e checklist das habilidades, em grade, com dias em branco sem cobrança automática; lembretes no ritmo combinado (notificação do app primeiro, WhatsApp só como utilidade com link e sem conteúdo clínico, horário escolhido pelo paciente, pausa em férias); tela "Hoje" do paciente com registro do dia, próxima sessão e tarefa pendente; histórico do paciente no app; uso sem internet com sincronização posterior; painel "Registro do paciente" do lado do psicólogo.
+**Escopo:** configuração por paciente (quais diários e ferramentas ligados, frequência de check-in, 3 sinais precoces combinados em sessão, abordagem dos rascunhos de IA: TCC, psicanálise, DBT, Gestalt ou sistêmica); diário de ciclagem bipolar multi-eixo com elevação e depressão separadas, horas de sono, energia, irritabilidade, ansiedade, medicação, sinais precoces e nota ou áudio opcionais, em menos de 60 segundos; trilho de TDAH e medicação com dose, início e fim do efeito, janela de foco, rebote, apetite, sono, microtarefas e gráfico por horário; registro de pensamentos falado com áudio curto, transcrição e estrutura da TCC pela IA, revisão do paciente e original ao lado; cartão diário DBT com impulsos e emoções de 0 a 5, itens configurados e checklist das habilidades, em grade, com dias em branco sem cobrança automática; lembretes no ritmo combinado (notificação do app primeiro, WhatsApp só como utilidade com link e sem conteúdo clínico, horário escolhido pelo paciente, pausa em férias); tela "Hoje (âncora)" do paciente como casca de `registros-do-paciente` com o registro do dia e pontos de extensão para os cartões de próxima sessão e de tarefa pendente, plugados por `agenda-e-sessao` e `tarefas-e-escalas`; histórico do paciente no app; uso sem internet com sincronização posterior; painel "Registro do paciente" do lado do psicólogo.
 
-**Fronteiras:** o plano de segurança, os números de emergência e os gatilhos ficam em `crise-e-seguranca`, que aqui é apenas acionado e exibido; tarefas e escalas ficam em `tarefas-e-escalas`; a transcrição e estruturação por IA e o débito de créditos ficam em `ia-e-creditos`; a linha do tempo, o briefing e as perguntas ficam em `briefing-e-historico`; o sono de wearables fica em `relogio-e-sono`; a evolução assinada fica em `prontuario`; o envio pelo canal fica em `mensagens`.
+**Fronteiras:** o plano de segurança, os números de emergência e os gatilhos ficam em `crise-e-seguranca`, que aqui é apenas acionado e exibido; tarefas e escalas ficam em `tarefas-e-escalas`; a transcrição e estruturação por IA e o débito de créditos ficam em `ia-e-creditos`; a linha do tempo, o briefing e as perguntas ficam em `briefing-e-historico`; o sono de wearables fica em `relogio-e-sono`; a evolução assinada fica em `prontuario`; o envio pelo canal fica em `mensagens`; a configuração de protocolos e a parada de lembretes aparecem como extensão nas telas de paciente de `pacientes-e-vinculo`; `registros-do-paciente` é dono da casca de `Hoje (âncora)` do paciente.
 
 **Por que nesta posição:** depende de crise e IA já existirem para que o plano de segurança e o registro de pensamentos funcionem sem gambiarra; é a fonte primária de briefing, relatório, prontuário e relógio.
 
-**Artefatos do inventário que lidera ou compartilha:** Diário do dia, Medicação e foco, Gravar pensamento, Revisar pensamento, Cartão DBT, Hoje (paciente), Lembretes, Registro do paciente; estados vazios de Hoje do paciente e "sem internet".
+**Artefatos do inventário que lidera ou compartilha:** Diário do dia, Medicação e foco, Gravar pensamento, Revisar pensamento, Cartão DBT, Hoje (âncora) do paciente (dono da casca; cartões de próxima sessão e de tarefa pendente plugados por `agenda-e-sessao` e `tarefas-e-escalas`), Lembretes, Registro do paciente; estados vazios de Hoje do paciente e "sem internet".
 
 ### 3.12 `tarefas-e-escalas` — Tarefas e escalas
 
@@ -242,7 +262,7 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 **Escopo:** biblioteca de tarefas e leituras guiadas; criação de tarefa ou leitura pelo psicólogo com prazo e expectativa de resposta; paciente marca como feita e responde em texto ou áudio; pendências e respostas aparecem no briefing; escalas abertas por link (PHQ-9, GAD-7, ASRS, MDQ, HCL-32 e outras), com envio por link ou repetição em intervalo configurável, uma pergunta por vez, gráfico de evolução com faixas de gravidade e aviso de que não substitui avaliação; resposta positiva no item de autoagressão do PHQ-9 mostra o plano de segurança na hora e envia sinal para `crise-e-seguranca`; telas de tarefas e escalas dos dois lados e painel de envio.
 
-**Fronteiras:** o plano de segurança exibido e o processamento do gatilho ficam em `crise-e-seguranca`; o envio de link e lembrete fica em `mensagens`; o briefing e a linha do tempo que consomem as respostas ficam em `briefing-e-historico`; os diários ficam em `registros-do-paciente`; a evolução assinada fica em `prontuario`. Escalas restritas do SATEPSI não entram: só escalas de domínio aberto.
+**Fronteiras:** o plano de segurança exibido e o processamento do gatilho ficam em `crise-e-seguranca`; o envio de link e lembrete fica em `mensagens`; o briefing e a linha do tempo que consomem as respostas ficam em `briefing-e-historico`; os diários ficam em `registros-do-paciente`; a evolução assinada fica em `prontuario`; este módulo pluga o cartão de tarefa pendente na casca `Hoje (âncora)` do paciente de `registros-do-paciente`, sem dependência reversa. Escalas restritas do SATEPSI não entram: só escalas de domínio aberto.
 
 **Por que nesta posição:** depende de crise (para o plano imediato e o sinal de autoagressão) e de mensagens (para o link); pode andar em paralelo com `registros-do-paciente`, `agenda-e-sessao` e `prontuario`.
 
@@ -250,15 +270,15 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 ### 3.13 `agenda-e-sessao` — Agenda e sessão
 
-**Onda 7, ordem 13.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `ficha-contrato-e-documentos`.
+**Onda 7, ordem 13.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `ficha-contrato-e-documentos`, `crise-e-seguranca`, `ia-e-creditos`.
 
-**Escopo:** agenda por dia, período e visão ampliada, com horários recorrentes, bloqueios de almoço, curso e férias com aviso de conflito, sessões individuais, de casal e de grupo com registro separado por pessoa, sincronização com Google Agenda; link de Google Meet gerado em sessão online e enviado no lembrete; página pública de agendamento (mostra só horários abertos, aceita pedido confirmado pelo psicólogo ou automático, manda para a fila se nenhum horário serve, mostra CVV 188 para quem está em crise); pedidos de agendamento na agenda; confirmação e remarcação pelo paciente; registro de falta e cancelamento (faltou, cancelou em cima da hora, avisou antes) com sugestão de cobrança conforme o contrato e envio da falta para o histórico e os relatórios; tela de sessão com anotação, abertura do Meet, gravação opcional e saldo de créditos à vista; tela "minha sessão" com confirmar e entrar na chamada; tela de remarcar; telas de agenda do psicólogo e agendamento online.
+**Escopo:** agenda por dia, período e visão ampliada, com horários recorrentes, bloqueios de almoço, curso e férias com aviso de conflito, sessões individuais, de casal e de grupo com registro separado por pessoa, sincronização com Google Agenda e seção de Google Meet e Google Agenda registrada na casca `Configurações` de `mensagens` (Onda 3); link de Google Meet gerado em sessão online e enviado no lembrete; página pública de agendamento (mostra só horários abertos, aceita pedido confirmado pelo psicólogo ou automático, manda para a fila se nenhum horário serve, mostra CVV 188 para quem está em crise, usando `crise-e-seguranca`); pedidos de agendamento na agenda; confirmação de sessão e remarcação pelo paciente, com a confirmação e o ponto de extensão de status de pagamento aqui e o pagamento por Pix, o recibo e o indicador de quem pagou na agenda plugados por `financeiro-do-consultorio` (Onda 8); registro de falta e cancelamento (faltou, cancelou em cima da hora, avisou antes) com sugestão de cobrança conforme o contrato e envio da falta para o histórico e os relatórios; tela de sessão como casca de `agenda-e-sessao` com anotação base, abertura do Meet, gravação opcional e saldo de créditos via `ia-e-creditos` (Onda 6), com slot de evolução e rascunho plugado por `prontuario` (Onda 7); tela "minha sessão" com confirmar e entrar na chamada; tela de remarcar; telas de agenda do psicólogo e agendamento online.
 
-**Fronteiras:** o processamento de pagamento, Pix, pacotes e recibos fica em `financeiro-do-consultorio`, que lê as sessões e faltas daqui; a evolução, o rascunho e a assinatura ficam em `prontuario`; transcrição e créditos ficam em `ia-e-creditos`; o envio de lembrete e confirmação fica em `mensagens`; a lista de quem espera vaga fica em `pacientes-e-vinculo`; a agenda multi-profissional, as salas e os repasses ficam em `clinica`.
+**Fronteiras:** o processamento de pagamento, Pix, pacotes e recibos fica em `financeiro-do-consultorio`, que lê as sessões e faltas daqui e acopla o pagamento por Pix, o recibo e o status de quem pagou no ponto de extensão da agenda; a evolução, o rascunho e a assinatura ficam em `prontuario`, que pluga o slot de evolução e rascunho na casca `Sessão`; transcrição e créditos ficam em `ia-e-creditos`; o plano de segurança, o CVV 188 e os números de emergência ficam em `crise-e-seguranca`; o envio de lembrete e confirmação fica em `mensagens`, dono da casca `Configurações` onde este módulo registra Google Meet e Google Agenda; a lista de quem espera vaga fica em `pacientes-e-vinculo`; a agenda multi-profissional, as salas e os repasses ficam em `clinica`.
 
-**Por que nesta posição:** usa o contrato (regras de falta) de `ficha-contrato-e-documentos` e o canal de `mensagens`, e é pré-requisito do financeiro e da clínica. Pode ser construído em paralelo com registros, tarefas e prontuário.
+**Por que nesta posição:** usa o contrato (regras de falta) de `ficha-contrato-e-documentos`, o canal de `mensagens`, o CVV 188 e os números de crise de `crise-e-seguranca` e a gravação e o saldo de `ia-e-creditos`; não depende de `prontuario` nem de `financeiro-do-consultorio`, porque os dois entram por extensão nas cascas de `Sessão` e da agenda. É pré-requisito do financeiro e da clínica e pode ser construído em paralelo com registros, tarefas e prontuário.
 
-**Artefatos do inventário que lidera ou compartilha:** Agenda, Agendamento online, Sessão, Minha sessão, Remarcar, Página de agendamento, Marcar sessão, Bloquear horário, Registrar falta; estados "pedido de sessão enviado" e "sessão na hora da chamada".
+**Artefatos do inventário que lidera ou compartilha:** Agenda (dono da casca; indicador de quem pagou plugado por `financeiro-do-consultorio`), Agendamento online, Sessão (dono da casca; slot de evolução e rascunho plugado por `prontuario`; gravação e saldo em `ia-e-creditos`), Minha sessão, Remarcar, Página de agendamento, Marcar sessão, Bloquear horário, Registrar falta; estados "pedido de sessão enviado" e "sessão na hora da chamada".
 
 ### 3.14 `prontuario` — Prontuário
 
@@ -266,35 +286,35 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 **Escopo:** prontuário em duas camadas separadas (prontuário formal com evoluções assinadas, guarda de 20 anos e acesso do paciente; registro documental privado com anotações de trabalho do psicólogo, guarda de 5 anos, permissões próprias), cada camada com regras próprias de acesso e exportação; evolução escrita à mão, por modelo SOAP, DAP ou BIRP, por rascunho de IA revisável ao lado das fontes ou por ditado pelo navegador sem IA externa; conferência automática de medicação, dose e risco antes de assinar; carimbo de que houve apoio de IA; correção só por adendo, sem apagar o original, com registro imutável; assinatura humana obrigatória, com o rascunho sem valor legal até a assinatura; tela de prontuário, tela de anotações privadas, tela de revisar evolução e painel de adicionar adendo; base do terceiro cofre apenas como reserva de desenho, sem criá-lo.
 
-**Fronteiras:** declaração, atestado, relatório, laudo, parecer, contrato e arquivos ficam em `ficha-contrato-e-documentos`; o resumo, o briefing, a linha do tempo e as perguntas com citação ficam em `briefing-e-historico`; transcrição, rascunho e créditos ficam em `ia-e-creditos`; a guarda do registro documental é desta camada, não de `consentimento-e-lgpd`, que só define consentimento, prazos e exportação; assinatura ICP-Brasil, prontuário médico e carimbo médico de IA ficam fora de escopo (seção 7).
+**Fronteiras:** declaração, atestado, relatório, laudo, parecer, contrato e arquivos ficam em `ficha-contrato-e-documentos`; o resumo, o briefing, a linha do tempo e as perguntas com citação ficam em `briefing-e-historico`; transcrição, rascunho e créditos ficam em `ia-e-creditos`; a guarda do registro documental é desta camada, não de `consentimento-e-lgpd`, que só define consentimento, prazos e exportação; assinatura ICP-Brasil, prontuário médico e carimbo médico de IA ficam fora de escopo (seção 7). Este módulo pluga o slot de evolução e rascunho na casca `Sessão` de `agenda-e-sessao` e registra a guarda e a consulta na extensão de `pacientes-e-vinculo`, sem dependência reversa.
 
-**Por que nesta posição:** depende dos modelos e arquivos de `ficha-contrato-e-documentos` e do rascunho de `ia-e-creditos`, mas pode ser construído em paralelo com registros, tarefas e agenda na Onda 7.
+**Por que nesta posição:** depende dos modelos e arquivos de `ficha-contrato-e-documentos` e do rascunho de `ia-e-creditos`, mas pode ser construído em paralelo com registros, tarefas e agenda na Onda 7; a casca `Sessão` é de `agenda-e-sessao` e recebe o slot deste módulo sem bloquear nenhum dos dois.
 
-**Artefatos do inventário que lidera ou compartilha:** Prontuário, Anotações privadas, Revisar evolução, Adicionar adendo; estados "Preparando o rascunho" e "falha na transcrição" em parceria.
+**Artefatos do inventário que lidera ou compartilha:** Prontuário, Anotações privadas, Revisar evolução, Adicionar adendo; slot de evolução e rascunho na casca `Sessão` de `agenda-e-sessao`; estados "Preparando o rascunho" e "falha na transcrição" em parceria.
 
 ### 3.15 `financeiro-do-consultorio` — Financeiro do consultório
 
-**Onda 8, ordem 15.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `assinatura-da-plataforma`, `agenda-e-sessao`.
+**Onda 8, ordem 15.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `assinatura-da-plataforma`, `ficha-contrato-e-documentos`, `agenda-e-sessao`.
 
-**Escopo:** visão financeira do período com recebido, a receber, em atraso, despesas, quanto deve sobrar, gráfico, previsão do período corrente, lista do que resolver agora (atraso, conta a vencer, recibo sem CPF) e filtro por período, trimestre ou ano; cobranças com filtro de atraso, a receber e recebidas, dias de atraso, marcação de várias pessoas e cobrança em grupo, Pix, cartão ou boleto, baixa manual, cobrança antecipada, pacotes de sessões com saldo visível, controle de inadimplência por paciente e link de pagamento; despesas e livro-caixa com categoria, repetição recorrente, aviso antes de vencer, comprovante e marcação do que entra no livro-caixa; extrato em PDF ou planilha com filtros; relatórios de faltas, sessões, horários ocupados, valor médio, recebido por paciente e resumo anual para imposto de renda; recibos e Receita Saúde em lote (CPF do pagador e do beneficiário, um recibo por pagamento, lote de até 1.000 linhas, pendências antes de emitir, prazo de 10 dias para cancelar, arquivo do Carnê-Leão); nota fiscal para quem atende com CNPJ (emissão automática ou em grupo, motivo de recusa da prefeitura, envio ao paciente, alternância com Receita Saúde conforme o cadastro); pagamentos e documentos no app do paciente (Pix em aberto, recibos, arquivo para imposto de renda e reembolso, documentos recebidos e enviados); tela de configuração de cobrança (conta, formas aceitas, faltas, atrasos, impostos); telas de sessões e pagamentos, pagar com Pix e pagamentos do paciente.
+**Escopo:** visão financeira do período com recebido, a receber, em atraso, despesas, quanto deve sobrar, gráfico, previsão do período corrente, lista do que resolver agora (atraso, conta a vencer, recibo sem CPF) e filtro por período, trimestre ou ano; cobranças com filtro de atraso, a receber e recebidas, dias de atraso, marcação de várias pessoas e cobrança em grupo, Pix, cartão ou boleto, baixa manual, cobrança antecipada, pacotes de sessões com saldo visível, controle de inadimplência por paciente e link de pagamento; despesas e livro-caixa com categoria, repetição recorrente, aviso antes de vencer, comprovante e marcação do que entra no livro-caixa; extrato em PDF ou planilha com filtros; relatórios de faltas, sessões, horários ocupados, valor médio, recebido por paciente e resumo anual para imposto de renda; recibos e Receita Saúde em lote (CPF do pagador e do beneficiário, um recibo por pagamento, lote de até 1.000 linhas, pendências antes de emitir, prazo de 10 dias para cancelar, arquivo do Carnê-Leão); nota fiscal para quem atende com CNPJ (emissão automática ou em grupo, motivo de recusa da prefeitura, envio ao paciente, alternância com Receita Saúde conforme o cadastro); pagamentos e documentos no app do paciente (Pix em aberto, recibos, arquivo para imposto de renda e reembolso, documentos recebidos e enviados); tela de configuração de cobrança (conta, formas aceitas, faltas, atrasos, impostos); telas de sessões e pagamentos, pagar com Pix e pagamentos do paciente; acoplamento na casca da agenda de `agenda-e-sessao` (Onda 7) do pagamento por Pix da sessão, do recibo e do indicador de quem pagou; a confirmação de sessão e o ponto de extensão de status de pagamento são de `agenda-e-sessao`. Os documentos recebidos e enviados da funcionalidade #60 vêm de `ficha-contrato-e-documentos`.
 
-**Fronteiras:** a assinatura da plataforma e os créditos de IA ficam em `assinatura-da-plataforma` e `ia-e-creditos`; este módulo cuida só do dinheiro entre psicólogo e paciente; o contrato e os termos assinados ficam em `ficha-contrato-e-documentos`; a sessão e a falta que geram a cobrança ficam em `agenda-e-sessao`; o financeiro consolidado da clínica, as salas e os repasses ficam em `clinica`; a porta Asaas e os webhooks vêm de `assinatura-da-plataforma`; o recibo de reembolso médico com CRM, RQE e TUSS fica fora de escopo (seção 7); a integração TISS com convênios fica fora por decisão registrada.
+**Fronteiras:** a assinatura da plataforma e os créditos de IA ficam em `assinatura-da-plataforma` e `ia-e-creditos`; este módulo cuida só do dinheiro entre psicólogo e paciente; o contrato e os termos assinados ficam em `ficha-contrato-e-documentos`, de onde este módulo lê as regras de falta e os documentos recebidos e enviados da funcionalidade #60; a sessão, a falta e o ponto de extensão de status de pagamento ficam em `agenda-e-sessao`, onde este módulo acopla o pagamento por Pix, o recibo e o indicador de quem pagou; o financeiro consolidado da clínica, as salas e os repasses ficam em `clinica`; a porta Asaas e os webhooks vêm de `assinatura-da-plataforma`; o recibo de reembolso médico com CRM, RQE e TUSS fica fora de escopo (seção 7); a integração TISS com convênios fica fora por decisão registrada.
 
-**Por que nesta posição:** depende de sessões e faltas da agenda e da porta Asaas da assinatura; pode ser construído em paralelo com `relogio-e-sono` e `assistente-do-paciente` na Onda 8.
+**Por que nesta posição:** depende de sessões e faltas da agenda, das regras de falta do contrato de `ficha-contrato-e-documentos` e da porta Asaas da assinatura; pode ser construído em paralelo com `relogio-e-sono` e `assistente-do-paciente` na Onda 8.
 
-**Artefatos do inventário que lidera ou compartilha:** Visão geral, Cobranças, Despesas, Extrato, Recibos e notas, Notas fiscais, Relatórios, Cobrança, Sessões e pagamentos, Pagar com Pix, Pagamentos, Nova cobrança, Cobrar várias pessoas, Registrar pagamento, Nova despesa; estados "Pix vencido" e "Pix pago".
+**Artefatos do inventário que lidera ou compartilha:** Visão geral, Cobranças, Despesas, Extrato, Recibos e notas, Notas fiscais, Relatórios, Cobrança, Sessões e pagamentos, Pagar com Pix, Pagamentos, Nova cobrança, Cobrar várias pessoas, Registrar pagamento, Nova despesa; pagamento por Pix, recibo e indicador de quem pagou plugados na casca da agenda de `agenda-e-sessao`; estados "Pix vencido" e "Pix pago".
 
 ### 3.16 `relogio-e-sono` — Relógio e sono
 
-**Onda 8, ordem 16.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `registros-do-paciente`.
+**Onda 8, ordem 16.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `assinatura-da-plataforma`, `registros-do-paciente`.
 
-**Escopo:** integração via Open Wearables hospedado em São Paulo; app leve lendo Apple Health e Health Connect com consentimento; guarda apenas o resumo diário (horas de sono, variabilidade cardíaca e passos); tela "conectar relógio" para autorizar sono e atividade; sincronização, revogação e estado de erro; os dados entram na linha do tempo junto com o diário e alimentam o relatório ao psiquiatra; descrições de sono sem "previsão de surto".
+**Escopo:** integração via Open Wearables hospedado em São Paulo; app leve lendo Apple Health e Health Connect com consentimento; guarda apenas o resumo diário (horas de sono, variabilidade cardíaca e passos); tela "conectar relógio" para autorizar sono e atividade; sincronização, revogação e estado de erro; os dados entram na linha do tempo junto com o diário e alimentam o relatório ao psiquiatra; descrições de sono sem "previsão de surto". A leitura e a exibição de wearables são liberadas pelo gate do Plano de topo de `assinatura-da-plataforma` (Onda 3).
 
-**Fronteiras:** o diário, os lembretes e o histórico do paciente ficam em `registros-do-paciente`; a linha do tempo, o briefing e os padrões descritivos ficam em `briefing-e-historico`; o relatório somente leitura fica em `relatorio-para-psiquiatra`; o consentimento para wearables fica em `consentimento-e-lgpd`; não há IA generativa neste módulo.
+**Fronteiras:** o diário, os lembretes e o histórico do paciente ficam em `registros-do-paciente`; a linha do tempo, o briefing e os padrões descritivos ficam em `briefing-e-historico`; o relatório somente leitura fica em `relatorio-para-psiquiatra`; o consentimento para wearables fica em `consentimento-e-lgpd`; o gate do Plano de topo fica em `assinatura-da-plataforma`; não há IA generativa neste módulo.
 
-**Por que nesta posição:** depende dos registros diários para cruzar sono e humor e do consentimento para autorizar a fonte; pode ser construído em paralelo com financeiro e assistente na Onda 8.
+**Por que nesta posição:** depende dos registros diários para cruzar sono e humor, do consentimento para autorizar a fonte e do gate do Plano de topo de `assinatura-da-plataforma`; pode ser construído em paralelo com financeiro e assistente na Onda 8.
 
-**Artefatos do inventário que lidera ou compartilha:** Conectar relógio; Linha do tempo e estados de gráfico em parceria.
+**Artefatos do inventário que lidera ou compartilha:** Conectar relógio (gate do Plano de topo em `assinatura-da-plataforma`); Linha do tempo e estados de gráfico em parceria.
 
 ### 3.17 `assistente-do-paciente` — Assistente do paciente
 
@@ -302,7 +322,7 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 **Escopo:** conexão do paciente com Claude ou ChatGPT, só do lado do paciente, ativada pelo psicólogo por paciente, com o paciente conectando o próprio assistente, vendo o que ele acessa e podendo desligar; escopo restrito a próxima sessão (agenda), tarefas e orientações recebidas e plano de segurança com os números de crise; primeira fatia é o botão "conectar ao meu assistente" no PWA para medir interesse, seguida do conector restrito quando houver demanda medida e aprovação; tela "conectar assistente"; autorização e revogação registradas; nada de prontuário, escalas, interpretação de diário ou conversa terapêutica.
 
-**Fronteiras:** a agenda e a próxima sessão ficam em `agenda-e-sessao`; as tarefas e orientações ficam em `tarefas-e-escalas`; o plano de segurança e os números ficam em `crise-e-seguranca`; o consentimento e a revogação ficam em `consentimento-e-lgpd`; o conector de casos do psicólogo com Claude ou ChatGPT é fora de escopo (seção 7); diário, escalas e prontuário nunca são expostos aqui.
+**Fronteiras:** a agenda e a próxima sessão ficam em `agenda-e-sessao`; as tarefas e orientações ficam em `tarefas-e-escalas`; o plano de segurança e os números ficam em `crise-e-seguranca`; o consentimento e a revogação ficam em `consentimento-e-lgpd`; a ativação por paciente é registrada como extensão nas telas de `pacientes-e-vinculo` (Onda 4), sem dependência reversa; o conector de casos do psicólogo com Claude ou ChatGPT é fora de escopo (seção 7); diário, escalas e prontuário nunca são expostos aqui.
 
 **Por que nesta posição:** depende de agenda, tarefas e crise já funcionarem, porque só expõe dados desses três; pode ser construído em paralelo com financeiro e relógio na Onda 8.
 
@@ -310,15 +330,15 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 ### 3.18 `briefing-e-historico` — Briefing e histórico
 
-**Onda 9, ordem 18.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario`, `relogio-e-sono`, `ia-e-creditos`.
+**Onda 9, ordem 18.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario`, `relogio-e-sono`, `ia-e-creditos`, `crise-e-seguranca`.
 
-**Escopo:** briefing curto antes da sessão, aberto a partir da agenda, mostrando onde a última sessão parou, o resumo do diário do período entre sessões, as tarefas pendentes, os alertas e mudanças fortes (como sono caindo por três noites seguidas) e dois ou três trechos literais do paciente com origem e link para o registro original, descartável pelo psicólogo; tela "Hoje" do psicólogo com a versão curta do próximo paciente, as sessões do dia, os avisos de risco e o link para o resumo completo; linha do tempo do paciente com sessões, diário, escalas e wearables na mesma linha, zoom de 30, 90 ou 365 dias, padrões descritivos calculados sem IA generativa (por exemplo, sono abaixo de 5 horas antes de irritabilidade alta, contado em 60 dias) e exportação de imagem para anexar a relatório; "pergunte ao histórico" com perguntas em português respondidas com trechos e links das fontes (evoluções assinadas, diário, tarefas e escalas; registro privado só se o psicólogo permitir), respondendo "não encontrei" quando não há trecho, sem gravar nada no prontuário; pauta do paciente a partir dos próprios registros, com sugestão de tópicos pela IA, edição e decisão de compartilhar, aparecendo no briefing separada do resumo automático; tela "meu histórico" do paciente.
+**Escopo:** briefing curto antes da sessão, aberto a partir da agenda, mostrando onde a última sessão parou, o resumo do diário do período entre sessões, as tarefas pendentes, os alertas e mudanças fortes (como sono caindo por três noites seguidas) e dois ou três trechos literais do paciente com origem e link para o registro original, descartável pelo psicólogo; tela "Hoje" do psicólogo com a versão curta do próximo paciente, as sessões do dia, o quadro de avisos de risco vindo de `crise-e-seguranca` e o link para o resumo completo; linha do tempo do paciente com sessões, diário, escalas e wearables na mesma linha, zoom de 30, 90 ou 365 dias, padrões descritivos calculados sem IA generativa (por exemplo, sono abaixo de 5 horas antes de irritabilidade alta, contado em 60 dias) e exportação de imagem para anexar a relatório; "pergunte ao histórico" com perguntas em português respondidas com trechos e links das fontes (evoluções assinadas, diário, tarefas e escalas; registro privado só se o psicólogo permitir), respondendo "não encontrei" quando não há trecho, sem gravar nada no prontuário; pauta do paciente a partir dos próprios registros, com sugestão de tópicos pela IA, edição e decisão de compartilhar, aparecendo no briefing separada do resumo automático; tela "meu histórico" do paciente.
 
-**Fronteiras:** os dados-fonte ficam em `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario` e `relogio-e-sono`; a IA, os rascunhos e as citações ficam em `ia-e-creditos`; a pergunta e a resposta não alteram o prontuário; o relatório somente leitura com senha para o psiquiatra fica em `relatorio-para-psiquiatra`.
+**Fronteiras:** os dados-fonte ficam em `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario` e `relogio-e-sono`; a IA, os rascunhos e as citações ficam em `ia-e-creditos`; o quadro de avisos de risco em `Hoje` vem de `crise-e-seguranca` (Onda 6); a pergunta e a resposta não alteram o prontuário; o relatório somente leitura com senha para o psiquiatra fica em `relatorio-para-psiquiatra`.
 
-**Por que nesta posição:** consolida quase todos os módulos clínicos e de IA, incluindo o relógio da Onda 8; por isso precisa vir depois deles.
+**Por que nesta posição:** consolida quase todos os módulos clínicos e de IA, incluindo o quadro de avisos de risco de `crise-e-seguranca` e o relógio da Onda 8; por isso precisa vir depois deles.
 
-**Artefatos do inventário que lidera ou compartilha:** Hoje (psicólogo), Resumo, Linha do tempo, Perguntar ao histórico, Pauta, Meu histórico; estados vazios de Hoje do psicólogo e da Linha do tempo.
+**Artefatos do inventário que lidera ou compartilha:** Hoje (psicólogo) (quadro de avisos de risco de `crise-e-seguranca`), Resumo, Linha do tempo, Perguntar ao histórico, Pauta, Meu histórico; estados vazios de Hoje do psicólogo e da Linha do tempo.
 
 ### 3.19 `relatorio-para-psiquiatra` — Relatório para o psiquiatra
 
@@ -334,15 +354,15 @@ Consequência: qualquer caminho de dependências é estritamente decrescente em 
 
 ### 3.20 `clinica` — Clínica
 
-**Onda 9, ordem 20.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `agenda-e-sessao`, `financeiro-do-consultorio`.
+**Onda 9, ordem 20.** Depende de: `fundacao`, `contas-e-acesso`, `pacientes-e-vinculo`, `consentimento-e-lgpd`, `mensagens`, `assinatura-da-plataforma`, `agenda-e-sessao`, `financeiro-do-consultorio`.
 
-**Escopo:** equipe (ver profissionais e recepção, mudar papéis, remover acesso, convidar para a equipe); agenda da clínica (marcar e remarcar por profissional; tela principal da recepção sem dado clínico); pacientes da clínica (buscar por profissional e por pendência de cadastro, sem dado clínico); fila de espera da clínica (oferecer horário livre a quem espera, com qualquer profissional, usando o canal de mensagens); salas (ocupação por hora e profissional, reserva avulsa ou recorrente, aviso de conflito, horários que sobram, ligação da hora de sala ao repasse); financeiro da clínica (recebido, despesas e valores por profissional); repasses (regra por porcentagem ou por hora de sala, cálculo só sobre o que foi recebido, sessões que entraram na conta, registro do pagamento); relatórios por profissional (sessões, faltas e valores); dados da clínica (nome, endereço, CNPJ e plano); plano Clínica com preço a definir; clínica híbrida com psicólogos agora e psiquiatras apenas no futuro, cada profissional com o próprio cofre e a recepção sem acesso clínico.
+**Escopo:** equipe (ver profissionais e recepção, mudar papéis, remover acesso, convidar para a equipe); agenda da clínica (marcar e remarcar por profissional; tela principal da recepção sem dado clínico); pacientes da clínica (buscar por profissional e por pendência de cadastro, sem dado clínico); fila de espera da clínica (oferecer horário livre a quem espera, com qualquer profissional, usando o canal de mensagens); salas (ocupação por hora e profissional, reserva avulsa ou recorrente, aviso de conflito, horários que sobram, ligação da hora de sala ao repasse); financeiro da clínica (recebido, despesas e valores por profissional); repasses (regra por porcentagem ou por hora de sala, cálculo só sobre o que foi recebido, sessões que entraram na conta, registro do pagamento); relatórios por profissional (sessões, faltas e valores); dados da clínica (nome, endereço, CNPJ e plano lido do gate de `assinatura-da-plataforma`); plano Clínica com preço a definir em `assinatura-da-plataforma`; clínica híbrida com psicólogos agora e psiquiatras apenas no futuro, cada profissional com o próprio cofre e a recepção sem acesso clínico.
 
 **Fronteiras:** os dados clínicos de cada profissional continuam nos cofres de `prontuario`, `registros-do-paciente` e `ficha-contrato-e-documentos`, isolados por RLS; a agenda individual e a sessão ficam em `agenda-e-sessao`; o financeiro individual do profissional fica em `financeiro-do-consultorio`; papéis e permissões de acesso ficam em `contas-e-acesso`; o plano e a cobrança da clínica ficam em `assinatura-da-plataforma`; o cadastro de pacientes e a fila de espera individual ficam em `pacientes-e-vinculo`; a área própria do psiquiatra fica fora de escopo, mas `clinica` já aceita o papel de profissional psiquiatra no futuro sem misturar cofres.
 
-**Por que nesta posição:** depende de agenda e financeiro já existirem para compor a agenda multi-profissional, os repasses e o financeiro consolidado; pode ser construído em paralelo com briefing e relatório na Onda 9.
+**Por que nesta posição:** depende de agenda e financeiro já existirem para compor a agenda multi-profissional, os repasses e o financeiro consolidado, e do plano da clínica em `assinatura-da-plataforma` para a tela Dados da clínica; pode ser construído em paralelo com briefing e relatório na Onda 9.
 
-**Artefatos do inventário que lidera:** Equipe, Agenda da clínica, Pacientes (clínica), Fila de espera (clínica), Salas, Financeiro da clínica, Repasses, Relatórios (clínica), Dados da clínica, Convidar para a equipe, Reservar sala.
+**Artefatos do inventário que lidera:** Equipe, Agenda da clínica, Pacientes (clínica), Fila de espera (clínica), Salas, Financeiro da clínica, Repasses, Relatórios (clínica), Dados da clínica (plano lido de `assinatura-da-plataforma`), Convidar para a equipe, Reservar sala.
 
 ### 3.21 `administracao-interna` — Administração interna
 
@@ -386,7 +406,7 @@ Legenda: "responsável" é o módulo dono do dado e da tela principal; "parceiro
 | 22 | Linha do tempo do paciente | `briefing-e-historico` | `registros-do-paciente`, `tarefas-e-escalas`, `relogio-e-sono`; padrões descritivos sem IA generativa |
 | 23 | Pergunte ao histórico | `briefing-e-historico` | `ia-e-creditos` na busca com citações; resposta sem fonte diz que não encontrou |
 | 24 | Pauta antes da consulta | `briefing-e-historico` | `ia-e-creditos` sugere tópicos; paciente edita e decide compartilhar |
-| 25 | Confirmar sessão e pagar por Pix | `agenda-e-sessao` | `financeiro-do-consultorio` no Pix e recibo; `mensagens` no lembrete |
+| 25 | Confirmar sessão e pagar por Pix | `agenda-e-sessao` | `agenda-e-sessao` entrega a confirmação e o ponto de extensão do status de pagamento; `financeiro-do-consultorio` (Onda 8) acopla o pagamento por Pix, o recibo e o status de quem pagou; `mensagens` no lembrete |
 | 26 | Agenda com confirmação no WhatsApp | `agenda-e-sessao` | `mensagens` no lembrete de utilidade sem conteúdo clínico |
 | 27 | Google Meet integrado | `agenda-e-sessao` | link gerado na agenda e enviado no lembrete |
 | 28 | Transcrição opcional por créditos | `ia-e-creditos` | `agenda-e-sessao` na gravação da sessão; áudio apagado após transcrever |
@@ -416,12 +436,12 @@ Legenda: "responsável" é o módulo dono do dado e da tela principal; "parceiro
 | 52 | Sair quando quiser, levando tudo | `assinatura-da-plataforma` | `consentimento-e-lgpd` na exportação completa; cancelamento sem falar com ninguém |
 | 53 | Clínica híbrida | `clinica` | recepção sem dado clínico; cada profissional com o próprio cofre; psiquiatra no futuro |
 | 54 | Plano de topo | `assinatura-da-plataforma` | recursos em escopo como wearables e suporte prioritário; prescrição sem anúncios fica fora com a área do psiquiatra |
-| 55 | Visão financeira do período (Visão geral no painel) | `financeiro-do-consultorio` | recebido, a receber, em atraso, despesas, resultado e previsão do período |
+| 55 | Visão do mês | `financeiro-do-consultorio` | recebido, a receber, em atraso, despesas, resultado e projeção do período corrente |
 | 56 | Quem deve e cobrança em grupo | `financeiro-do-consultorio` | filtro por atraso, cobrança em grupo, Pix, cartão ou boleto, baixa manual |
 | 57 | Despesas e livro-caixa | `financeiro-do-consultorio` | repetição recorrente, aviso antes de vencer, comprovante, marcação do livro-caixa |
 | 58 | Extrato e relatórios | `financeiro-do-consultorio` | extrato para o contador; faltas, sessões, horários, valor médio e resumo anual |
 | 59 | Nota fiscal para quem tem CNPJ | `financeiro-do-consultorio` | emissão automática ou em grupo, motivo de recusa, alternância com Receita Saúde |
-| 60 | Pagamentos e documentos no app | `financeiro-do-consultorio` | Pix em aberto, recibos, arquivo de imposto e reembolso; documentos em `ficha-contrato-e-documentos` |
+| 60 | Pagamentos e documentos no app | `financeiro-do-consultorio` | Pix em aberto, recibos, arquivo de imposto e reembolso; documentos recebidos e enviados vêm de `ficha-contrato-e-documentos` (dependência explícita) |
 | 61 | Quem parou de vir | `pacientes-e-vinculo` | 30, 60 ou 90 dias sem sessão marcada, mensagem em grupo, volta ou encerramento |
 | 62 | Repasses | `clinica` | regra por porcentagem ou hora de sala, cálculo sobre o recebido, registro do pagamento |
 | 63 | Salas | `clinica` | ocupação por hora e profissional, reserva avulsa ou recorrente, conflito, hora de sala no repasse |
@@ -442,13 +462,13 @@ São 125 arquivos: 91 telas, 19 painéis laterais e 15 estados. Todos apontam pa
 | Código de acesso | `contas-e-acesso` |
 | Ativar código de acesso | `contas-e-acesso` |
 | Criar conta | `contas-e-acesso` |
-| Hoje (âncora) | `briefing-e-historico` (com `agenda-e-sessao` e `crise-e-seguranca` nos quadros) |
-| Agenda | `agenda-e-sessao` |
-| Agendamento online | `agenda-e-sessao` |
+| Hoje (âncora) | `briefing-e-historico` (quadro de avisos de risco de `crise-e-seguranca`; sessões em `agenda-e-sessao`) |
+| Agenda | `agenda-e-sessao` (dono da casca; indicador de quem pagou plugado por `financeiro-do-consultorio`) |
+| Agendamento online | `agenda-e-sessao` (CVV 188 de `crise-e-seguranca`) |
 | Em atendimento | `pacientes-e-vinculo` |
 | Fila de espera | `pacientes-e-vinculo` |
-| Sem sessão marcada | `pacientes-e-vinculo` |
-| Encerrados | `pacientes-e-vinculo` |
+| Sem sessão marcada | `pacientes-e-vinculo` (casca base; detecção e oferta de horário plugadas por `agenda-e-sessao`) |
+| Encerrados | `pacientes-e-vinculo` (status e encerramento base; guarda e aviso de pagamento plugados por `prontuario` e `financeiro-do-consultorio`) |
 | Novo paciente, cadastro | `pacientes-e-vinculo` |
 | Novo paciente, acompanhamento | `pacientes-e-vinculo` (escolhas de registro em `registros-do-paciente`) |
 | Importar pacientes | `pacientes-e-vinculo` |
@@ -464,7 +484,7 @@ São 125 arquivos: 91 telas, 19 painéis laterais e 15 estados. Todos apontam pa
 | Escrever documento | `ficha-contrato-e-documentos` |
 | Cadastro | `pacientes-e-vinculo` |
 | Acompanhamento | `pacientes-e-vinculo` (com `registros-do-paciente`, `ia-e-creditos` e `assistente-do-paciente`) |
-| Sessão | `agenda-e-sessao` (com `prontuario` e `ia-e-creditos`) |
+| Sessão | `agenda-e-sessao` (dono da casca; slot de evolução e rascunho plugado por `prontuario`; gravação e saldo em `ia-e-creditos`) |
 | Revisar evolução | `prontuario` (com `ia-e-creditos`) |
 | Visão geral | `financeiro-do-consultorio` |
 | Cobranças | `financeiro-do-consultorio` |
@@ -473,12 +493,12 @@ São 125 arquivos: 91 telas, 19 painéis laterais e 15 estados. Todos apontam pa
 | Recibos e notas | `financeiro-do-consultorio` |
 | Notas fiscais | `financeiro-do-consultorio` |
 | Relatórios | `financeiro-do-consultorio` |
-| Assinatura e créditos | `assinatura-da-plataforma` (créditos em `ia-e-creditos`) |
-| Configurações | `mensagens` (horário dos avisos em `crise-e-seguranca`; Google Meet e Google Agenda em `agenda-e-sessao`) |
+| Assinatura e créditos | `assinatura-da-plataforma` (dono da casca de planos; saldo e pacotes plugados por `ia-e-creditos`) |
+| Configurações | `mensagens` (dono da casca; seção de horário dos avisos plugada por `crise-e-seguranca`; seção de Google Meet e Google Agenda plugada por `agenda-e-sessao`) |
 | Cobrança | `financeiro-do-consultorio` |
 | Modelos | `ficha-contrato-e-documentos` |
-| Histórico de acessos | `contas-e-acesso` (com `consentimento-e-lgpd`) |
-| Exportar e cancelar | `assinatura-da-plataforma` (com `consentimento-e-lgpd`) |
+| Histórico de acessos | `contas-e-acesso` (dono da casca; seções de compartilhamento e de quem viu o quê plugadas por `consentimento-e-lgpd`) |
+| Exportar e cancelar | `assinatura-da-plataforma` (dono da casca e do cancelamento; exportação completa plugada por `consentimento-e-lgpd`) |
 
 ### 5.2 Painéis laterais: 19
 
@@ -488,7 +508,7 @@ São 125 arquivos: 91 telas, 19 painéis laterais e 15 estados. Todos apontam pa
 | Marcar sessão | `agenda-e-sessao` |
 | Bloquear horário | `agenda-e-sessao` |
 | Registrar falta | `agenda-e-sessao` |
-| Oferecer horário | `pacientes-e-vinculo` (com `agenda-e-sessao` e `mensagens`) |
+| Oferecer horário | `pacientes-e-vinculo` (casca base; oferta com horário livre da agenda plugada por `agenda-e-sessao` e `mensagens`) |
 | Perguntar ao histórico | `briefing-e-historico` |
 | Registro do paciente | `registros-do-paciente` |
 | Enviar tarefa ou escala | `tarefas-e-escalas` |
@@ -516,7 +536,7 @@ São 125 arquivos: 91 telas, 19 painéis laterais e 15 estados. Todos apontam pa
 | Financeiro da clínica | `clinica` |
 | Repasses | `clinica` |
 | Relatórios | `clinica` |
-| Dados da clínica | `clinica` |
+| Dados da clínica | `clinica` (plano lido do gate de `assinatura-da-plataforma`) |
 
 Os painéis Convidar para a equipe e Reservar sala estão na tabela 5.2 e apontam para `clinica`.
 
@@ -525,13 +545,13 @@ Os painéis Convidar para a equipe e Reservar sala estão na tabela 5.2 e aponta
 | Tela | Módulo |
 | :--- | :--- |
 | Página de agendamento | `agenda-e-sessao` |
-| Convite | `contas-e-acesso` (com `pacientes-e-vinculo`) |
+| Convite | `contas-e-acesso` (dono da casca; dados do convite plugados por `pacientes-e-vinculo`) |
 | O que compartilhar | `consentimento-e-lgpd` |
 | Lembretes | `registros-do-paciente` (com `mensagens`) |
 | Ficha | `pacientes-e-vinculo` |
 | Ficha, perguntas | `ficha-contrato-e-documentos` |
 | Contrato | `ficha-contrato-e-documentos` |
-| Hoje (âncora) | `registros-do-paciente` (com `agenda-e-sessao` e `tarefas-e-escalas`) |
+| Hoje (âncora) | `registros-do-paciente` (dono da casca; cartões de próxima sessão e de tarefa pendente plugados por `agenda-e-sessao` e `tarefas-e-escalas`) |
 | Diário do dia | `registros-do-paciente` |
 | Medicação e foco | `registros-do-paciente` |
 | Gravar pensamento | `registros-do-paciente` (com `ia-e-creditos`) |
@@ -548,7 +568,7 @@ Os painéis Convidar para a equipe e Reservar sala estão na tabela 5.2 e aponta
 | Pauta | `briefing-e-historico` |
 | Meu histórico | `briefing-e-historico` |
 | Enviar ao psiquiatra | `relatorio-para-psiquiatra` |
-| Conectar relógio | `relogio-e-sono` |
+| Conectar relógio | `relogio-e-sono` (gate do Plano de topo em `assinatura-da-plataforma`) |
 | Conectar assistente | `assistente-do-paciente` |
 | Perfil e meus dados | `consentimento-e-lgpd` |
 | Documentos | `ficha-contrato-e-documentos` |
@@ -651,5 +671,5 @@ Antes de iniciar a Onda 2, o Lucas precisa validar:
 4. **Resolução das divergências com o ROADMAP**, em especial: controles de acesso, sessão curta, trilha imutável e adendo antecipados para `contas-e-acesso` e `prontuario`; ICP-Brasil e teleconsulta fora com a área do psiquiatra; os dois cofres ativos e o terceiro cofre apenas reservado; `clinica` independente do módulo psiquiatra; pauta do paciente em `briefing-e-historico`; plano de topo separado dos planos do psiquiatra; assistente do paciente mantido como módulo completo de escopo restrito.
 5. **Fora de escopo**: confirmar a lista da seção 7, incluindo a área própria do psiquiatra com o terceiro cofre reservado no desenho, a ausência da opção "100% processado no Brasil", a ausência do conector de casos do psicólogo com Claude ou ChatGPT, a manutenção do design system verde/azul sem redesenho, a stack e os fornecedores fixos de README.md e DECISOES e a ausência de TISS e de mídia paga como módulo.
 6. **Política de E2E**: confirmar que a suíte E2E fica local, liberada, fora do CI automático, rodando no CI somente quando o Lucas autorizar (por exemplo, label e2e ou execução manual).
-7. **Pendências de negócio que tocam o escopo**: nome do produto e símbolo provisório (afetam `site-publico` e o design system), preço do plano Clínica (configurável em `assinatura-da-plataforma`), tamanho do plano grátis (o mapa segue DECISOES: até 3 pacientes, sem IA, 5 créditos de teste; o pedido lista o tema como pendente, então confirmar se o limite de 3 pacientes vale como decisão fechada), revisão de advogado para termos e política de privacidade, modelo de assinatura dos documentos do psicólogo (assinatura eletrônica simples com trilha, em vez de ICP-Brasil) e validade dos créditos na compra.
+7. **Pendências de negócio que tocam o escopo**: nome do produto e símbolo provisório (afetam `site-publico` e o design system), preço do plano Clínica (configurável em `assinatura-da-plataforma`), preço e regras comerciais do plano de topo do psicólogo (DECISOES define preço apenas para o plano base do psicólogo e para os planos fora de escopo do psiquiatra), tamanho do plano grátis (o mapa segue DECISOES: até 3 pacientes, sem IA, 5 créditos de teste; o pedido lista o tema como pendente, então confirmar se o limite de 3 pacientes vale como decisão fechada), revisão de advogado para termos e política de privacidade, modelo de assinatura dos documentos do psicólogo (assinatura eletrônica simples com trilha, em vez de ICP-Brasil) e validade dos créditos na compra.
 8. **Autorização para abrir a Onda 2** e detalhar uma página por módulo em `docs/plano/modulos/` usando exatamente estes slugs, dependências e fronteiras, sem reabrir o mapa salvo decisão expressa do Lucas.
