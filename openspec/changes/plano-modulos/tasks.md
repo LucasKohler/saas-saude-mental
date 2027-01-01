@@ -2,7 +2,7 @@
 
 ## Onda 1
 
-- [ ] 1.1 [worker] Produzir o mapa revisado dos módulos em `docs/plano/MODULOS.md` (escopo, slugs canônicos, dependências em grafo acíclico, o que pode andar em paralelo, ordem recomendada com motivo, divergências de `docs/ROADMAP.md` frente a `docs/DECISOES.md` e `docs/prototipo/INVENTARIO.md`, e o que fica fora), sem datas/meses e sem código de produto.
+- [x] 1.1 [worker] Produzir o mapa revisado dos módulos em `docs/plano/MODULOS.md` (escopo, slugs canônicos, dependências em grafo acíclico, o que pode andar em paralelo, ordem recomendada com motivo, divergências de `docs/ROADMAP.md` frente a `docs/DECISOES.md` e `docs/prototipo/INVENTARIO.md`, e o que fica fora), sem datas/meses e sem código de produto.
   - ALVOS: `docs/plano/MODULOS.md`
   - DEPENDE DE: nada
   - REF: `docs/plano/PEDIDO.md`, `README.md`, `docs/DECISOES.md`, `docs/ROADMAP.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`

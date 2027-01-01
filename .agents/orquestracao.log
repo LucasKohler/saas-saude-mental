@@ -4,3 +4,5 @@
 2026-12-31 | revisão docs/plano/MODULOS.md R2: 3 achados, 0 corrigidos, 0 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 2 | agy ctx_7ddfd9ead744 | agy
 2026-12-31 | 1.1 (correcao R2) | aceita | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 3 | pi ctx_c0328995db12 | agy
 2026-12-31 | revisão docs/plano/MODULOS.md R3: 1 achado, 0 corrigidos, 0 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 3 | agy ctx_c477a8774c68 | agy
+2027-01-01 | 1.1 (correcao R3 - 3.11 plugue Em atendimento) | assumida | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | correção pequena | 4 | - | agy
+2027-01-01 | revisão docs/plano/MODULOS.md R4: 0 achados, 0 corrigidos, 0 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 4 | agy ctx_b575e824e927 | agy
