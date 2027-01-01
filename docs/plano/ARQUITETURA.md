@@ -148,8 +148,8 @@ Obrigação do CFP (Resolução 01/2009, entre outras): prontuário e registro d
 
 | Camada | Conteúdo | Quem acessa | Exportação | Guarda |
 | :--- | :--- | :--- | :--- | :--- |
-| **Prontuário formal** | evoluções assinadas, adendos, carimbo de apoio de IA, registro de atendimento e de encaminhamento ou encerramento | psicólogo responsável; paciente com acesso integral ao próprio prontuário; profissional autorizado do mesmo cofre; nunca a recepção nem a administração interna | entra na exportação completa e na exportação do paciente | **20 anos** |
-| **Registro documental privado** | anotações de trabalho do psicólogo, hipóteses e rascunhos internos, com permissões próprias | só o psicólogo responsável pelo cofre, salvo permissão explícita dele; o paciente não acessa por padrão | exportação própria, separada do prontuário formal; não entra na visão do paciente | **5 anos** |
+| **Prontuário formal** | evoluções assinadas, adendos, carimbo de apoio de IA, registro de atendimento e de encaminhamento ou encerramento | psicólogo responsável; paciente com acesso integral ao próprio prontuário; profissional autorizado do mesmo cofre; nunca a recepção, o responsável da clínica, a administração interna nem o psiquiatra | entra na exportação completa e na exportação do paciente | **20 anos** |
+| **Registro documental privado** | anotações de trabalho do psicólogo, hipóteses e rascunhos internos, com permissões próprias | restrito exclusivamente ao psicólogo responsável pelo cofre; o paciente não acessa e não há permissão de leitura a terceiros | exportação própria, separada do prontuário formal; não entra na visão do paciente | **5 anos** |
 
 Regras das duas camadas:
 
@@ -173,39 +173,41 @@ Regras das duas camadas:
 - **Paciente:** entra por link mágico e biometria, sem senha, e acessa apenas os próprios dados e o que foi compartilhado com ele.
 - **Psicólogo:** profissional responsável pelo próprio cofre; cria conta com CRP e abordagem, segundo fator e sessão curta.
 - **Profissional da clínica:** psicólogo membro de uma clínica, com o próprio cofre e os próprios pacientes; não lê o cofre de outro profissional.
-- **Recepção da clínica:** marca e remarca por profissional, busca paciente por profissional e pendência de cadastro e organiza a fila; nunca vê conteúdo clínico.
+- **Responsável da clínica:** responde pela clínica e acessa agenda da clínica, financeiro consolidado, salas, repasses, equipe, relatórios e dados da clínica; nunca lê o cofre clínico de nenhum profissional nem conteúdo clínico.
+- **Recepção da clínica:** marca e remarca por profissional, busca paciente por profissional e pendência de cadastro, organiza a fila e opera salas e pagamentos operacionais; nunca vê conteúdo clínico.
 - **Administração interna:** opera contas, CRP, planos, créditos, cobranças, falhas e pedidos de dados; nunca vê conteúdo clínico, nem para suporte.
 - **Psiquiatra (reservado):** fora desta aplicação; o único acesso previsto é abrir o relatório somente leitura de `relatorio-para-psiquiatra` por link com senha e prazo, sem criar conta e sem cofre ativo.
 - **Visitante do site e abertura do relatório:** sem login no site público; a abertura do relatório exige o link com senha e prazo e registra quem abriu e quando.
 
 ### 4.2 Matriz de permissões por papel
 
-Legenda: **próprio** = somente dados do próprio paciente ou do próprio cofre; **consentido** = somente com consentimento granular ativo para aquele tipo de dado; **operacional** = dados de agenda e cadastro necessários à marcação, sem conteúdo clínico; **negado** = sem leitura nem escrita; **agregado** = totais e valores sem conteúdo clínico.
+Legenda: **próprio** = somente dados do próprio paciente ou do próprio cofre (inclusive o cofre da clínica para o responsável); **consentido** = somente com consentimento granular ativo para aquele tipo de dado; **operacional** = dados de agenda, cadastro, salas e pagamentos necessários à operação da clínica, sem conteúdo clínico; **negado** = sem leitura nem escrita; **agregado** = totais e valores sem conteúdo clínico.
 
-| Área de dados | Paciente | Psicólogo (dono do cofre) | Outro profissional da clínica | Recepção | Administração interna | Psiquiatra (futuro) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Cadastro do paciente e vínculo | próprio | próprio cofre | próprio cofre | operacional | dados de conta, sem clínica | negado |
-| Diário, tarefas, escalas, sono e registros | próprio | próprio cofre | negado, salvo cofre próprio | negado | negado | somente agregado no relatório consentido |
-| Plano de segurança e sinais de crise | próprio | próprio cofre | negado | negado | negado | negado fora do relatório consentido |
-| Prontuário formal (20 anos) | próprio, com acesso integral | próprio cofre | negado | negado | negado | somente leitura no relatório consentido, quando o consentimento permitir |
-| Registro documental privado (5 anos) | negado por padrão, salvo permissão expressa do psicólogo | próprio cofre | negado | negado | negado | negado |
-| Ficha, contrato, documentos e testes | próprio | próprio cofre; testes só o psicólogo | negado | negado | negado | negado |
-| Financeiro do consultório | próprio, só o que lhe diz respeito (Pix, recibos) | próprio cofre | negado | negado | cobranças da plataforma, sem dados clínicos | negado |
-| Financeiro, salas e repasses da clínica | negado | próprio cofre e repasse próprio | próprio cofre e repasse próprio | negado | agregado da clínica, sem clínica | negado |
-| Assinatura, créditos e conta da plataforma | negado | próprio | próprio | negado | sim, gestão de plano, crédito e cobrança | negado |
-| Mensagens e caixa de saída | próprio, com opt-in | próprio cofre | próprio cofre | operacional, sem conteúdo clínico | status e falhas, sem conteúdo clínico | negado |
-| Trilha de auditoria | próprio histórico de quem viu | próprio cofre | próprio cofre | negado | trilha das ações administrativas | negado |
-| Camada consentida e exportação LGPD | próprio, com registro de consentimento | próprio cofre | próprio cofre | negado | acompanha pedido LGPD sem ler conteúdo clínico | somente o que o paciente consentir no relatório |
+| Área de dados | Paciente | Psicólogo (dono do cofre) | Outro profissional da clínica | Responsável da clínica | Recepção | Administração interna | Psiquiatra (futuro) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Cadastro do paciente e vínculo | próprio | próprio cofre | próprio cofre | operacional | operacional | dados de conta, sem clínica | negado |
+| Diário, tarefas, escalas, sono e registros | próprio | próprio cofre | negado, salvo cofre próprio | negado | negado | negado | somente os dados do relatório consentido: ciclagem, sono, medicação, escalas e sinais precoces do diário |
+| Plano de segurança e sinais de crise | próprio | próprio cofre | negado | negado | negado | negado | negado |
+| Prontuário formal (20 anos) | próprio, com acesso integral | próprio cofre | negado | negado | negado | negado | negado |
+| Registro documental privado (5 anos) | negado | próprio cofre | negado | negado | negado | negado | negado |
+| Ficha, contrato, documentos e testes | próprio em ficha, contrato e documentos; negado na pasta exclusiva de testes psicológicos | próprio cofre; testes só o psicólogo | negado | negado | negado | negado | negado |
+| Financeiro do consultório | próprio, só o que lhe diz respeito (Pix, recibos) | próprio cofre | negado | negado | operacional, sem dado clínico | negado | negado |
+| Financeiro, salas e repasses da clínica | negado | próprio cofre e repasse próprio | próprio cofre e repasse próprio | própria clínica: consolidado, salas, repasses e relatórios, sem conteúdo clínico | operacional em salas e pagamentos, sem dado clínico | agregado da clínica, sem clínica | negado |
+| Assinatura, créditos e conta da plataforma | negado | próprio | próprio | plano e cobrança da clínica, sem créditos dos profissionais | negado | sim, gestão de plano, crédito e cobrança | negado |
+| Mensagens e caixa de saída | próprio, com opt-in | próprio cofre | próprio cofre | operacional, sem conteúdo clínico | operacional, sem conteúdo clínico | status e falhas, sem conteúdo clínico | negado |
+| Trilha de auditoria | próprio histórico de quem viu | próprio cofre | próprio cofre | negado | negado | trilha das ações administrativas | negado |
+| Camada consentida e exportação LGPD | próprio, com registro de consentimento | próprio cofre | próprio cofre | negado | negado | acompanha pedido LGPD sem ler conteúdo clínico | somente o que o paciente consentir no relatório |
 
 ### 4.3 Regras de RLS
 
 - **Negação por padrão:** toda tabela com dado pessoal ou clínico tem RLS habilitada; sem política que permita, a linha não é visível nem gravável. A aplicação nunca usa papel de serviço no cliente.
 - **Predicado por cofre e vínculo:** a política resolve sessão, papel, vínculo ativo entre profissional e paciente e cofre dono da linha. Trocar de papel ou encerrar o vínculo muda o resultado na próxima consulta.
-- **Cofre do psicólogo:** leitura e escrita restritas ao profissional dono do cofre e aos membros autorizados do mesmo cofre. A clínica não atravessa cofres; recepção e administração interna não têm política de leitura clínica.
+- **Cofre do psicólogo:** leitura e escrita restritas ao profissional dono do cofre e aos membros autorizados do mesmo cofre. A clínica não atravessa cofres; o responsável da clínica, a recepção e a administração interna não têm política de leitura clínica.
 - **Camada consentida:** toda leitura compartilhada exige consentimento ativo do tipo de dado específico, aponta para o registro de origem e vale só para frente; revogar corta leituras futuras sem apagar o histórico do que foi compartilhado.
-- **Prontuário formal:** inserir evolução assinada é permitido ao profissional do cofre; alterar ou apagar registro assinado é negado para todos; correção entra como adendo novo. O paciente lê o próprio prontuário formal e nunca o registro documental privado por padrão.
-- **Registro documental privado:** política própria, restrita ao psicólogo responsável, separada da política do prontuário formal, inclusive na exportação.
-- **Arquivos e testes:** bucket privado, com URL assinada de curta duração; a pasta de testes só abre para o psicólogo do cofre e nunca para o paciente, recepção ou administração interna.
+- **Prontuário formal:** inserir evolução assinada é permitido ao profissional do cofre; alterar ou apagar registro assinado é negado para todos; correção entra como adendo novo. O paciente lê o próprio prontuário formal e nunca o registro documental privado; o psiquiatra não lê o prontuário formal do psicólogo.
+- **Registro documental privado:** política própria, restrita exclusivamente ao psicólogo responsável, sem exceção para paciente, clínica, administração interna ou psiquiatra, separada da política do prontuário formal, inclusive na exportação.
+- **Arquivos e testes:** bucket privado, com URL assinada de curta duração; a pasta de testes só abre para o psicólogo do cofre e nunca para o paciente, o responsável da clínica, a recepção ou a administração interna.
+- **Operação da clínica:** o responsável da clínica opera agenda, financeiro consolidado, salas, repasses, equipe, relatórios e dados da clínica sem ler cofre clínico de profissional; a recepção acessa apenas dados operacionais de agenda, cadastro, salas e pagamentos, sem conteúdo clínico. O financeiro do consultório é do profissional e nega acesso à administração interna, que só trata cobranças da plataforma na linha de assinatura e créditos.
 - **Auditoria:** somente inserção; atualização e exclusão negadas para todos os papéis da aplicação.
 - **Terceiro cofre:** o tipo existe reservado e as políticas são escritas por tipo de cofre; nenhuma política concede acesso ao cofre do psiquiatra nesta aplicação. Ativar o terceiro cofre acrescenta linhas e políticas, sem alterar as colunas de isolamento nem os dados do psicólogo.
 - **Operações sensíveis:** funções de servidor que precisam ler mais de um registro usam caminho estreito, auditado e sem expor o dado ao cliente; reprocessamento e ações administrativas nunca devolvem conteúdo clínico.
