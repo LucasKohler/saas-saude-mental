@@ -58,4 +58,8 @@ jobs:
       - name: Validador completo
         if: steps.escopo.outputs.codigo == 'true'
         run: |
-          npm test
+          if [ -f package.json ]; then
+            npm test
+          else
+            echo "Ainda não há package.json: o validador npm test começa a rodar quando a Fundação existir."
+          fi
