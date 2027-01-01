@@ -181,7 +181,7 @@ Regras das duas camadas:
 
 ### 4.2 Matriz de permissões por papel
 
-Legenda: **próprio** = somente dados do próprio paciente ou do próprio cofre (inclusive o cofre da clínica para o responsável); **consentido** = somente com consentimento granular ativo para aquele tipo de dado; **operacional** = dados de agenda, cadastro, salas e pagamentos necessários à operação da clínica, sem conteúdo clínico; **negado** = sem leitura nem escrita; **agregado** = totais e valores sem conteúdo clínico.
+Legenda: **próprio** = somente dados do próprio paciente ou do próprio cofre; **consentido** = somente com consentimento granular ativo para aquele tipo de dado; **operacional** = dados de agenda, cadastro, salas e pagamentos necessários à operação da clínica, sem conteúdo clínico; **negado** = sem leitura nem escrita; **agregado** = totais e valores sem conteúdo clínico.
 
 | Área de dados | Paciente | Psicólogo (dono do cofre) | Outro profissional da clínica | Responsável da clínica | Recepção | Administração interna | Psiquiatra (futuro) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -191,7 +191,7 @@ Legenda: **próprio** = somente dados do próprio paciente ou do próprio cofre 
 | Prontuário formal (20 anos) | próprio, com acesso integral | próprio cofre | negado | negado | negado | negado | negado |
 | Registro documental privado (5 anos) | negado | próprio cofre | negado | negado | negado | negado | negado |
 | Ficha, contrato, documentos e testes | próprio em ficha, contrato e documentos; negado na pasta exclusiva de testes psicológicos | próprio cofre; testes só o psicólogo | negado | negado | negado | negado | negado |
-| Financeiro do consultório | próprio, só o que lhe diz respeito (Pix, recibos) | próprio cofre | negado | negado | operacional, sem dado clínico | negado | negado |
+| Financeiro do consultório | próprio, só o que lhe diz respeito (Pix, recibos) | próprio cofre | negado | negado | negado | negado | negado |
 | Financeiro, salas e repasses da clínica | negado | próprio cofre e repasse próprio | próprio cofre e repasse próprio | própria clínica: consolidado, salas, repasses e relatórios, sem conteúdo clínico | operacional em salas e pagamentos, sem dado clínico | agregado da clínica, sem clínica | negado |
 | Assinatura, créditos e conta da plataforma | negado | próprio | próprio | plano e cobrança da clínica, sem créditos dos profissionais | negado | sim, gestão de plano, crédito e cobrança | negado |
 | Mensagens e caixa de saída | próprio, com opt-in | próprio cofre | próprio cofre | operacional, sem conteúdo clínico | operacional, sem conteúdo clínico | status e falhas, sem conteúdo clínico | negado |
