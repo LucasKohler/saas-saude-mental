@@ -49,15 +49,15 @@ Decisões já fechadas não são reabertas aqui: elas estão em [../DECISOES.md]
 | Momento (onda) | Módulos que travam | Itens | IDs |
 | :--- | :--- | :--- | :--- |
 | Onda 1 | `fundacao` | 10 | DP-01, DP-33, DP-42, DP-43, DP-44, DP-45, DP-46, DP-47, DP-106, DP-123 |
-| Onda 2 | `contas-e-acesso` | 7 | DP-34, DP-35, DP-36, DP-37, DP-38, DP-39, DP-40 |
-| Onda 3 | `mensagens`, `assinatura-da-plataforma` | 16 | DP-02, DP-03, DP-05, DP-06, DP-11, DP-12, DP-13, DP-14, DP-28, DP-68, DP-69, DP-70, DP-71, DP-72, DP-73, DP-74 |
-| Onda 4 | `pacientes-e-vinculo` | 2 | DP-90, DP-91 |
-| Onda 5 | `consentimento-e-lgpd` | 5 | DP-18, DP-19, DP-21, DP-22, DP-23 |
-| Onda 6 | `ficha-contrato-e-documentos`, `crise-e-seguranca`, `ia-e-creditos`, `site-publico` | 22 | DP-04, DP-07, DP-08, DP-09, DP-10, DP-20, DP-48, DP-49, DP-51, DP-52, DP-53, DP-54, DP-60, DP-61, DP-62, DP-63, DP-64, DP-65, DP-66, DP-105, DP-155, DP-156 |
-| Onda 7 | `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario` | 30 | DP-24, DP-25, DP-26, DP-50, DP-55, DP-56, DP-57, DP-58, DP-59, DP-75, DP-76, DP-77, DP-78, DP-79, DP-80, DP-81, DP-82, DP-92, DP-93, DP-94, DP-95, DP-96, DP-97, DP-98, DP-99, DP-100, DP-101, DP-102, DP-103, DP-104 |
-| Onda 8 | `financeiro-do-consultorio`, `relogio-e-sono`, `assistente-do-paciente` | 27 | DP-15, DP-16, DP-31, DP-32, DP-67, DP-83, DP-84, DP-85, DP-86, DP-87, DP-88, DP-89, DP-108, DP-109, DP-110, DP-111, DP-112, DP-113, DP-114, DP-115, DP-116, DP-117, DP-118, DP-119, DP-120, DP-121, DP-122 |
+| Onda 2 | `contas-e-acesso` | 8 | DP-23, DP-34, DP-35, DP-36, DP-37, DP-38, DP-39, DP-40 |
+| Onda 3 | `mensagens`, `assinatura-da-plataforma` | 17 | DP-02, DP-03, DP-05, DP-06, DP-07, DP-11, DP-12, DP-13, DP-14, DP-28, DP-68, DP-69, DP-70, DP-71, DP-72, DP-73, DP-74 |
+| Onda 4 | `pacientes-e-vinculo` | 4 | DP-21, DP-84, DP-90, DP-91 |
+| Onda 5 | `consentimento-e-lgpd` | 5 | DP-04, DP-18, DP-19, DP-22, DP-111 |
+| Onda 6 | `ficha-contrato-e-documentos`, `crise-e-seguranca`, `ia-e-creditos`, `site-publico` | 25 | DP-08, DP-09, DP-10, DP-20, DP-24, DP-25, DP-48, DP-49, DP-50, DP-51, DP-52, DP-53, DP-54, DP-60, DP-61, DP-62, DP-63, DP-64, DP-65, DP-66, DP-67, DP-105, DP-107, DP-155, DP-156 |
+| Onda 7 | `registros-do-paciente`, `tarefas-e-escalas`, `agenda-e-sessao`, `prontuario` | 27 | DP-26, DP-55, DP-56, DP-57, DP-58, DP-59, DP-75, DP-76, DP-77, DP-78, DP-79, DP-80, DP-81, DP-82, DP-92, DP-93, DP-94, DP-95, DP-96, DP-97, DP-98, DP-99, DP-100, DP-101, DP-102, DP-103, DP-104 |
+| Onda 8 | `financeiro-do-consultorio`, `relogio-e-sono`, `assistente-do-paciente` | 24 | DP-15, DP-16, DP-31, DP-32, DP-83, DP-85, DP-86, DP-87, DP-88, DP-89, DP-108, DP-109, DP-110, DP-112, DP-113, DP-114, DP-115, DP-116, DP-117, DP-118, DP-119, DP-120, DP-121, DP-122 |
 | Onda 9 | `briefing-e-historico`, `relatorio-para-psiquiatra`, `clinica` | 29 | DP-27, DP-29, DP-124, DP-125, DP-126, DP-127, DP-128, DP-129, DP-130, DP-131, DP-132, DP-133, DP-134, DP-135, DP-136, DP-137, DP-138, DP-139, DP-140, DP-141, DP-142, DP-143, DP-144, DP-145, DP-146, DP-147, DP-148, DP-149, DP-150 |
-| Onda 10 | `administracao-interna` | 8 | DP-17, DP-30, DP-41, DP-107, DP-151, DP-152, DP-153, DP-154 |
+| Onda 10 | `administracao-interna` | 7 | DP-17, DP-30, DP-41, DP-151, DP-152, DP-153, DP-154 |
 | **Total** | | **156** | |
 
 Observações de momento:
@@ -77,10 +77,10 @@ Registrados para não confundir com pendência: os itens 1 a 6 e 8 da seção 8 
 | DP-01 | Nome do produto e símbolo definitivo | Onda 1 | `fundacao`, `site-publico` | Manter símbolo provisório isolado em token e nenhum nome em tela até a decisão |
 | DP-02 | Preço do plano Clínica e forma de cobrança | Onda 3 | `assinatura-da-plataforma`, `clinica`, `site-publico` | Preço e assentos configuráveis no catálogo, sem cobrar antes da decisão expressa |
 | DP-03 | Tamanho do plano grátis e volta ao grátis | Onda 3 | `assinatura-da-plataforma`, `pacientes-e-vinculo`, `clinica` | Confirmar 3 pacientes e 5 créditos como limite fechado e configurável; volta ao grátis bloqueia novos cadastros |
-| DP-04 | Advogado para termos e política de privacidade | Onda 6 | `site-publico`, `consentimento-e-lgpd`, `ficha-contrato-e-documentos`, `crise-e-seguranca` | Contratar advogado; produção só publica com aprovação e versão registrada; rascunho com aviso fora de produção |
+| DP-04 | Advogado para termos e política de privacidade | Onda 5 | `site-publico`, `consentimento-e-lgpd`, `ficha-contrato-e-documentos`, `crise-e-seguranca` | Contratar advogado; produção só publica com aprovação e versão registrada; rascunho com aviso fora de produção |
 | DP-05 | Preço e regras comerciais do plano de topo | Onda 3 | `assinatura-da-plataforma`, `site-publico` | Preço e recursos em escopo configuráveis; cobrir só wearables e suporte prioritário |
 | DP-06 | Nomes comerciais dos planos | Onda 3 | `assinatura-da-plataforma`, `site-publico` | Manter Grátis e Completo como no protótipo; nomear o topo só quando o preço fechar |
-| DP-07 | Validade dos créditos e efeito de estorno ou cancelamento | Onda 6 | `ia-e-creditos`, `assinatura-da-plataforma`, `site-publico` | Guardar validade e origem desde a primeira migração; revogar saldo não usado pelo livro do módulo dono |
+| DP-07 | Validade dos créditos e efeito de estorno ou cancelamento | Onda 3 | `ia-e-creditos`, `assinatura-da-plataforma`, `site-publico` | Guardar validade e origem desde a primeira migração; revogar saldo não usado pelo livro do módulo dono |
 | DP-08 | Recarga automática: teto, frequência e limite por plano | Onda 6 | `ia-e-creditos`, `assinatura-da-plataforma` | Teto de valor e frequência configuráveis com limite por plano e corte pelo saldo |
 | DP-09 | Consumo de créditos pelo registro falado e pelo briefing | Onda 6 | `ia-e-creditos`, `registros-do-paciente`, `briefing-e-historico` | Registro falado consome 1 crédito e nunca bloqueia o paciente; resumo, pergunta e pauta consomem com saldo visível |
 | DP-10 | Limite de áudio e sessão acima de 60 minutos | Onda 6 | `ia-e-creditos`, `agenda-e-sessao` | Limite configurável com recusa antes de gravar e cobrança de bloco extra só com confirmação |
@@ -94,11 +94,11 @@ Registrados para não confundir com pendência: os itens 1 a 6 e 8 da seção 8 
 | DP-18 | Encarregado de dados (DPO), canal oficial do titular e contato do rodapé | Onda 5 | `consentimento-e-lgpd`, `site-publico` | Nomear encarregado e canal oficial com prazo de resposta; rodapé aponta para o mesmo canal, sem dado clínico |
 | DP-19 | Granularidade final do consentimento | Onda 5 | `consentimento-e-lgpd` | Separar por tipo de dado e uso: diário, escalas, áudios, wearables, IA e compartilhamento por profissional |
 | DP-20 | Consentimento de transferência internacional para transcrição no Groq | Onda 6 | `ia-e-creditos`, `consentimento-e-lgpd` | Consentimento específico e revogável, por vínculo e válido por sessão quando o paciente quiser |
-| DP-21 | Paciente menor de idade e responsável legal | Onda 5 | `pacientes-e-vinculo`, `consentimento-e-lgpd`, `registros-do-paciente`, `tarefas-e-escalas`, `prontuario`, `briefing-e-historico`, `assistente-do-paciente` | Aceite duplo do responsável, responsável identificado na trilha e acesso do menor sempre com o vínculo ativo |
+| DP-21 | Paciente menor de idade e responsável legal | Onda 4 | `pacientes-e-vinculo`, `consentimento-e-lgpd`, `registros-do-paciente`, `tarefas-e-escalas`, `prontuario`, `briefing-e-historico`, `assistente-do-paciente` | Aceite duplo do responsável, responsável identificado na trilha e acesso do menor sempre com o vínculo ativo |
 | DP-22 | Exclusão que colide com a guarda legal | Onda 5 | `consentimento-e-lgpd` | Anonimizar o que não tem guarda, bloquear e informar ao paciente o que ainda é retido e por quê |
-| DP-23 | Retenção e anonimização do cadastro e da identidade | Onda 5 | `pacientes-e-vinculo`, `consentimento-e-lgpd`, `contas-e-acesso` | Anonimizar identidade após o pedido, manter mínimo legal e trilha por 5 anos e comprovar o descarte |
-| DP-24 | Guarda dos registros clínicos do paciente, escalas e eventos de risco | Onda 7 | `registros-do-paciente`, `tarefas-e-escalas`, `crise-e-seguranca`, `consentimento-e-lgpd` | Guardar pelo vínculo e depois expurgar ou anonimizar conforme o consentimento; áudio apagado após transcrever |
-| DP-25 | Guarda do rascunho de IA descartado e das versões intermediárias | Onda 7 | `ia-e-creditos`, `prontuario` | Expurgar rascunho descartado e versões intermediárias após a assinatura, mantendo só a trilha |
+| DP-23 | Retenção e anonimização do cadastro e da identidade | Onda 2 | `pacientes-e-vinculo`, `consentimento-e-lgpd`, `contas-e-acesso` | Anonimizar identidade após o pedido, manter mínimo legal e trilha por 5 anos e comprovar o descarte |
+| DP-24 | Guarda dos registros clínicos do paciente, escalas e eventos de risco | Onda 6 | `registros-do-paciente`, `tarefas-e-escalas`, `crise-e-seguranca`, `consentimento-e-lgpd` | Guardar pelo vínculo e depois expurgar ou anonimizar conforme o consentimento; áudio apagado após transcrever |
+| DP-25 | Guarda do rascunho de IA descartado e das versões intermediárias | Onda 6 | `ia-e-creditos`, `prontuario` | Expurgar rascunho descartado e versões intermediárias após a assinatura, mantendo só a trilha |
 | DP-26 | Guarda de agenda, pedidos, links expirados e metadados de sincronização | Onda 7 | `agenda-e-sessao` | Guardar o que alimenta histórico, financeiro e obrigação legal; expurgar links e pedidos depois do prazo |
 | DP-27 | Guarda de links de relatório, hash de senha e registro de abertura | Onda 9 | `relatorio-para-psiquiatra` | Guardar abertura por 5 anos; expurgar link e hash depois de expirados e do prazo definido |
 | DP-28 | Guarda da caixa de saída, tentativas e opt-in | Onda 3 | `mensagens` | Metadados sem conteúdo clínico pelo prazo operacional e de auditoria; expurgar o restante |
@@ -123,7 +123,7 @@ Registrados para não confundir com pendência: os itens 1 a 6 e 8 da seção 8 
 | DP-47 | Autorização e agenda da execução E2E no CI | Onda 1 | `fundacao`, workflow de CI | Suíte local liberada; no CI só por label `e2e` ou execução manual autorizada pelo Lucas |
 | DP-48 | Modelo de assinatura dos documentos e do prontuário e evidência mínima | Onda 6 | `ficha-contrato-e-documentos`, `prontuario` | Assinatura eletrônica simples com trilha e evidência mínima declarada; ICP-Brasil fica com a área futura do psiquiatra |
 | DP-49 | Base jurídica dos prazos de guarda e classificação da ficha e anamnese | Onda 6 | `prontuario`, `ficha-contrato-e-documentos`, `consentimento-e-lgpd` | Confirmar 20 anos do prontuário formal, incluindo ficha e anamnese, e 5 anos do registro documental com apoio jurídico |
-| DP-50 | Conferência automática do rascunho: avisa ou bloqueia | Onda 7 | `ia-e-creditos`, `prontuario` | Avisa, exige confirmação registrada e bloqueia só assinatura sem campo obrigatório |
+| DP-50 | Conferência automática do rascunho: avisa ou bloqueia | Onda 6 | `ia-e-creditos`, `prontuario` | Avisa, exige confirmação registrada e bloqueia só assinatura sem campo obrigatório |
 | DP-51 | Campos obrigatórios e texto-base dos documentos e modelos de evolução | Onda 6 | `ficha-contrato-e-documentos`, `prontuario` | Conjunto mínimo de campos fixos por tipo com texto-base editável pelo psicólogo |
 | DP-52 | Como impedir sintomas na declaração | Onda 6 | `ficha-contrato-e-documentos` | Campo bloqueado para trecho de sintoma, com validação automática e orientação no modelo |
 | DP-53 | Paciente apagar ou substituir respostas da ficha após o envio | Onda 6 | `ficha-contrato-e-documentos` | Permitir substituição com histórico de versões; nada é apagado dentro da guarda legal |
@@ -140,7 +140,7 @@ Registrados para não confundir com pendência: os itens 1 a 6 e 8 da seção 8 
 | DP-64 | Visibilidade do alerta para recepção e clínica | Onda 6 | `crise-e-seguranca`, `clinica` | Recepção não vê alerta nem conteúdo; no máximo indicador neutro de pendência para o psicólogo |
 | DP-65 | Registro do toque em ligar para 188 ou 192 | Onda 6 | `crise-e-seguranca` | Registrar localmente o toque e mostrar ao paciente, sem afirmar que a ligação se completou |
 | DP-66 | Canais e reenvio do aviso de risco | Onda 6 | `crise-e-seguranca`, `mensagens` | Notificação do app e e-mail, WhatsApp só como utilidade com link, reenvio limitado dentro da janela |
-| DP-67 | Plano de segurança no assistente do paciente | Onda 8 | `assistente-do-paciente`, `crise-e-seguranca` | Assistente lê só números de emergência e contatos de confiança, e o paciente vê o que foi lido |
+| DP-67 | Plano de segurança no assistente do paciente | Onda 6 | `assistente-do-paciente`, `crise-e-seguranca` | Assistente lê só números de emergência e contatos de confiança, e o paciente vê o que foi lido |
 | DP-68 | Provedor de e-mail transacional e serviço de push | Onda 3 | `mensagens`, `fundacao` | Provedor nas Américas com retenção mínima, sem payload clínico, mantendo e-mail como fallback |
 | DP-69 | Aprovação e manutenção dos modelos de utilidade do WhatsApp | Onda 3 | `mensagens` | Catálogo fechado de modelos de utilidade com campos permitidos e revisão antes de publicar |
 | DP-70 | Política de envio: antecedência, janela, tentativas e teto de custo | Onda 3 | `mensagens` | Antecedência e janela configuráveis, teto de custo por ambiente, prioridade para risco e confirmação |
@@ -157,7 +157,7 @@ Registrados para não confundir com pendência: os itens 1 a 6 e 8 da seção 8 
 | DP-81 | Visão da agenda e fuso | Onda 7 | `agenda-e-sessao` | Agendar em `America/Sao_Paulo` com fuso explícito e visão de mês quando a agenda crescer |
 | DP-82 | Indicador de pagamento na agenda antes do financeiro | Onda 7 | `agenda-e-sessao`, `financeiro-do-consultorio` | Estado padrão sem indicador e extensão visível só depois que o financeiro entrar |
 | DP-83 | Regras padrão de atraso, lembrete e multa | Onda 8 | `financeiro-do-consultorio` | Sem multa nem juros por padrão, lembretes configuráveis e nenhuma cobrança automática sem regra salva |
-| DP-84 | Quando exigir CPF de pagador e beneficiário | Onda 8 | `financeiro-do-consultorio`, `pacientes-e-vinculo` | CPF do pagador no cadastro quando houver cobrança; bloquear só recibo e lote enquanto faltar |
+| DP-84 | Quando exigir CPF de pagador e beneficiário | Onda 4 | `financeiro-do-consultorio`, `pacientes-e-vinculo` | CPF do pagador no cadastro quando houver cobrança; bloquear só recibo e lote enquanto faltar |
 | DP-85 | Abrangência da integração de nota fiscal | Onda 8 | `financeiro-do-consultorio` | Começar pelos municípios com demanda medida, adaptador configurável e sem troca silenciosa de fornecedor |
 | DP-86 | Cancelamento de lote já importado no Carnê-Leão | Onda 8 | `financeiro-do-consultorio` | Registrar estado "Já importei" com orientação de desfazer, sem prometer cancelamento na Receita |
 | DP-87 | Leitura agregada pela clínica e pelo contador | Onda 8 | `financeiro-do-consultorio`, `clinica` | Contador só por extrato gerado pelo psicólogo; clínica com agregados e sessões do repasse, sem CPF |
@@ -180,11 +180,11 @@ Registrados para não confundir com pendência: os itens 1 a 6 e 8 da seção 8 
 | DP-104 | Texto do aviso de escala e revisão do CFP | Onda 7 | `tarefas-e-escalas` | Texto fixo de que a escala não substitui avaliação em toda tela e gráfico, com revisão própria do enquadramento |
 | DP-105 | Modelo do Bedrock e confirmação de inferência na região | Onda 6 | `ia-e-creditos` | Confirmar o modelo no catálogo de São Paulo com inferência na região e SDK multiprovedor |
 | DP-106 | Modelo aberto de embeddings, operação e reindexação | Onda 1 | `fundacao`, `ia-e-creditos` | Modelo pequeno multilíngue em CPU ao lado do Postgres, com reindexação versionada |
-| DP-107 | Ajuste manual de créditos pela administração interna | Onda 10 | `administracao-interna`, `ia-e-creditos` | Limite configurável, motivo obrigatório, trilha imutável e segunda aprovação acima do teto |
+| DP-107 | Ajuste manual de créditos pela administração interna | Onda 6 | `administracao-interna`, `ia-e-creditos` | Limite configurável, motivo obrigatório, trilha imutável e segunda aprovação acima do teto |
 | DP-108 | Um ou dois assistentes conectados ao mesmo tempo | Onda 8 | `assistente-do-paciente` | Limite configurável testado para 1 e 2, sem fixar um único conector em código |
 | DP-109 | O que entra em "orientações recebidas" | Onda 8 | `assistente-do-paciente`, `tarefas-e-escalas` | Somente tarefas, leituras e orientações registradas pelo psicólogo, com prazo de exposição definido |
 | DP-110 | O que o psicólogo vê sobre o assistente e sua trilha | Onda 8 | `assistente-do-paciente`, `contas-e-acesso` | Psicólogo vê só ativação e o que o paciente já vê; sem resumo de conteúdo consultado |
-| DP-111 | Granularidade de "Ver o que ele já consultou" e registro em Quem viu meus dados | Onda 8 | `assistente-do-paciente`, `consentimento-e-lgpd` | Registrar o item concreto consultado com data e hora, pelo prazo da trilha de auditoria |
+| DP-111 | Granularidade de "Ver o que ele já consultou" e registro em Quem viu meus dados | Onda 5 | `assistente-do-paciente`, `consentimento-e-lgpd` | Registrar o item concreto consultado com data e hora, pelo prazo da trilha de auditoria |
 | DP-112 | Protocolo de conexão de Claude e ChatGPT e transferência internacional | Onda 8 | `assistente-do-paciente`, `consentimento-e-lgpd` | Usar só o mecanismo oficial de cada provedor, com aviso específico de transferência internacional |
 | DP-113 | Limiar de demanda do botão de interesse | Onda 8 | `assistente-do-paciente` | Contar cliques por paciente sem dado clínico e fixar o limiar antes de construir o conector |
 | DP-114 | Próxima sessão no assistente: só data e hora ou também o link | Onda 8 | `assistente-do-paciente`, `agenda-e-sessao` | Só data, hora e modalidade; link da chamada não é exposto ao assistente |
@@ -211,7 +211,7 @@ Registrados para não confundir com pendência: os itens 1 a 6 e 8 da seção 8 
 | DP-135 | Identificação exibida no relatório | Onda 9 | `relatorio-para-psiquiatra` | Nome do paciente, período e profissional com CRP só após autenticação válida, sem contato pessoal |
 | DP-136 | Uso de IA na descrição do relatório | Onda 9 | `relatorio-para-psiquiatra`, `ia-e-creditos` | Manter o relatório sem IA generativa nesta aplicação |
 | DP-137 | Formato de saída e impressão do relatório | Onda 9 | `relatorio-para-psiquiatra` | Leitura na página sem ação própria de download, com marca de somente leitura e registro de abertura |
-| DP-138 | Nome do paciente antes da senha na abertura do relatório | Onda 9 | `relatorio-para-psiquiatra`, `site-publico` | Título e mensagens genéricas em abertura, erro e link vencido; alinhar o protótipo |
+| DP-138 | Nome do paciente antes da senha na abertura do relatório | Onda 9 | `relatorio-para-psiquiatra` | Título e mensagens genéricas em abertura, erro e link vencido; alinhar o protótipo |
 | DP-139 | Rótulo do destinatário no link do relatório | Onda 9 | `relatorio-para-psiquiatra`, `consentimento-e-lgpd` | Campo opcional "Para quem é o link", gravado no link e repetido em cada abertura |
 | DP-140 | Limites do plano Clínica | Onda 9 | `clinica`, `assinatura-da-plataforma` | Assinatura por clínica com limites explícitos de equipe, salas e unidades, sem misturar assinaturas individuais |
 | DP-141 | Custódia e passagem de pacientes quando um profissional sai | Onda 9 | `clinica`, `consentimento-e-lgpd`, `prontuario` | Revogação só revoga acesso e nunca apaga o cofre; passagem só consentida com aceite do paciente e do profissional |
@@ -266,7 +266,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-04 — Advogado para termos e política de privacidade
 
-- **Momento:** Onda 6 (`site-publico`, `consentimento-e-lgpd`, `ficha-contrato-e-documentos`, `crise-e-seguranca`) e antes de publicar a versão final em produção.
+- **Momento:** Onda 5 (`consentimento-e-lgpd`), Onda 6 (`site-publico`, `ficha-contrato-e-documentos`, `crise-e-seguranca`) e antes de publicar a versão final em produção.
 - **Contexto:** [./PEDIDO.md](./PEDIDO.md) lista "Advogado para os termos e a política de privacidade"; [./MODULOS.md](./MODULOS.md) §8 item 7 ("revisão de advogado para termos e política de privacidade"); [./modulos/site-publico.md](./modulos/site-publico.md) §9 itens 2 e 11 (contratação do advogado e registro da aprovação); [./modulos/consentimento-e-lgpd.md](./modulos/consentimento-e-lgpd.md) §9 item 8 (publicação só depois da revisão e versão vinculada a cada aceite); [./modulos/ficha-contrato-e-documentos.md](./modulos/ficha-contrato-e-documentos.md) §9 item 8 (contratos, termos e textos de consentimento); [./modulos/crise-e-seguranca.md](./modulos/crise-e-seguranca.md) §9 item 10 (texto dos termos de emergência). Em produção, Termos de uso e Política de privacidade só são publicados com aprovação do advogado e contato oficial.
 - **Opções:** (a) contratar advogado especializado em saúde e LGPD e registrar a aprovação por versão antes de publicar em produção; (b) publicar os rascunhos com aviso de pendência jurídica indefinidamente; (c) publicar rascunho com aviso só em local, homologação e pré-produção e bloquear produção até a aprovação.
 - **Recomendação:** (c) combinada com (a): em produção, publicação bloqueada sem aprovação e contato oficial; em local, homologação e pré-produção, rascunho exibido com aviso explícito de pendência; registrar quem revisou, a versão aprovada e vincular a versão aceita a cada aceite em `consentimento-e-lgpd`.
@@ -295,8 +295,8 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-07 — Validade dos créditos e efeito de estorno ou cancelamento sobre créditos
 
-- **Momento:** Onda 6 (`ia-e-creditos`) e Onda 3 (`assinatura-da-plataforma`); leitura em `site-publico` na Onda 6.
-- **Contexto:** [./MODULOS.md](./MODULOS.md) §8 item 7 (validade dos créditos na compra); [./ARQUITETURA.md](./ARQUITETURA.md) §9; [./modulos/assinatura-da-plataforma.md](./modulos/assinatura-da-plataforma.md) §9 item 9; [./modulos/ia-e-creditos.md](./modulos/ia-e-creditos.md) §9 itens 5 e 7; [./modulos/site-publico.md](./modulos/site-publico.md) §9 item 7 (validade, desistência e cancelamento nos termos). [../DECISOES.md](../DECISOES.md) fixa a faixa de validade de 6 a 12 meses e a recarga automática opcional.
+- **Momento:** Onda 3 (`assinatura-da-plataforma`), com `ia-e-creditos` (Onda 6) e `site-publico` (Onda 6).
+- **Contexto:** [./MODULOS.md](./MODULOS.md) §8 item 7 (validade dos créditos na compra); [./ARQUITETURA.md](./ARQUITETURA.md) §9; [./modulos/assinatura-da-plataforma.md](./modulos/assinatura-da-plataforma.md) §9 item 9; [./modulos/ia-e-creditos.md](./modulos/ia-e-creditos.md) §9 itens 5 e 7; [./modulos/site-publico.md](./modulos/site-publico.md) §9 itens 4 e 7 (preço do plano Clínica, regras do plano de topo, validade dos créditos, desistência e cancelamento nos termos). [../DECISOES.md](../DECISOES.md) fixa a faixa de validade de 6 a 12 meses e a recarga automática opcional.
 - **Opções:** (a) validade fixa de 12 meses para todo pacote; (b) validade configurável por pacote ou por plano dentro da faixa de 6 a 12 meses; (c) créditos sem validade. E, para estorno, cancelamento ou suspensão: (i) revogar só o saldo não usado pelo livro do módulo dono; (ii) revogar todo o saldo; (iii) manter o saldo utilizável.
 - **Recomendação:** (b) com (i): guardar validade e origem da compra desde a primeira migração, sem valor fixo no código; revogar ou estornar créditos pelo livro de `ia-e-creditos`, com trilha e conciliação visível em `administracao-interna` (ver DP-17), e confirmar os números dos termos com o advogado (DP-04).
 - **Consequência da escolha:** o livro de créditos nasce com validade, origem e histórico de estorno; `site-publico` lê a validade pelo contrato neutro de `fundacao`; sem a decisão, a migração inicial precisa já prever os campos para não retrabalhar.
@@ -367,7 +367,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-15 — Estorno de cobrança de paciente e taxa do gateway
 
-- **Momento:** Onda 8 (`financeiro-do-consultorio`, com a porta de `assinatura-da-plataforma`).
+- **Momento:** Onda 8 (`financeiro-do-consultorio`), com a porta de `assinatura-da-plataforma` (Onda 3).
 - **Contexto:** [./modulos/financeiro-do-consultorio.md](./modulos/financeiro-do-consultorio.md) §9 item 5 (se o psicólogo absorve a taxa do Asaas no estorno e como o saldo do pacote se comporta quando o pagamento é estornado depois de sessões usadas).
 - **Opções:** (a) psicólogo absorve a taxa e o saldo do pacote é revogado só no que não foi usado; (b) estorno devolve tudo e mantém o saldo; (c) estorno bloqueado quando já houve consumo.
 - **Recomendação:** (a): registrar o estorno como evento auditado, revogar apenas o saldo não usado e mostrar o custo (incluindo a taxa) antes de confirmar.
@@ -423,7 +423,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-21 — Paciente menor de idade e responsável legal
 
-- **Momento:** Onda 5 (`consentimento-e-lgpd`) e Onda 4 (`pacientes-e-vinculo`); consumida nas ondas 7 e 8.
+- **Momento:** Onda 4 (`pacientes-e-vinculo`), com `consentimento-e-lgpd` (Onda 5); consumida nas ondas 7 e 8.
 - **Contexto:** [./modulos/pacientes-e-vinculo.md](./modulos/pacientes-e-vinculo.md) §9 item 3; [./modulos/consentimento-e-lgpd.md](./modulos/consentimento-e-lgpd.md) §9 item 5; [./modulos/registros-do-paciente.md](./modulos/registros-do-paciente.md) §9 item 7; [./modulos/tarefas-e-escalas.md](./modulos/tarefas-e-escalas.md) §9 item 9; [./modulos/prontuario.md](./modulos/prontuario.md) §9 item 9; [./modulos/briefing-e-historico.md](./modulos/briefing-e-historico.md) §9 item 11; [./modulos/assistente-do-paciente.md](./modulos/assistente-do-paciente.md) §9 item 8.
 - **Opções:** (a) aceite duplo do responsável e do menor quando houver idade para consentir, com responsável identificado na trilha; (b) só o responsável aceita; (c) menor entra como adulto.
 - **Recomendação:** (a): responsável legal assina ficha, contrato e consentimento, recebe o convite e aparece na trilha de auditoria; para diário, cartão DBT, escalas, tarefas, prontuário formal, pauta, `Meu histórico` e assistente, o acesso do responsável depende do consentimento registrado e do vínculo ativo, com registro de quem acessou.
@@ -441,7 +441,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-23 — Retenção e anonimização do cadastro e da identidade
 
-- **Momento:** Onda 5 (`consentimento-e-lgpd`) e Onda 2 (`contas-e-acesso`); Onda 4 (`pacientes-e-vinculo`).
+- **Momento:** Onda 2 (`contas-e-acesso`), com `consentimento-e-lgpd` (Onda 5) e `pacientes-e-vinculo` (Onda 4).
 - **Contexto:** [./modulos/pacientes-e-vinculo.md](./modulos/pacientes-e-vinculo.md) §9 item 6; [./modulos/consentimento-e-lgpd.md](./modulos/consentimento-e-lgpd.md) §9 item 9; [./modulos/contas-e-acesso.md](./modulos/contas-e-acesso.md) §9 item 8. A guarda legal do prontuário (20 anos) e do registro documental (5 anos) permanece intocada.
 - **Opções:** (a) anonimizar a identidade depois do pedido e ao fim da guarda, mantendo só o mínimo legal e a trilha por 5 anos; (b) eliminar fisicamente todo o cadastro; (c) manter o cadastro completo indefinidamente.
 - **Recomendação:** (a): depois do fim da guarda (ou do pedido de exclusão, para o que não tem guarda), anonimizar a identidade, manter apenas o mínimo legal e comprovar o descarte na trilha de auditoria; definir quem executa (job de `consentimento-e-lgpd` com aprovação registrada em `administracao-interna`) e guardar de 5 anos a prova da exclusão.
@@ -450,7 +450,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-24 — Guarda dos registros clínicos do paciente, escalas e eventos de risco
 
-- **Momento:** Onda 7 (`registros-do-paciente`, `tarefas-e-escalas`), Onda 6 (`crise-e-seguranca`).
+- **Momento:** Onda 6 (`crise-e-seguranca`), com `registros-do-paciente` (Onda 7) e `tarefas-e-escalas` (Onda 7).
 - **Contexto:** [./modulos/registros-do-paciente.md](./modulos/registros-do-paciente.md) §9 itens 1 e 2 (prazo do diário, do áudio do registro de pensamentos, da transcrição, e se o psicólogo recebe o áudio original para sempre ou só até a sessão seguinte); [./modulos/tarefas-e-escalas.md](./modulos/tarefas-e-escalas.md) §9 item 8 (respostas de escala e áudios de tarefa); [./modulos/crise-e-seguranca.md](./modulos/crise-e-seguranca.md) §9 item 6 (abertura do plano, sinal, aviso e contato feito). O mapa só fixa 20 anos do prontuário formal e 5 anos do registro documental e cópias.
 - **Opções:** (a) cada tipo tem prazo próprio em configuração, guardado enquanto durar o vínculo e expurgado ou anonimizado depois, com áudio apagado após transcrever; (b) tudo guardado por 20 anos; (c) tudo apagado no fim do vínculo.
 - **Recomendação:** (a): áudio original apagado após transcrever, mantendo só o texto revisado; diário, transcrição, respostas de escala, áudios de tarefa e eventos de risco guardados enquanto durar o vínculo e por prazo configurável depois dele, alinhado a `consentimento-e-lgpd` e distinto das guardas de 20 e 5 anos; áudio original no painel do psicólogo só até a sessão seguinte; o paciente vê esse histórico em `quem viu meus dados` quando for evento de risco.
@@ -459,7 +459,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-25 — Guarda do rascunho de IA descartado e das versões intermediárias
 
-- **Momento:** Onda 7 (`prontuario`) e Onda 6 (`ia-e-creditos`).
+- **Momento:** Onda 6 (`ia-e-creditos`) e Onda 7 (`prontuario`).
 - **Contexto:** [./modulos/ia-e-creditos.md](./modulos/ia-e-creditos.md) §9 item 9 (retenção do texto transcrito e do rascunho descartado, com `prontuario` e `consentimento-e-lgpd`, e quem executa a exclusão); [./modulos/prontuario.md](./modulos/prontuario.md) §9 item 5 (rascunho descartado e versões intermediárias editadas antes da assinatura).
 - **Opções:** (a) expurgar rascunho descartado e versões intermediárias depois da assinatura, mantendo só o texto assinado e a trilha; (b) guardar tudo por 20 anos junto do prontuário; (c) apagar imediatamente ao descartar, sem trilha.
 - **Recomendação:** (a): rascunho descartado e versões intermediárias expurgados depois da assinatura, com prazo curto configurável e registro na trilha de que houve descarte; a exclusão é executada pelo módulo dono do dado (`ia-e-creditos` para o rascunho, `prontuario` para as versões), com aprovação registrada quando houver pedido LGPD.
@@ -652,7 +652,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 1 (`fundacao`), fechado junto da fatia F8.
 - **Contexto:** [./modulos/fundacao.md](./modulos/fundacao.md) §9 item 7 (quais verificações são obrigatórias para merge: lint, tipos, unitários, integração, build e captura).
-- **Opções:** (a) todos os testes que não são E2E e o build são obrigatórios, com captura fora do automático; (b) só lint e tipos; (c) tudo obrigatório incluindo E2E.
+- **Opções:** (a) todos os testes que não são E2E e o build são obrigatórios, com captura fora do automático; (b) só lint, tipos e unitários obrigatórios, com integração e build em job informativo; (c) todos os testes que não são E2E, o build e a captura de tela obrigatórios para merge.
 - **Recomendação:** (a): lint, tipos, unitários, integração e build obrigatórios para merge; captura e E2E fora do automático, conforme a política de E2E já decidida em [./MODULOS.md](./MODULOS.md) §3.1 e DP-47.
 - **Consequência da escolha:** o workflow de CI roda os testes não E2E, e a captura/E2E só entra por autorização; o merge fica protegido pelos testes unitários e de integração.
 - **Módulos/changes impactados:** `fundacao`, workflow de CI.
@@ -661,7 +661,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 1 (`fundacao`).
 - **Contexto:** [./ARQUITETURA.md](./ARQUITETURA.md) §9 (linha "Autorização e agenda da execução E2E no CI"); [./MODULOS.md](./MODULOS.md) §3.1 (política de E2E aprovada pelo Lucas: suíte local liberada e fora do CI automático).
-- **Opções:** (a) manter a suíte local liberada e, no CI, só por label `e2e` ou execução manual autorizada pelo Lucas; (b) E2E em todo push; (c) sem E2E.
+- **Opções:** (a) manter a suíte local liberada e, no CI, só por label `e2e` ou execução manual autorizada pelo Lucas; (b) manter a suíte local liberada e, no CI, apenas por execução manual disparada pelo Lucas; (c) manter a suíte local liberada e, no CI, por label `e2e` restrita a pull request de release, com execução manual como alternativa.
 - **Recomendação:** (a): a alteração do workflow entra na `fundacao` apenas quando o Lucas autorizar; nada roda por push ou pull request sem a label; nesta onda nenhum E2E é executado.
 - **Consequência da escolha:** o CI normal não roda E2E; a execução fica dependente de ação explícita do Lucas; a suíte local continua liberada para quem tiver acesso.
 - **Módulos/changes impactados:** `fundacao`, workflow de CI.
@@ -681,7 +681,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 6 (`ficha-contrato-e-documentos`), Onda 7 (`prontuario`) e Onda 5 (`consentimento-e-lgpd`).
 - **Contexto:** [./modulos/prontuario.md](./modulos/prontuario.md) §9 item 1 (base do prazo de 20 anos do prontuário formal, em linha com a Lei 13.787/2018, e da guarda mínima de 5 anos do registro documental privado); [./modulos/ficha-contrato-e-documentos.md](./modulos/ficha-contrato-e-documentos.md) §9 item 3 (classificação da ficha e da anamnese como parte do prontuário formal de 20 anos e guarda mínima de 5 anos para documentos emitidos, contratos e `Testes aplicados`).
-- **Opções:** (a) confirmar 20 anos para o prontuário formal, incluindo ficha e anamnese (avaliação da demanda), e 5 anos para o registro documental privado, contratos, documentos emitidos e cópia de `Testes aplicados`; (b) guardar tudo só por 5 anos; (c) guardar tudo por 20 anos.
+- **Opções:** (a) confirmar 20 anos para o prontuário formal, incluindo ficha e anamnese (avaliação da demanda), e 5 anos para o registro documental privado, contratos, documentos emitidos e cópia de `Testes aplicados`; (b) confirmar os mesmos prazos e contar a guarda do registro documental privado a partir da última alteração do documento, nunca abaixo de 5 anos; (c) confirmar os mesmos prazos e contar a guarda do prontuário formal a partir da última evolução assinada, nunca abaixo de 20 anos, com registro da base jurídica por camada.
 - **Recomendação:** (a), confirmada com orientação jurídica; manter `Testes aplicados` fora da exportação do paciente (funcionalidade 2), como já descrito no módulo; os prazos são os do mapa e só podem subir, nunca cair, em caso de dúvida jurídica.
 - **Consequência da escolha:** `prontuario` e `ficha-contrato-e-documentos` aplicam prazos distintos por camada; a exclusão respeita o bloqueio legal (DP-22); o texto legal do site reflete esses prazos.
 - **Módulos/changes impactados:** `prontuario`, `ficha-contrato-e-documentos`, `consentimento-e-lgpd`, `site-publico`.
@@ -742,7 +742,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-56 — Leitura do prontuário formal e do histórico pelo paciente e aviso de adendo
 
-- **Momento:** Onda 7 (`prontuario` e `briefing-e-historico`).
+- **Momento:** Onda 7 (`prontuario`), com `briefing-e-historico` (Onda 9), `mensagens` (Onda 3) e `consentimento-e-lgpd` (Onda 5).
 - **Contexto:** [./modulos/prontuario.md](./modulos/prontuario.md) §9 item 6 (como o paciente lê o próprio prontuário formal: tela própria, leitura em `Meu histórico` ou só por `Baixar meus dados`; e se um adendo novo avisa o paciente); [./modulos/briefing-e-historico.md](./modulos/briefing-e-historico.md) §9 item 6 (o que `Meu histórico` mostra: só registros do paciente ou também as evoluções assinadas).
 - **Opções:** (a) leitura do prontuário formal no app do paciente, com aviso de adendo; `Meu histórico` reúne registros do paciente e evoluções assinadas do prontuário formal; (b) `Meu histórico` mostra só registros e o prontuário formal só sai por `Baixar meus dados`; (c) paciente não lê o prontuário formal.
 - **Recomendação:** (a): o paciente lê o prontuário formal em tela própria de `prontuario` e o `Meu histórico` de `briefing-e-historico` reúne registros do paciente e evoluções assinadas, sem expor o registro documental privado; adendo novo gera aviso ao paciente na próxima abertura.
@@ -762,7 +762,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 7 (`prontuario`).
 - **Contexto:** [./modulos/prontuario.md](./modulos/prontuario.md) §9 item 8, segunda parte (como o ditado pelo navegador lida com dispositivo compartilhado e com consentimento do paciente para captura de voz).
-- **Opções:** (a) ditado local sem IA externa e sem créditos, com aviso de dispositivo compartilhado e registro do consentimento de captura de voz; (b) ditado com IA externa; (c) ditado bloqueado em dispositivo compartilhado.
+- **Opções:** (a) ditado local sem IA externa e sem créditos, com aviso de dispositivo compartilhado e registro do consentimento de captura de voz; (b) ditado local sem IA externa e sem créditos, com aviso e limpeza do buffer ao sair do dispositivo compartilhado; (c) ditado local sem IA externa e sem créditos, habilitado só com consentimento de captura de voz ativo, com escrita manual como alternativa.
 - **Recomendação:** (a): o ditado usa o reconhecimento de voz local do navegador, sem IA externa e sem créditos; em dispositivo compartilhado, avisar e limpar o buffer ao sair; a captura de voz na sessão respeita o consentimento registrado em `consentimento-e-lgpd`, e a falta de consentimento cai para escrita manual.
 - **Consequência da escolha:** `prontuario` precisa de aviso de dispositivo compartilhado e de limpeza de buffer; `consentimento-e-lgpd` ganha tipo de consentimento para captura de voz; falha do navegador cai para escrita manual sem bloquear a evolução.
 - **Módulos/changes impactados:** `prontuario`, `consentimento-e-lgpd`.
@@ -789,9 +789,9 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-61 — Horário comercial padrão dos avisos e quem pode alterar
 
-- **Momento:** Onda 6 (`crise-e-seguranca` e `mensagens`).
+- **Momento:** Onda 6 (`crise-e-seguranca`), com `mensagens` (Onda 3) e `clinica` (Onda 9) quando houver política própria.
 - **Contexto:** [./modulos/crise-e-seguranca.md](./modulos/crise-e-seguranca.md) §9 item 2 (confirmar o horário comercial padrão de fábrica e quem pode alterá-lo, sem aviso fora do horário e sem plantão). [../DECISOES.md](../DECISOES.md) e [./MODULOS.md](./MODULOS.md) §6 item 14 já fixaram janela configurável pelo psicólogo, padrão em horário comercial, aviso retido fora da janela e sem plantão 24 horas.
-- **Opções:** (a) padrão de fábrica em horário comercial, alterável só pelo psicólogo titular, com retenção do aviso fora da janela; (b) qualquer profissional da clínica pode alterar; (c) padrão 24 horas.
+- **Opções:** (a) padrão de fábrica em horário comercial em `America/Sao_Paulo`, alterável só pelo psicólogo titular, com retenção do aviso fora da janela até o próximo horário útil; (b) mesmo padrão de fábrica em horário comercial, com início e fim configuráveis pelo psicólogo titular e registro de quem alterou; (c) mesmo padrão de fábrica em horário comercial, com retenção do aviso fora da janela e reenvio opcional ao paciente quando a janela abrir.
 - **Recomendação:** (a): padrão de fábrica em horário comercial em `America/Sao_Paulo`, alterável só pelo psicólogo titular em `Configurações` (seção plugada por `crise-e-seguranca`), aviso fora da janela retido até o próximo horário útil, paciente sempre vendo o plano, CVV 188 e SAMU 192 na hora.
 - **Consequência da escolha:** `mensagens` entrega o aviso só dentro da janela; o padrão não pode ser lido como plantão; a seção de horário na casca `Configurações` registra quem mudou e quando.
 - **Módulos/changes impactados:** `crise-e-seguranca`, `mensagens`, `clinica` (se a clínica tiver política própria).
@@ -809,7 +809,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 6 (`crise-e-seguranca`) e `mensagens` (Onda 3).
 - **Contexto:** [./modulos/crise-e-seguranca.md](./modulos/crise-e-seguranca.md) §9 item 5 (o que aparece no quadro de avisos, no painel de resposta de risco e no resumo entregue ao psicólogo, confirmando que o canal leva só link de utilidade, sem conteúdo clínico).
-- **Opções:** (a) resumo mínimo com tipo de sinal, data e link para o painel, sem conteúdo clínico no canal, com registro do contato feito; (b) resumo clínico completo por WhatsApp; (c) só um aviso genérico sem link.
+- **Opções:** (a) resumo mínimo com tipo de sinal, data e link para o painel, sem conteúdo clínico no canal, com registro do contato feito; (b) resumo mínimo com tipo de sinal e link para o painel, sem data no texto e com registro do contato feito; (c) resumo mínimo com tipo de sinal, horário e link para o painel, sem conteúdo clínico no canal, com registro do contato feito.
 - **Recomendação:** (a): o canal de `mensagens` leva só link de utilidade; o quadro de avisos e o painel de resposta de risco mostram sinal, horário, quem viu e o registro do contato feito, com o mínimo necessário para o psicólogo agir; todo o detalhe fica trancado no cofre do psicólogo.
 - **Consequência da escolha:** `mensagens` não guarda conteúdo clínico; `crise-e-seguranca` é dono do quadro e do painel; a trilha registra quem abriu e o contato feito; o paciente pode ver esse registro em `quem viu meus dados` (DP-33).
 - **Módulos/changes impactados:** `crise-e-seguranca`, `mensagens`, `briefing-e-historico` (quadro de avisos em Hoje), `consentimento-e-lgpd`.
@@ -818,7 +818,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 6 (`crise-e-seguranca`) e Onda 9 (`clinica`).
 - **Contexto:** [./modulos/crise-e-seguranca.md](./modulos/crise-e-seguranca.md) §9 item 7 (se a recepção ou outro profissional da clínica vê que existe alerta pendente, sem conteúdo clínico, ou se não vê nada).
-- **Opções:** (a) recepção não vê alerta nem conteúdo; no máximo um indicador neutro de pendência para o psicólogo; (b) recepção vê que existe um alerta pendente para o psicólogo; (c) recepção vê o conteúdo do alerta.
+- **Opções:** (a) recepção não vê alerta nem conteúdo; no máximo um indicador neutro de pendência para o próprio psicólogo; (b) recepção não vê alerta nem conteúdo; o indicador neutro de pendência aparece só na visão do psicólogo e não é exposto em rota operacional; (c) recepção não vê alerta nem conteúdo; nenhum indicador aparece para a recepção e o psicólogo recebe o aviso apenas pelos canais de `mensagens` dentro da janela.
 - **Recomendação:** (a): a recepção não vê alerta de risco nem qualquer conteúdo clínico; o mapa garante que a recepção nunca vê conteúdo clínico, e o indicador neutro, se existir, só aparece para o próprio psicólogo.
 - **Consequência da escolha:** `clinica` e `administracao-interna` não expõem alerta em rota operacional; o teste de payload da recepção recusa campo de risco; o psicólogo é o único destinatário do aviso.
 - **Módulos/changes impactados:** `crise-e-seguranca`, `clinica`, `contas-e-acesso` (papel da recepção).
@@ -843,7 +843,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-67 — Plano de segurança no assistente do paciente
 
-- **Momento:** Onda 8 (`assistente-do-paciente`), com `crise-e-seguranca` (Onda 6) e `consentimento-e-lgpd` (Onda 5).
+- **Momento:** Onda 6 (`crise-e-seguranca`), com `assistente-do-paciente` (Onda 8) e `consentimento-e-lgpd` (Onda 5).
 - **Contexto:** [./modulos/crise-e-seguranca.md](./modulos/crise-e-seguranca.md) §9 item 11; [./modulos/assistente-do-paciente.md](./modulos/assistente-do-paciente.md) §9 item 3 (o assistente lê o plano inteiro ou apenas os números de emergência e os contatos de confiança, e como o paciente vê o que foi lido).
 - **Opções:** (a) o assistente lê só os números de emergência e os contatos de confiança, sem passos de estratégias e sinais de alerta; (b) lê o plano completo; (c) não lê nada de crise.
 - **Recomendação:** (a): o assistente do paciente recebe só CVV 188, SAMU 192 e contatos de confiança; o paciente vê na tela o que o assistente acessa e pode desligar (ver DP-111), sem expor diário, escalas ou prontuário.
@@ -890,7 +890,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-72 — Mensagem em grupo em Quem parou de vir
 
-- **Momento:** Onda 3 (`mensagens`) e Onda 7 (`pacientes-e-vinculo` com `agenda-e-sessao`).
+- **Momento:** Onda 3 (`mensagens`), com `pacientes-e-vinculo` (Onda 4) e `agenda-e-sessao` (Onda 7).
 - **Contexto:** [./modulos/mensagens.md](./modulos/mensagens.md) §9 item 6 (como o grupo é montado sem expor a lista de pacientes entre si e quem aprova o texto).
 - **Opções:** (a) envio individual em massa, sem lista visível entre pacientes e sem conteúdo clínico; (b) grupo real de WhatsApp; (c) sem mensagem em grupo.
 - **Recomendação:** (a): envio individual em massa, sem lista visível entre pacientes, sem conteúdo clínico e com texto de utilidade aprovado conforme DP-69; a recepção ou o psicólogo confirmam o envio.
@@ -901,7 +901,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 3 (`mensagens`) e Onda 4 (`pacientes-e-vinculo`).
 - **Contexto:** [./modulos/mensagens.md](./modulos/mensagens.md) §9 item 8 (o que acontece com convite, oferta de fila e confirmação quando o paciente só tem telefone e o WhatsApp oficial está fora do ar, e se o psicólogo pode copiar um link para entregar manualmente).
-- **Opções:** (a) mostrar o link ao psicólogo para entrega manual e registrar a entrega manual na caixa de saída; (b) não mostrar o link; (c) enviar por outro número não oficial.
+- **Opções:** (a) mostrar o link ao psicólogo para entrega manual e registrar a entrega manual na caixa de saída; (b) mostrar o link ao psicólogo para entrega manual, com registro da entrega e prazo de expiração próprio para o envio manual; (c) mostrar o link apenas na tela de convite ou de fila, sem cópia automática, registrando a entrega manual na caixa de saída.
 - **Recomendação:** (a): o psicólogo vê e copia o link de utilidade (convite, oferta de fila, confirmação) para entregar por outro meio, com a entrega manual registrada na caixa de saída, sem conteúdo clínico; nunca se usa canal não oficial.
 - **Consequência da escolha:** a tela de convite e de fila ganha a ação de copiar link; a caixa de saída registra "entrega manual"; o link obedece expiração de DP-35.
 - **Módulos/changes impactados:** `mensagens`, `pacientes-e-vinculo`, `agenda-e-sessao`.
@@ -930,7 +930,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 7 (`agenda-e-sessao`).
 - **Contexto:** [./modulos/agenda-e-sessao.md](./modulos/agenda-e-sessao.md) §9 item 2 (responsabilidade pela sala quando o psicólogo troca de conta, o que acontece com o link de sessões antigas e o texto de fallback quando o Google Meet está fora do ar). [../DECISOES.md](../DECISOES.md) já fixou Google Meet como sala de vídeo.
-- **Opções:** (a) manter Google Meet, invalidar o link ao remarcar ou cancelar e exibir fallback só na página da sessão dentro da janela, sem link direto em mensagem; (b) permitir link em mensagem de texto; (c) trocar de provedor.
+- **Opções:** (a) manter Google Meet, invalidar o link ao remarcar ou cancelar e exibir fallback só na página da sessão dentro da janela, sem link direto em mensagem; (b) manter Google Meet, invalidar o link ao remarcar ou cancelar e mostrar aviso de conta Google desconectada ao psicólogo, sem fallback automático na página; (c) manter Google Meet, invalidar o link ao remarcar ou cancelar e exibir na página da sessão um botão de nova tentativa de abertura da sala antes de mostrar o fallback.
 - **Recomendação:** (a): a conta Google é do psicólogo e a sessão usa a credencial dele; ao trocar de conta ou remarcar, os links antigos são invalidados e a página da sessão mostra aviso; se o Meet estiver fora do ar, a página exibe orientação de fallback somente dentro da janela, sem link direto em mensagem nem conteúdo clínico.
 - **Consequência da escolha:** `agenda-e-sessao` guarda o vínculo de cada sessão com a conta Google e invalida links; a mensagem de lembrete nunca leva link de vídeo; o estado de erro do provedor é tratado.
 - **Módulos/changes impactados:** `agenda-e-sessao`, `mensagens`, `prontuario` (sessão online).
@@ -1000,7 +1000,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-84 — Quando exigir CPF de pagador e beneficiário
 
-- **Momento:** Onda 8 (`financeiro-do-consultorio`) e Onda 4 (`pacientes-e-vinculo`).
+- **Momento:** Onda 4 (`pacientes-e-vinculo`) e Onda 8 (`financeiro-do-consultorio`).
 - **Contexto:** [./modulos/financeiro-do-consultorio.md](./modulos/financeiro-do-consultorio.md) §9 item 7; [./modulos/pacientes-e-vinculo.md](./modulos/pacientes-e-vinculo.md) §9 item 2 (se o CPF de quem paga é obrigatório no cadastro ou só quando houver cobrança, já que o Receita Saúde exige os dois CPFs).
 - **Opções:** (a) pedir no cadastro quando a cobrança for criada, bloquear apenas a emissão de recibo e lote enquanto faltar, sem impedir o atendimento; (b) exigir os dois CPFs no cadastro desde o início; (c) CPF opcional sempre.
 - **Recomendação:** (a): o CPF do paciente atendido é coletado no cadastro; o CPF de quem paga é pedido quando a primeira cobrança é criada; enquanto faltar CPF, a emissão de recibo e o lote da Receita Saúde ficam bloqueados com pendência visível, sem impedir o atendimento.
@@ -1047,7 +1047,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 8 (`financeiro-do-consultorio`).
 - **Contexto:** [./modulos/financeiro-do-consultorio.md](./modulos/financeiro-do-consultorio.md) §9 item 12 (confirmar que `Recibo para reembolso` com CRM, RQE e TUSS permanece fora de escopo e que os recibos e notas deste módulo servem ao psicólogo sem integração TISS). [../DECISOES.md](../DECISOES.md) e [./MODULOS.md](./MODULOS.md) §7 já decidem isso.
-- **Opções:** (a) manter fora até a área futura do psiquiatra, sem TISS; (b) incluir recibo médico agora; (c) incluir TISS.
+- **Opções:** (a) manter fora até a área futura do psiquiatra, sem TISS, com recibos e notas do psicólogo (CPF e dados do profissional) aceitos para reembolso; (b) manter fora e só documentar no texto de ajuda do financeiro que o recibo do psicólogo serve para reembolso, sem campos adicionais; (c) manter fora e reservar o tipo de documento para a área futura do psiquiatra, sem expor campo ou tela nesta aplicação.
 - **Recomendação:** (a): confirmar a decisão já registrada em [../DECISOES.md](../DECISOES.md) e [./MODULOS.md](./MODULOS.md) §7, sem reabrir; recibos e notas do psicólogo com CPF e dados do profissional bastam para reembolso.
 - **Consequência da escolha:** nenhum campo de CRM, RQE ou TUSS entra no financeiro do psicólogo; a área futura do psiquiatra fica reservada; o escopo não infla.
 - **Módulos/changes impactados:** `financeiro-do-consultorio`, `administracao-interna`.
@@ -1197,7 +1197,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 6 (`ia-e-creditos`).
 - **Contexto:** [./modulos/ia-e-creditos.md](./modulos/ia-e-creditos.md) §9 item 1 (modelo escolhido no catálogo da AWS Bedrock em São Paulo e confirmação de inferência dentro da região). [../DECISOES.md](../DECISOES.md) já decidiu Bedrock em São Paulo, só com inferência na região.
-- **Opções:** (a) confirmar o modelo no catálogo de São Paulo com inferência na região e SDK multiproveedor; (b) usar API direta nos EUA; (c) modelo aberto no servidor próprio.
+- **Opções:** (a) confirmar o modelo no catálogo de São Paulo com inferência na região e SDK multiproveedor; (b) escolher dois modelos do catálogo de São Paulo elegíveis por caso de uso (rascunho, briefing, pergunta), sempre com inferência na região; (c) fixar um único modelo do catálogo de São Paulo para todos os usos, com inferência na região, e trocar só por configuração depois de nova decisão.
 - **Recomendação:** (a), sem reabrir [../DECISOES.md](../DECISOES.md): escolher o modelo disponível no catálogo de São Paulo depois de confirmar que a inferência roda dentro da região, mantendo o SDK multiproveedor para trocar por configuração, e registrar no README o modelo e a região efetivos.
 - **Consequência da escolha:** define o SDK, o contrato de prompts e o teste de região; se o modelo não estiver disponível na região, o item volta ao Lucas antes de qualquer troca de fornecedor; prompts e avaliação de qualidade em português clínico dependem desse modelo.
 - **Módulos/changes impactados:** `ia-e-creditos`, `prontuario`, `briefing-e-historico`.
@@ -1206,14 +1206,14 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 1 (`fundacao`, servidor de embeddings) e Onda 6 (`ia-e-creditos`).
 - **Contexto:** [./modulos/ia-e-creditos.md](./modulos/ia-e-creditos.md) §9 item 10 (modelo aberto de embeddings escolhido na `fundacao` e procedimento de reindexação quando mudar); [./ARQUITETURA.md](./ARQUITETURA.md) §9 (linha "Provedor e operação do servidor de embeddings em São Paulo").
-- **Opções:** (a) modelo pequeno multilíngue em CPU ao lado do Postgres em São Paulo, com reindexação versionada e observabilidade; (b) embeddings do mesmo provedor do LLM; (c) serviço gerenciado externo.
+- **Opções:** (a) modelo pequeno multilíngue em CPU ao lado do Postgres em São Paulo, com reindexação versionada e observabilidade; (b) mesmo modelo aberto em CPU com índice HNSW no pgvector e reindexação em segundo plano disparada pela versão do modelo; (c) mesmo modelo aberto em CPU com índice IVFFlat no pgvector e recálculo gradual em lotes fora do horário de pico.
 - **Recomendação:** (a): serviço pequeno em CPU ao lado do Postgres em São Paulo, com o modelo aberto escolhido na `fundacao`, versão do modelo gravada em cada vetor, procedimento de reindexação em segundo plano sem bloquear a busca e cobertura na observabilidade e no backup.
 - **Consequência da escolha:** `fundacao` entrega o serviço e o backup; `ia-e-creditos` guarda modelo e versão no registro do vetor; trocar o modelo exige reindexação versionada, não migração destrutiva.
 - **Módulos/changes impactados:** `fundacao`, `ia-e-creditos`, `briefing-e-historico`.
 
 ### DP-107 — Ajuste manual de créditos pela administração interna
 
-- **Momento:** Onda 10 (`administracao-interna`), com `ia-e-creditos` (Onda 6).
+- **Momento:** Onda 6 (`ia-e-creditos`), com `administracao-interna` (Onda 10).
 - **Contexto:** [./modulos/ia-e-creditos.md](./modulos/ia-e-creditos.md) §9 item 11 (se a administração interna pode ajustar créditos discricionariamente e qual motivo e registro são exigidos); [./modulos/administracao-interna.md](./modulos/administracao-interna.md) §9 item 8 (limite máximo e quantidade de ajustes sem aprovação superior).
 - **Opções:** (a) limite configurável, motivo obrigatório, trilha imutável e segunda aprovação acima do teto; (b) ajuste livre; (c) sem ajuste manual.
 - **Recomendação:** (a): ajuste manual permitido dentro de limite configurável, com motivo obrigatório por escrito, trilha imutável e segunda aprovação acima do teto; o mesmo limite e o mesmo mecanismo valem para estorno de DP-17.
@@ -1233,7 +1233,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 8 (`assistente-do-paciente`), com `tarefas-e-escalas` (Onda 7).
 - **Contexto:** [./modulos/assistente-do-paciente.md](./modulos/assistente-do-paciente.md) §9 item 2 (fonte exata das orientações: texto do psicólogo em `tarefas-e-escalas`, leitura guiada, combinado de sessão, e por quanto tempo ficam expostas).
-- **Opções:** (a) somente tarefas, leituras e orientações registradas pelo psicólogo, com prazo de exposição definido; (b) tudo o que o psicólogo escreveu em prontuário; (c) combinado livre de sessão.
+- **Opções:** (a) somente tarefas, leituras guiadas e orientações registradas pelo psicólogo, com prazo de exposição definido; (b) somente tarefas, leituras guiadas e orientações registradas pelo psicólogo e marcadas como visíveis ao paciente, com prazo de exposição configurável por item; (c) somente tarefas, leituras guiadas e orientações registradas pelo psicólogo, expostas enquanto abertas e por prazo configurável depois do encerramento.
 - **Recomendação:** (a): entram tarefas, leituras guiadas e orientações registradas pelo psicólogo em `tarefas-e-escalas` e visíveis ao paciente; ficam expostas enquanto a tarefa estiver aberta e por prazo configurável depois; nunca entra prontuário nem diário.
 - **Consequência da escolha:** o assistente lê só o que o paciente já vê; o teste de escopo recusa qualquer dado de prontuário ou diário; o prazo de exposição é configurável.
 - **Módulos/changes impactados:** `assistente-do-paciente`, `tarefas-e-escalas`.
@@ -1249,7 +1249,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 ### DP-111 — Granularidade de Ver o que ele já consultou e registro em Quem viu meus dados
 
-- **Momento:** Onda 8 (`assistente-do-paciente`), com `consentimento-e-lgpd` (Onda 5).
+- **Momento:** Onda 5 (`consentimento-e-lgpd`), com `assistente-do-paciente` (Onda 8).
 - **Contexto:** [./modulos/assistente-do-paciente.md](./modulos/assistente-do-paciente.md) §9 itens 5 e 10; [./modulos/consentimento-e-lgpd.md](./modulos/consentimento-e-lgpd.md) §9 item 7 (como o acesso do assistente conectado pelo paciente aparece em `Quem viu meus dados` e qual é o escopo mínimo registrado).
 - **Opções:** (a) registrar o item concreto consultado com data e hora, pelo prazo da trilha de auditoria; (b) registrar só o escopo macro; (c) não registrar.
 - **Recomendação:** (a): `Ver o que ele já consultou` e `Quem viu meus dados` mostram o item concreto consultado (por exemplo, qual tarefa), com data e hora e rótulo do provedor; o registro segue o prazo da trilha de auditoria de 5 anos.
@@ -1269,7 +1269,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 8 (`assistente-do-paciente`).
 - **Contexto:** [./modulos/assistente-do-paciente.md](./modulos/assistente-do-paciente.md) §9 item 7 (o que o botão de interesse registra, sem dado clínico, e qual demanda medida autoriza construir e ligar o conector completo). [../DECISOES.md](../DECISOES.md) já decidiu medir interesse antes com botão no PWA.
-- **Opções:** (a) contar cliques por paciente sem dado clínico e fixar o limiar antes de construir o conector; (b) construir já sem medir; (c) não construir nunca.
+- **Opções:** (a) contar cliques por paciente sem dado clínico e fixar o limiar antes de construir o conector; (b) contar cliques por paciente sem dado clínico e fixar o limiar como percentual de pacientes ativos com interesse antes de construir o conector; (c) contar cliques por paciente sem dado clínico e fixar o limiar como número absoluto de pacientes com interesse antes de construir o conector.
 - **Recomendação:** (a): o botão registra só o evento de interesse (paciente, data e versão do app, sem dado clínico) e o limiar de demanda (por exemplo, percentual de pacientes ativos) é definido pelo Lucas antes de construir o conector completo.
 - **Consequência da escolha:** a fatia 2 do módulo só começa com demanda medida e aprovação expressa; nenhum dado clínico é coletado pelo botão; o limiar fica registrado e visível na administração.
 - **Módulos/changes impactados:** `assistente-do-paciente`, `fundacao` (evento), `administracao-interna` (métricas).
@@ -1341,7 +1341,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 8 (`relogio-e-sono`), com `fundacao` (Onda 1).
 - **Contexto:** [./modulos/relogio-e-sono.md](./modulos/relogio-e-sono.md) §9 item 8 (responsabilidades de operação, backup, disponibilidade, segredos e tratamento como operador de dados do Open Wearables hospedado em São Paulo, sem trocar o fornecedor decidido em [../DECISOES.md](../DECISOES.md)).
-- **Opções:** (a) contrato de operador com backup, disponibilidade, segredos e tratamento de dados em São Paulo; (b) instância sem contrato de operação; (c) trocar de fornecedor.
+- **Opções:** (a) contrato de operador com backup, disponibilidade, segredos e tratamento de dados em São Paulo; (b) contrato de operador com SLA de disponibilidade e backup diário, com política de segredos e tratamento de dados em São Paulo; (c) operação própria em São Paulo com contrato de tratamento de dados, runbook de backup testado e segredos rotacionados na `fundacao`.
 - **Recomendação:** (a): contrato e documentação de operação com disponibilidade, backup, rotação de segredos, log sem dado clínico e responsabilidade de operador de dados em São Paulo, sem reabrir a escolha de Open Wearables.
 - **Consequência da escolha:** o fornecedor entra no inventário de terceiros e na política de privacidade; backup e recuperação são testados; o custo e a operação ficam sob responsabilidade documentada.
 - **Módulos/changes impactados:** `relogio-e-sono`, `fundacao`, `site-publico`.
@@ -1359,7 +1359,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 1 (`fundacao`, reserva no desenho), com `consentimento-e-lgpd` (Onda 5) e `clinica` (Onda 9).
 - **Contexto:** [./ARQUITETURA.md](./ARQUITETURA.md) §9 (linha "Procedimento de ativação do terceiro cofre do psiquiatra"); [./modulos/clinica.md](./modulos/clinica.md) §9 item 14. [../DECISOES.md](../DECISOES.md) mantém a área própria do psiquiatra fora de escopo.
-- **Opções:** (a) não ativar nesta aplicação; registrar no change do módulo futuro as políticas e chaves que serão acrescentadas ao tipo já reservado; (b) ativar já um cofre vazio; (c) remover a reserva do tipo.
+- **Opções:** (a) não ativar nesta aplicação; registrar no change do módulo futuro as políticas e chaves que serão acrescentadas ao tipo já reservado; (b) não ativar nesta aplicação; deixar a reserva do tipo e o teste de isolamento no esquema e na arquitetura, com o plano de políticas e chaves registrado em documento próprio; (c) não ativar nesta aplicação; criar já o change de especificação do cofre futuro com o plano de políticas e chaves, sem conta, linha clínica nem política ativa nesta aplicação.
 - **Recomendação:** (a), sem reabrir [../DECISOES.md](../DECISOES.md): o tipo de cofre, as políticas e o teste de isolamento do terceiro cofre já nascem na `fundacao`, mas nenhuma conta, linha clínica ou política ativa é criada nesta aplicação; a ativação entra em change próprio quando a área do psiquiatra for aprovada.
 - **Consequência da escolha:** o desenho evita migração destrutiva e mistura de cofres; `clinica` recusa membro com papel de psiquiatra como fora de escopo; o teste de isolamento já existe.
 - **Módulos/changes impactados:** `fundacao`, `consentimento-e-lgpd`, `clinica`.
@@ -1597,7 +1597,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 9 (`clinica`), com ajuste de protótipo.
 - **Contexto:** [./modulos/clinica.md](./modulos/clinica.md) §9 item 13. O protótipo `docs/prototipo/telas/clinica-pacientes-espera.html` exibiu "Ansiedade" na coluna "procura", o que é queixa clínica e não pode ser mostrado à recepção nem ao gestor.
-- **Opções:** (a) exibir apenas categoria operacional não clínica (modalidade, turno ou faixa etária), manter a queixa clínica restrita ao cofre do profissional e recusar no teste de payload qualquer queixa livre ou diagnóstico; (b) manter a queixa clínica; (c) remover a coluna.
+- **Opções:** (a) exibir apenas categoria operacional não clínica (modalidade, turno ou faixa etária), manter a queixa clínica restrita ao cofre do profissional e recusar no teste de payload qualquer queixa livre ou diagnóstico; (b) exibir apenas categoria operacional não clínica derivada do cadastro (modalidade, turno ou faixa etária), com campo livre desabilitado na fila da clínica; (c) exibir apenas categoria operacional não clínica (modalidade, turno ou faixa etária) e manter a coluna "procura" como rótulo neutro, sem qualquer texto livre ou diagnóstico.
 - **Recomendação:** (a): a coluna "procura" passa a mostrar categoria operacional não clínica (modalidade, turno ou faixa etária), e o teste de payload da recepção recusa qualquer queixa livre ou diagnóstico; corrigir o protótipo.
 - **Consequência da escolha:** a fila da clínica continua útil sem violar o sigilo; o teste de payload protege a rota; a divergência com o protótipo fica resolvida.
 - **Módulos/changes impactados:** `clinica`, `pacientes-e-vinculo`, `contas-e-acesso`.
@@ -1635,7 +1635,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 10 (`administracao-interna`), com `mensagens` (Onda 3).
 - **Contexto:** [./modulos/administracao-interna.md](./modulos/administracao-interna.md) §9 item 5 (se o aviso sai por e-mail, notificação do app ou ambos e se o texto pode citar o tipo de falha sem conteúdo clínico).
-- **Opções:** (a) e-mail ou notificação operacional com o tipo de falha, sem qualquer dado do paciente; (b) WhatsApp com detalhe clínico; (c) sem aviso.
+- **Opções:** (a) e-mail ou notificação operacional com o tipo de falha, sem qualquer dado do paciente; (b) e-mail e notificação operacional com o tipo de falha e a ação sugerida, sem qualquer dado do paciente; (c) e-mail ou notificação operacional apenas com o tipo de falha, apontando a tela de falhas sem citar paciente nem dado clínico.
 - **Recomendação:** (a): o aviso usa e-mail ou notificação operacional do app, com o tipo de falha (por exemplo, transcrição não concluída), a ação sugerida e o caminho para a tela de falhas, sem qualquer dado do paciente.
 - **Consequência da escolha:** o psicólogo é avisado sem expor paciente; o texto é neutro e testável; `mensagens` entrega sem conteúdo clínico.
 - **Módulos/changes impactados:** `administracao-interna`, `mensagens`.
@@ -1653,7 +1653,7 @@ Cada item abaixo traz Contexto com a origem em links relativos, Opções, Recome
 
 - **Momento:** Onda 6 (`site-publico`), com `ia-e-creditos`, `consentimento-e-lgpd` e `fundacao` (contrato neutro de conteúdo).
 - **Contexto:** [./modulos/site-publico.md](./modulos/site-publico.md) §9 itens 6 e 10. O protótipo de `Segurança e privacidade` e de `Política de privacidade` diz que o áudio é apagado quando a evolução é assinada, enquanto `ia-e-creditos` e [../DECISOES.md](../DECISOES.md) definem o áudio apagado depois de transcrever; o texto sobre IA e 100% no Brasil precisa sair coerente com [../DECISOES.md](../DECISOES.md) (100% no Brasil não será oferecido, transcrição no Groq com consentimento).
-- **Opções:** (a) alinhar ao contrato neutro: áudio apagado após transcrever, IA sem 100% no Brasil e sem promessa de residência total; (b) manter o texto do protótipo; (c) prometer processamento 100% no Brasil.
+- **Opções:** (a) alinhar ao contrato neutro: áudio apagado após transcrever, IA sem 100% no Brasil e sem promessa de residência total; (b) alinhar ao contrato neutro e concentrar a redação de áudio, IA e residência em um único texto versionado de `fundacao`, lido por Segurança e privacidade, Política de privacidade e Termos de uso; (c) alinhar ao contrato neutro e detalhar o fluxo de transcrição no Groq com consentimento na Política de privacidade, mantendo o resumo na página Segurança e privacidade.
 - **Recomendação:** (a): o texto de `Segurança e privacidade`, `Política de privacidade` e `Termos de uso` lê o contrato neutro de conteúdo de `fundacao` e diz que o áudio é apagado depois de transcrever, que a transcrição vai para o Groq com consentimento e que não há promessa de processamento 100% no Brasil; confirmar com `ia-e-creditos` e `consentimento-e-lgpd` antes de publicar a versão final.
 - **Consequência da escolha:** o site nunca contradiz a decisão do produto nem a prática do módulo; o texto fica versionado no contrato neutro; a correção do protótipo entra quando a tela for implementada.
 - **Módulos/changes impactados:** `site-publico`, `ia-e-creditos`, `consentimento-e-lgpd`, `fundacao` (contrato neutro).
