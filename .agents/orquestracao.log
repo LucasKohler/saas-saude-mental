@@ -1,0 +1,44 @@
+2026-12-31 | 1.1 | aceita | ok (verificacao deterministica sem package.json: 21 slugs, grafo aciclico, 0 datas/meses) | - | 1 | pi ctx_06dd38853484 | agy
+2026-12-31 | revisão docs/plano/MODULOS.md R1: 7 achados, 0 corrigidos, 1 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, grafo aciclico, 0 datas/meses) | - | 1 | agy ctx_37e40acc00fa | agy
+2026-12-31 | 1.1 (correcao R1) | aceita | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 2 | pi ctx_7897aa9edaa4 | agy
+2026-12-31 | revisão docs/plano/MODULOS.md R2: 3 achados, 0 corrigidos, 0 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 2 | agy ctx_7ddfd9ead744 | agy
+2026-12-31 | 1.1 (correcao R2) | aceita | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 3 | pi ctx_c0328995db12 | agy
+2026-12-31 | revisão docs/plano/MODULOS.md R3: 1 achado, 0 corrigidos, 0 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 3 | agy ctx_c477a8774c68 | agy
+2027-01-01 | 1.1 (correcao R3 - 3.11 plugue Em atendimento) | assumida | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | correção pequena | 4 | - | agy
+2027-01-01 | revisão docs/plano/MODULOS.md R4: 0 achados, 0 corrigidos, 0 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 4 | agy ctx_b575e824e927 | agy
+2027-01-01 | plano-modulos 2.1 | aceita | ok (documentacao pura: 7 pilares, 2 camadas + 3o cofre, RLS, E2E local/manual, 11 links ok) | - | 1 | pi ctx_e7b25157bef9 | agy
+2027-01-01 | plano-modulos 2.3 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 63 cenarios WHEN/THEN, 29 refs de telas existentes) | - | 1 | pi ctx_3aed9d713418 | agy
+2027-01-01 | plano-modulos 2.4 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 83 cenarios WHEN/THEN, 41 refs de telas existentes) | - | 1 | pi ctx_20e39d80a59b | agy
+2027-01-01 | plano-modulos 2.1 | revisão | ok (PR #2 R1: 4 alta, 2 media) | - | 1 | agy ctx_9aaca63bc62d | agy
+2027-01-01 | plano-modulos 2.2 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 39 cenarios WHEN/THEN, 18 refs de telas existentes) | - | 1 | pi ctx_219697ed28dc | agy
+2027-01-01 | plano-modulos 2.3 | revisão | ok (PR #3 R1: 5 alta, 5 media, 1 baixa) | - | 1 | agy ctx_726474a33dd6 | agy
+2027-01-01 | plano-modulos 2.4 | revisão | ok (PR #4 R1: 5 alta, 6 media, 2 baixa) | - | 1 | agy ctx_0f9c46b8150e | agy
+2027-01-01 | plano-modulos 2.1 | revisão | ok (PR #2 R2: 0 alta, 1 media, 1 baixa) | - | 2 | agy ctx_dc87a5a06dd1 | agy
+2027-01-01 | plano-modulos 2.2 | revisão | ok (PR #5 R1: 1 alta, 5 media, 2 baixa) | - | 1 | agy ctx_2efae95b9209 | agy
+2027-01-01 | plano-modulos 2.1 | revisão | ok (PR #2 R3: 0 alta, 0 media, 0 baixa) | - | 3 | agy ctx_66377fb32ba3 | agy
+2027-01-01 | plano-modulos 2.4 | revisão | ok (PR #4 R2: 0 alta, 0 media, 0 baixa) | - | 2 | agy ctx_4bbe3c4e8a37 | agy
+2027-01-01 | plano-modulos 2.3 | revisão | ok (PR #3 R2: 0 alta, 1 media, 0 baixa) | - | 2 | agy ctx_5cd7dcd0c127 | agy
+2027-01-01 | plano-modulos 2.2 | revisão | ok (PR #5 R2: 0 alta, 0 media, 1 baixa) | - | 2 | agy ctx_de4dfab20418 | agy
+2027-01-01 | plano-modulos 2.3 | revisão | ok (PR #3 R3: 0 alta, 0 media, 1 baixa) | - | 3 | agy ctx_c8534ce42806 | agy
+2027-01-01 | plano-modulos 2.6 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 103 cenarios WHEN/THEN, 31 refs de telas existentes) | - | 1 | pi ctx_2695764bcdf7 | agy
+2027-01-01 | plano-modulos 2.8 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 76 cenarios WHEN/THEN, 23 refs de telas existentes) | - | 1 | pi ctx_0d48804cc69e | agy
+2027-01-01 | plano-modulos 2.5 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 112 cenarios WHEN/THEN, 37 refs de telas existentes) | - | 1 | pi ctx_fc01238ec3ef | agy
+2027-01-01 | plano-modulos 2.7 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 83 cenarios WHEN/THEN, 45 refs de telas existentes) | - | 1 | pi ctx_7bb46b99806b | agy
+2027-01-01 | plano-modulos 2.6 | revisão | ok (PR #6 R1: 3 alta, 4 media, 0 baixa) | - | 1 | agy ctx_6685e1f091d7 | agy
+2027-01-01 | plano-modulos 2.8 | revisão | ok (PR #7 R1: 3 alta, 6 media, 0 baixa) | - | 1 | agy ctx_1968b37a64f8 | agy
+2027-01-01 | plano-modulos 2.5 | revisão | ok (PR #8 R1: 5 alta, 3 media, 2 baixa) | - | 1 | agy ctx_e49398d1033b | agy
+2027-01-01 | plano-modulos 2.7 | revisão | ok (PR #9 R1: 0 alta, 7 media, 2 baixa) | - | 1 | agy ctx_375bd0b6e155 | agy
+2027-01-01 | plano-modulos 2.6 | revisão | ok (PR #6 R2: 0 alta, 0 media, 0 baixa) | - | 2 | agy ctx_1919639c5b6e | agy
+2027-01-01 | plano-modulos 2.8 | revisão | ok (PR #7 R2: 0 alta, 0 media, 0 baixa) | - | 2 | agy ctx_4b1764dbe29d | agy
+2027-01-01 | plano-modulos 2.7 | revisão | ok (PR #9 R2: 0 alta, 1 media, 1 baixa) | - | 2 | agy ctx_521201472ac3 | agy
+2027-01-01 | plano-modulos 2.5 | revisão | ok (PR #8 R2: 0 alta, 2 media, 1 baixa) | - | 2 | agy ctx_f962610325fa | agy
+2027-01-01 | plano-modulos 2.7 | revisão | ok (PR #9 R3: 0 alta, 1 media, 0 baixa) | - | 3 | agy ctx_112efbeada9e | agy
+2027-01-01 | plano-modulos 2.5 | revisão | ok (PR #8 R3: 0 alta, 0 media, 0 baixa) | - | 3 | agy ctx_2ee30c86f525 | agy
+2027-01-01 | plano-modulos 2.7 | revisão | ok (PR #9 R4: 0 alta, 0 media, 0 baixa) | - | 4 | agy ctx_3f4825b952cd | agy
+2027-01-01 | plano-modulos/3.1 | aceita | ok (checagem deterministica 67/67 funcs, 125/125 inventario, 21/21 modulos, 0 links quebrados; sem package.json ainda) | - | 1 | pi ctx_f086fc1d64e1 | agy
+2027-01-01 | revisão COBERTURA.md R1: 4 achados, 0 corrigidos, 2 baixas | revisão | ok (checagem deterministica 67/67 funcs, 125/125 inventario, 21/21 modulos, 0 links quebrados; sem package.json ainda) | - | 1 | agy ctx_8e16819c8df8 | agy
+2027-01-01 | plano-modulos/3.1 (correcao R1) | aceita | ok (checagem deterministica 67/67 funcs, 125/125 inventario, 21/21 modulos, 0 links quebrados; 4 achados R1 corrigidos) | - | 2 | pi ctx_3a4a6212ce02 | agy
+2027-01-01 | revisão COBERTURA.md R2: 0 achados, 0 corrigidos, 0 baixas | revisão | ok (checagem deterministica 67/67 funcs, 125/125 inventario, 21/21 modulos, 0 links quebrados; 4 achados R1 corrigidos) | - | 2 | agy ctx_d9db5b15015a | agy
+2027-01-01 | plano-modulos/3.2 | aceita | ok (checagem deterministica 156/156 DPs com 5 campos, 226/226 origens mapeadas, 21/21 modulos, 0 links quebrados, 0 datas; sem package.json ainda) | - | 1 | pi ctx_c83d4b6338f7 | agy
+2027-01-01 | plano-modulos 3.2 | revisão | ok (PR #11 R1: 2 alta, 2 media, 1 baixa) | - | 1 | agy ctx_9465ffb91ae1 | agy
+2027-01-01 | plano-modulos 3.2 | revisão | ok (PR #11 R2: 0 alta, 0 media, 0 baixa) | - | 2 | agy ctx_c279143f0046 | agy
