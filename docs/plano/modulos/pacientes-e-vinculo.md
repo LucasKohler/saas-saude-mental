@@ -74,12 +74,14 @@ Cada cenário vira um teste automatizado de unidade, integração ou componente,
 
 - **WHEN** o psicólogo no plano grátis tem 3 pacientes ativos e tenta cadastrar o quarto, **THEN** o cadastro é bloqueado com aviso para mudar de plano e nenhum registro é criado.
 - **WHEN** o psicólogo no plano pago cadastra o quarto paciente, **THEN** o cadastro é permitido.
-- **WHEN** duas requisições simultâneas tentam criar o quarto paciente no plano grátis, **THEN** apenas uma é gravada e a outra recebe o erro de limite.
+- **WHEN** o psicólogo no plano grátis já tem 3 pacientes ativos e envia duas requisições simultâneas para criar o quarto paciente, **THEN** as duas são bloqueadas com erro de limite e nenhum registro é criado.
+- **WHEN** o psicólogo no plano grátis tem 2 pacientes ativos e envia duas requisições simultâneas para criar mais um paciente, **THEN** apenas uma é gravada (atingindo 3 ativos) e a outra é recusada com erro de limite.
 - **WHEN** a planilha de importação tem CPF com quantidade errada de dígitos, **THEN** a linha aparece em "Precisa de ajuste" e não é importada até ser corrigida, juntada ou deixada de fora.
 - **WHEN** a planilha de importação tem duas linhas com o mesmo telefone de um paciente existente, **THEN** a linha aparece para junção e nada é importado sem conferência.
 - **WHEN** uma linha da importação está sem nome, **THEN** ela é listada para "Deixar de fora" e não entra na contagem final de importados.
 - **WHEN** o psicólogo encerra o atendimento sem registrar o motivo ou o registro de encerramento, **THEN** o encerramento é recusado e o vínculo continua ativo.
-- **WHEN** um paciente encerrado com pagamento em aberto é encerrado de novo ou aparece em `Encerrados`, **THEN** o aviso de pagamento em aberto é exibido pelo plugue de [`financeiro-do-consultorio`](./financeiro-do-consultorio.md) quando instalado, e o estado padrão da casca aparece quando não há plugue.
+- **WHEN** o psicólogo encerra um paciente ativo que está com pagamento em aberto, **THEN** o encerramento é permitido e o painel exibe o aviso de pagamento em aberto pelo plugue de [`financeiro-do-consultorio`](./financeiro-do-consultorio.md) quando instalado, e o estado padrão da casca aparece quando não há plugue.
+- **WHEN** o psicólogo tenta encerrar novamente um paciente já encerrado, **THEN** a transição inválida é rejeitada e o vínculo permanece encerrado com o motivo e a guarda anteriores preservados.
 
 ### Permissão negada
 
@@ -151,7 +153,7 @@ Dependências entre fatias, sem depender de módulo de onda igual ou posterior. 
 | 7 | Casca `Em atendimento`: busca, filtros de vínculo, colunas de status e estado vazio (arquivo `psicologo-pacientes-vazio.html`) | fatia 2 | Direta |
 | 8 | Funcionalidade 61 — `Sem sessão marcada` e `Oferecer horário` como cascas base, com pontos de extensão para a detecção e o horário livre de [`agenda-e-sessao`](./agenda-e-sessao.md) e envio por [`mensagens`](./mensagens.md) | fatia 6 | Curta |
 | 9 | Funcionalidade 38 — Encerrar o atendimento e `Encerrados`: motivo, registro obrigatório, prazo de guarda, lembretes e reabrir, com slot de aviso de pagamento | fatia 7 | Curta |
-| 10 | Funcionalidade 3 no onboarding: spotlight dos campos de registro, frequência e sinais na casca `Acompanhamento`, com plugue de [`registros-do-paciente`](./registros-do-paciente.md) | fatia 7 | Direta |
+| 10 | Funcionalidade 3 no onboarding: deixar na casca `Acompanhamento` apenas os pontos de extensão (slot) para registro, frequência e sinais, com estado padrão enquanto não houver plugue; o plugue de [`registros-do-paciente`](./registros-do-paciente.md) pertence à Onda 7 e não entra nesta fatia | fatia 7 | Direta |
 | 11 | Pontos de extensão registrados no contrato de [`fundacao`](./fundacao.md) para humor, próxima sessão, faltas, pagamento, guarda e assistente, com estado padrão testado | fatia 7, fatia 9 | Direta |
 | 12 | Ficha do paciente pelo link (`paciente-ficha.html`): dados cadastrais e contato de emergência, com entrada a partir do convite | fatia 5 | Direta |
 
