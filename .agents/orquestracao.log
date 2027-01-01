@@ -1,0 +1,6 @@
+2026-12-31 | 1.1 | aceita | ok (verificacao deterministica sem package.json: 21 slugs, grafo aciclico, 0 datas/meses) | - | 1 | pi ctx_06dd38853484 | agy
+2026-12-31 | revisão docs/plano/MODULOS.md R1: 7 achados, 0 corrigidos, 1 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, grafo aciclico, 0 datas/meses) | - | 1 | agy ctx_37e40acc00fa | agy
+2026-12-31 | 1.1 (correcao R1) | aceita | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 2 | pi ctx_7897aa9edaa4 | agy
+2026-12-31 | revisão docs/plano/MODULOS.md R2: 3 achados, 0 corrigidos, 0 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 2 | agy ctx_7ddfd9ead744 | agy
+2026-12-31 | 1.1 (correcao R2) | aceita | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 3 | pi ctx_c0328995db12 | agy
+2026-12-31 | revisão docs/plano/MODULOS.md R3: 1 achado, 0 corrigidos, 0 baixas | revisão | ok (verificacao deterministica sem package.json: 21 slugs, 0 erros grafo/sec3, 0 datas/prazos) | - | 3 | agy ctx_c477a8774c68 | agy
