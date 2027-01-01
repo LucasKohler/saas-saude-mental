@@ -1,24 +1,22 @@
 # Notas de orquestração: plano-modulos
-Sessão 2 | agy (gemini-4-neon, medium) | 2027-01-01 | ADE: Orca (run_497c22442095 | orquestrador ac766505-efd0-48aa-941c-4e0020df26d1) | branch: LucasKohler/plano-modulos
-Próxima tarefa: Onda 2 lote 2: criar tasks e lancar 4 workers em paralelo (2.5, 2.6, 2.7, 2.8) a partir de origin/dev (dadc98d4).
+Sessão 3 | agy (gemini-4-neon, medium) | 2027-01-01 | ADE: Orca (run_497c22442095 | orquestrador 45b07d9a-afe0-4cfc-a0a0-503b42cf7cd6) | branch: LucasKohler/plano-modulos
+Próxima tarefa: Confirmar merge do PR #9 (2.7) pelo Lucas na dev, marcar [x] 2.7, remover plano-modulos-2-7 e lancar Onda 3 (3.1 e 3.2) em paralelo.
 
 ## Decisões (com o porquê)
 - Proposta aprovada pelo Lucas com E2E implementado fora do CI automatico e liberado localmente.
-- Onda 1 (1.1 docs/plano/MODULOS.md) concluida: PR #1 mergeado na dev (e245f4ad, dev verde). Portao gate_1753b9f56244 resolvido.
-- Onda 2 lote 1 concluido e mergeado na dev (verde em dadc98d4): 2.1 PR #2 (a1935fd2, R3 0 achados), 2.4 PR #4 (74ae439a, R2 0 achados), 2.2 PR #5 (0877eabe, R2 0 alta/0 media/1 baixa), 2.3 PR #3 (dadc98d4, R3 0 alta/0 media/1 baixa).
+- Onda 1 (1.1 MODULOS.md) e Onda 2 lote 1 (2.1 PR #2, 2.2 PR #5, 2.3 PR #3, 2.4 PR #4) mergeadas na dev.
+- Onda 2 lote 2: 2.6 PR #6 (5fc2b5fe, R2 zerada), 2.8 PR #7 (1cf164f8, R2 zerada) e 2.5 PR #8 (05193226, R3 zerada) mergeadas na dev verde e worktrees filhos removidos.
+- 2.7 PR #9 (43e0d66): 4a rodada autorizada pelo Lucas em clinica.md:159, revisao R4 zerada (0 alta, 0 media, 0 baixa), aguardando merge do Lucas na dev conforme instrucao dele.
 
 ## Preferências e correções do Lucas
 - Orquestrador agy, worker pi (deepseek-v4.1-flash max), revisor agy high em sessao nova. Passar plantao entre lotes ate concluir o change.
 
 ## Tentativas rejeitadas (tarefa: motivo)
-- 2.1 PR #2 R1 (4 alta, 2 media) e R2 (1 media, 1 baixa) corrigidas -> R3 zerada.
-- 2.2 PR #5 R1 (1 alta, 5 media, 2 baixa) corrigidas -> R2 aprovada (1 baixa).
-- 2.3 PR #3 R1 (5 alta, 5 media, 1 baixa) e R2 (1 media) corrigidas -> R3 aprovada (1 baixa).
-- 2.4 PR #4 R1 (5 alta, 6 media, 2 baixa) corrigidas -> R2 zerada.
+- 2.6 PR #6 R1 (3 alta, 4 media) -> R2 zerada; 2.8 PR #7 R1 (3 alta, 6 media) -> R2 zerada; 2.5 PR #8 R1/R2 -> R3 zerada; 2.7 PR #9 R1/R2/R3 -> R4 zerada.
 
 ## Pendências e dúvidas abertas
-- Onda 2 lote 2: lancar 2.5, 2.6, 2.7 e 2.8 em paralelo a partir de origin/dev (dadc98d4).
-- Onda 3 (apos Onda 2 inteira na dev): 3.1 COBERTURA.md e 3.2 DECISOES-PENDENTES.md.
-- Follow-ups baixos opcionais registrados nos PRs #3 (pacientes-e-vinculo.md:157) e #5 (administracao-interna.md:47).
+- Aguardar Lucas mergear PR #9 (2.7, 43e0d66, R4 zerada) na dev; depois conferir_dev, marcar [x] 2.7 e remover worktree plano-modulos-2-7.
+- Onda 3 (apos PR #9 na dev verde): lancar 3.1 COBERTURA.md e 3.2 DECISOES-PENDENTES.md em paralelo a partir de origin/dev.
+- Follow-ups baixos opcionais nos PRs #3 (pacientes-e-vinculo.md:157) e #5 (administracao-interna.md:47).
 
 ## Workers em andamento (dispatch: tarefa)

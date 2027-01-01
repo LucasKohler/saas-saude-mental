@@ -20,3 +20,18 @@
 2027-01-01 | plano-modulos 2.3 | revisão | ok (PR #3 R2: 0 alta, 1 media, 0 baixa) | - | 2 | agy ctx_5cd7dcd0c127 | agy
 2027-01-01 | plano-modulos 2.2 | revisão | ok (PR #5 R2: 0 alta, 0 media, 1 baixa) | - | 2 | agy ctx_de4dfab20418 | agy
 2027-01-01 | plano-modulos 2.3 | revisão | ok (PR #3 R3: 0 alta, 0 media, 1 baixa) | - | 3 | agy ctx_c8534ce42806 | agy
+2027-01-01 | plano-modulos 2.6 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 103 cenarios WHEN/THEN, 31 refs de telas existentes) | - | 1 | pi ctx_2695764bcdf7 | agy
+2027-01-01 | plano-modulos 2.8 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 76 cenarios WHEN/THEN, 23 refs de telas existentes) | - | 1 | pi ctx_0d48804cc69e | agy
+2027-01-01 | plano-modulos 2.5 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 112 cenarios WHEN/THEN, 37 refs de telas existentes) | - | 1 | pi ctx_fc01238ec3ef | agy
+2027-01-01 | plano-modulos 2.7 | aceita | ok (documentacao pura: 3 modulos, 9 H2 exatos, 83 cenarios WHEN/THEN, 45 refs de telas existentes) | - | 1 | pi ctx_7bb46b99806b | agy
+2027-01-01 | plano-modulos 2.6 | revisão | ok (PR #6 R1: 3 alta, 4 media, 0 baixa) | - | 1 | agy ctx_6685e1f091d7 | agy
+2027-01-01 | plano-modulos 2.8 | revisão | ok (PR #7 R1: 3 alta, 6 media, 0 baixa) | - | 1 | agy ctx_1968b37a64f8 | agy
+2027-01-01 | plano-modulos 2.5 | revisão | ok (PR #8 R1: 5 alta, 3 media, 2 baixa) | - | 1 | agy ctx_e49398d1033b | agy
+2027-01-01 | plano-modulos 2.7 | revisão | ok (PR #9 R1: 0 alta, 7 media, 2 baixa) | - | 1 | agy ctx_375bd0b6e155 | agy
+2027-01-01 | plano-modulos 2.6 | revisão | ok (PR #6 R2: 0 alta, 0 media, 0 baixa) | - | 2 | agy ctx_1919639c5b6e | agy
+2027-01-01 | plano-modulos 2.8 | revisão | ok (PR #7 R2: 0 alta, 0 media, 0 baixa) | - | 2 | agy ctx_4b1764dbe29d | agy
+2027-01-01 | plano-modulos 2.7 | revisão | ok (PR #9 R2: 0 alta, 1 media, 1 baixa) | - | 2 | agy ctx_521201472ac3 | agy
+2027-01-01 | plano-modulos 2.5 | revisão | ok (PR #8 R2: 0 alta, 2 media, 1 baixa) | - | 2 | agy ctx_f962610325fa | agy
+2027-01-01 | plano-modulos 2.7 | revisão | ok (PR #9 R3: 0 alta, 1 media, 0 baixa) | - | 3 | agy ctx_112efbeada9e | agy
+2027-01-01 | plano-modulos 2.5 | revisão | ok (PR #8 R3: 0 alta, 0 media, 0 baixa) | - | 3 | agy ctx_2ee30c86f525 | agy
+2027-01-01 | plano-modulos 2.7 | revisão | ok (PR #9 R4: 0 alta, 0 media, 0 baixa) | - | 4 | agy ctx_3f4825b952cd | agy

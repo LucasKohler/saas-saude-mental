@@ -36,13 +36,13 @@
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/prototipo/REVISAO.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
   - VALIDADOR: `npm test` (sem `package.json` ainda; verificar as 9 seções H2 obrigatórias em cada arquivo, caminhos reais em `docs/prototipo/telas/`, acesso fixo ao plano de segurança e avisos só no horário do psicólogo)
 
-- [ ] 2.5 [worker] Detalhar os módulos de agenda/sessão, mensagens e relatório para o psiquiatra seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite, link/senha expirados e permissão negada), dados/retenção, degradação, riscos, fatias e pendências.
+- [x] 2.5 [worker] Detalhar os módulos de agenda/sessão, mensagens e relatório para o psiquiatra seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite, link/senha expirados e permissão negada), dados/retenção, degradação, riscos, fatias e pendências.
   - ALVOS: `docs/plano/modulos/agenda-e-sessao.md`, `docs/plano/modulos/mensagens.md`, `docs/plano/modulos/relatorio-para-psiquiatra.md`
   - DEPENDE DE: 1.1
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
   - VALIDADOR: `npm test` (sem `package.json` ainda; verificar as 9 seções H2 obrigatórias em cada arquivo, caminhos reais em `docs/prototipo/telas/`, WhatsApp oficial só utilidade sem conteúdo clínico e relatório somente leitura)
 
-- [ ] 2.6 [worker] Detalhar os módulos de prontuário, briefing/histórico e IA/créditos seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite, falta de créditos e permissão negada), dados/retenção (20 anos e 5 anos), degradação, riscos, fatias e pendências.
+- [x] 2.6 [worker] Detalhar os módulos de prontuário, briefing/histórico e IA/créditos seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite, falta de créditos e permissão negada), dados/retenção (20 anos e 5 anos), degradação, riscos, fatias e pendências.
   - ALVOS: `docs/plano/modulos/prontuario.md`, `docs/plano/modulos/briefing-e-historico.md`, `docs/plano/modulos/ia-e-creditos.md`
   - DEPENDE DE: 1.1
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/pesquisas/04-normas-e-precos.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
@@ -54,7 +54,7 @@
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/pesquisas/04-normas-e-precos.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
   - VALIDADOR: `npm test` (sem `package.json` ainda; verificar as 9 seções H2 obrigatórias em cada arquivo, caminhos reais em `docs/prototipo/telas/`, Asaas/Pix Automático, Receita Saúde e isolamento clínico da recepção)
 
-- [ ] 2.8 [worker] Detalhar os módulos de relógio/sono, assistente do paciente e site público seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite, escopo restrito do assistente e permissão negada), dados/retenção, degradação, riscos, fatias e pendências.
+- [x] 2.8 [worker] Detalhar os módulos de relógio/sono, assistente do paciente e site público seguindo exatamente as 9 seções padronizadas do `design.md`, com cenários `WHEN`/`THEN` (incluindo erro, limite, escopo restrito do assistente e permissão negada), dados/retenção, degradação, riscos, fatias e pendências.
   - ALVOS: `docs/plano/modulos/relogio-e-sono.md`, `docs/plano/modulos/assistente-do-paciente.md`, `docs/plano/modulos/site-publico.md`
   - DEPENDE DE: 1.1
   - REF: `docs/plano/MODULOS.md`, `docs/plano/PEDIDO.md`, `docs/DECISOES.md`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`, `openspec/changes/plano-modulos/design.md`
