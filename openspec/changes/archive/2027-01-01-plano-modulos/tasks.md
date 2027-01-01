@@ -68,7 +68,7 @@
   - REF: `docs/plano/MODULOS.md`, `docs/plano/modulos/`, `docs/funcionalidades/painel.html`, `docs/prototipo/INVENTARIO.md`, `docs/prototipo/telas/`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`
   - VALIDADOR: `npm test` (sem `package.json` ainda; conferir contagem exata de 67/67 funcionalidades e 125/125 itens do inventário mapeados e existência de todos os links relativos)
 
-- [ ] 3.2 [worker] Consolidar todas as decisões em aberto em `docs/plano/DECISOES-PENDENTES.md`, reunindo as pendências já conhecidas do pedido e todas as levantadas em `MODULOS.md`, `ARQUITETURA.md` e nos 21 arquivos de `docs/plano/modulos/`, com contexto, opções, recomendação, consequência e módulos/changes impactados.
+- [x] 3.2 [worker] Consolidar todas as decisões em aberto em `docs/plano/DECISOES-PENDENTES.md`, reunindo as pendências já conhecidas do pedido e todas as levantadas em `MODULOS.md`, `ARQUITETURA.md` e nos 21 arquivos de `docs/plano/modulos/`, com contexto, opções, recomendação, consequência e módulos/changes impactados.
   - ALVOS: `docs/plano/DECISOES-PENDENTES.md`
   - DEPENDE DE: 1.1, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8
   - REF: `docs/plano/PEDIDO.md`, `docs/plano/MODULOS.md`, `docs/plano/ARQUITETURA.md`, `docs/plano/modulos/`, `docs/DECISOES.md`, `openspec/changes/plano-modulos/specs/planejamento-modulos/spec.md`

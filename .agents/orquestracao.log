@@ -40,3 +40,5 @@
 2027-01-01 | plano-modulos/3.1 (correcao R1) | aceita | ok (checagem deterministica 67/67 funcs, 125/125 inventario, 21/21 modulos, 0 links quebrados; 4 achados R1 corrigidos) | - | 2 | pi ctx_3a4a6212ce02 | agy
 2027-01-01 | revisão COBERTURA.md R2: 0 achados, 0 corrigidos, 0 baixas | revisão | ok (checagem deterministica 67/67 funcs, 125/125 inventario, 21/21 modulos, 0 links quebrados; 4 achados R1 corrigidos) | - | 2 | agy ctx_d9db5b15015a | agy
 2027-01-01 | plano-modulos/3.2 | aceita | ok (checagem deterministica 156/156 DPs com 5 campos, 226/226 origens mapeadas, 21/21 modulos, 0 links quebrados, 0 datas; sem package.json ainda) | - | 1 | pi ctx_c83d4b6338f7 | agy
+2027-01-01 | plano-modulos 3.2 | revisão | ok (PR #11 R1: 2 alta, 2 media, 1 baixa) | - | 1 | agy ctx_9465ffb91ae1 | agy
+2027-01-01 | plano-modulos 3.2 | revisão | ok (PR #11 R2: 0 alta, 0 media, 0 baixa) | - | 2 | agy ctx_c279143f0046 | agy
